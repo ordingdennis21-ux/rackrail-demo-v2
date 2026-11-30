@@ -221,3 +221,17 @@ p,li{text-wrap:pretty}
     @keyframes cin-tighten{from{letter-spacing:.02em}to{letter-spacing:-.035em}}
   }
 }
+
+/* Arabisch: keine Sperrung (sonst reißen die Buchstabenverbindungen) */
+[dir="rtl"] .cin-eyebrow,[dir="rtl"] .eyebrow,[dir="rtl"] .cin-stage .live,[dir="rtl"] .cin-pause{letter-spacing:0}
+
+/* Vorhang: Inhalt schiebt sich über den stehenbleibenden Hero */
+@media (prefers-reduced-motion:no-preference) and (min-width:901px){
+  #view-home > .hero{position:sticky;top:var(--hh,64px);z-index:0}
+  #view-home > .hero ~ *{position:relative;z-index:1}
+  #view-home > .svc,#view-home > .schaden-sec,#view-home > .gal-sec,#view-home > .check-sec,#view-home > .band-img{background-color:var(--ground)}
+  #view-home > .contact-sec{border-radius:0}
+  .kpi{border-radius:28px 28px 0 0;box-shadow:0 -30px 60px -20px rgba(0,0,0,.55);margin-top:-28px;background:var(--ground)}
+}
+/* Social-Links ausgeblendet, bis die Konten wirklich existieren */
+.social-row,.social-col{display:none!important}

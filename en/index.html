@@ -1134,6 +1134,20 @@ p,li{text-wrap:pretty}
     @keyframes cin-tighten{from{letter-spacing:.02em}to{letter-spacing:-.035em}}
   }
 }
+
+/* Arabisch: keine Sperrung (sonst reißen die Buchstabenverbindungen) */
+[dir="rtl"] .cin-eyebrow,[dir="rtl"] .eyebrow,[dir="rtl"] .cin-stage .live,[dir="rtl"] .cin-pause{letter-spacing:0}
+
+/* Vorhang: Inhalt schiebt sich über den stehenbleibenden Hero */
+@media (prefers-reduced-motion:no-preference) and (min-width:901px){
+  #view-home > .hero{position:sticky;top:var(--hh,64px);z-index:0}
+  #view-home > .hero ~ *{position:relative;z-index:1}
+  #view-home > .svc,#view-home > .schaden-sec,#view-home > .gal-sec,#view-home > .check-sec,#view-home > .band-img{background-color:var(--ground)}
+  #view-home > .contact-sec{border-radius:0}
+  .kpi{border-radius:28px 28px 0 0;box-shadow:0 -30px 60px -20px rgba(0,0,0,.55);margin-top:-28px;background:var(--ground)}
+}
+/* Social-Links ausgeblendet, bis die Konten wirklich existieren */
+.social-row,.social-col{display:none!important}
 </style>
 </head>
 <body>
@@ -1287,7 +1301,7 @@ p,li{text-wrap:pretty}
     <div class="sec-head reveal"><span class="eyebrow">International</span><h2 id="map-h">From Leverkusen to the world.</h2><p class="lead">High-bay warehouses are everywhere. We go where the rail is.</p></div>
     <div class="map-wrap">
       <div class="map-stage reveal" data-map="../img/weltkarte-interaktiv.svg"><img class="map-fallback" src="../img/weltkarte.svg" alt="" width="1010" height="440" loading="lazy" decoding="async"><span class="pin home" style="--x:49.9%;--y:53.64%;--d:0.0s"><span>Leverkusen</span></span><span class="pin" style="--x:50.99%;--y:57.27%;--d:0.2s"></span><span class="pin" style="--x:49.31%;--y:57.73%;--d:0.4s"></span><span class="pin" style="--x:47.72%;--y:57.73%;--d:0.6s"></span><span class="pin" style="--x:48.32%;--y:54.09%;--d:0.8s"></span><span class="pin" style="--x:76.14%;--y:65.91%;--d:1.0s"></span><span class="pin" style="--x:66.34%;--y:71.82%;--d:1.2s"></span><span class="pin" style="--x:51.58%;--y:38.41%;--d:1.4s"></span><span class="pin" style="--x:49.6%;--y:48.41%;--d:1.6s"></span><span class="pin" style="--x:18.51%;--y:75.45%;--d:1.8s"></span><span class="pin" style="--x:61.19%;--y:75%;--d:2.0s"></span><div class="map-panel" hidden data-dist="Projects on running and lifting rails of stacker cranes." data-home="Headquarters in Leverkusen. Every project starts here."><b class="mp-name"></b><p class="mp-text"></p><button type="button" class="map-back">← Back to world map</button></div></div>
-      <div class="map-side reveal"><h3>Jobs completed in, among others</h3><ul class="map-list"><li class=home><button type="button" data-c="de" aria-pressed="false">Germany</button></li><li><button type="button" data-c="at" aria-pressed="false">Austria</button></li><li><button type="button" data-c="ch" aria-pressed="false">Switzerland</button></li><li><button type="button" data-c="fr" aria-pressed="false">France</button></li><li><button type="button" data-c="be" aria-pressed="false">Belgium</button></li><li><button type="button" data-c="dk" aria-pressed="false">Denmark</button></li><li><button type="button" data-c="se" aria-pressed="false">Sweden</button></li><li><button type="button" data-c="cn" aria-pressed="false">China</button></li><li><button type="button" data-c="pk" aria-pressed="false">Pakistan</button></li><li><button type="button" data-c="mx" aria-pressed="false">Mexico</button></li><li><button type="button" data-c="qa" aria-pressed="false">Qatar</button></li></ul><p style="margin-top:18px">One team, one machine, one van. That puts us in Scandinavia in two days and overseas within a week, with customs and site safety briefing handled on location.</p><p class="note">Original footage from a job</p></div>
+      <div class="map-side reveal"><h3>Jobs completed in, among others</h3><ul class="map-list"><li class=home><button type="button" data-c="de" aria-pressed="false">Germany</button></li><li><button type="button" data-c="at" aria-pressed="false">Austria</button></li><li><button type="button" data-c="ch" aria-pressed="false">Switzerland</button></li><li><button type="button" data-c="fr" aria-pressed="false">France</button></li><li><button type="button" data-c="be" aria-pressed="false">Belgium</button></li><li><button type="button" data-c="dk" aria-pressed="false">Denmark</button></li><li><button type="button" data-c="se" aria-pressed="false">Sweden</button></li><li><button type="button" data-c="cn" aria-pressed="false">China</button></li><li><button type="button" data-c="pk" aria-pressed="false">Pakistan</button></li><li><button type="button" data-c="mx" aria-pressed="false">Mexico</button></li><li><button type="button" data-c="qa" aria-pressed="false">Qatar</button></li></ul><p style="margin-top:18px">One team, one machine, one van. That puts us in Scandinavia in two days and overseas within a week, with customs and site safety briefing handled on location.</p><p class="note">Map schematic. Other countries on request. Tap a country to zoom in.</p></div>
     </div>
   </div>
 </section>
@@ -1317,7 +1331,7 @@ p,li{text-wrap:pretty}
           <div class="row"><div><span class="k">Address</span><span class="v">Heinrichstraße 9-23, 51373 Leverkusen, Germany</span></div></div>
           <div class="row"><div><span class="k">E-mail</span><span class="v" id="c-mail">info@rackrail-solutions.com</span></div><button class="copy" type="button" data-copy="c-mail">Copy</button></div>
         </address>
-        <p class="note">Original footage from a job</p>
+        <p class="note">Available Monday to Friday, at weekends during ongoing projects.</p>
         <div class="social-row"><span class="k">Follow us</span>
         <ul class="social">
           <li><a href="https://www.instagram.com/rackrailsolution" target="_blank" rel="noopener noreferrer me" aria-label="Instagram (opens in a new window)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg><span>Instagram</span></a></li>
@@ -1353,7 +1367,7 @@ p,li{text-wrap:pretty}
         <label class="consent"><input type="checkbox" id="f-consent" name="einwilligung" required><span>I have read the <a href="#datenschutz">privacy policy</a>. My details are used solely to process this enquiry and are not passed on to third parties.</span></label>
         <div><button class="btn" type="submit" id="f-submit">Send enquiry</button></div>
         <div id="f-msg" class="msg" hidden role="status" aria-live="polite"></div>
-        <p class="note">Original footage from a job</p>
+        <p class="note">No cookies, no tracking. The form only transmits what you enter.</p>
       </form>
     </div>
   </div>

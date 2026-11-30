@@ -1133,6 +1133,20 @@ p,li{text-wrap:pretty}
     @keyframes cin-tighten{from{letter-spacing:.02em}to{letter-spacing:-.035em}}
   }
 }
+
+/* Arabisch: keine Sperrung (sonst reißen die Buchstabenverbindungen) */
+[dir="rtl"] .cin-eyebrow,[dir="rtl"] .eyebrow,[dir="rtl"] .cin-stage .live,[dir="rtl"] .cin-pause{letter-spacing:0}
+
+/* Vorhang: Inhalt schiebt sich über den stehenbleibenden Hero */
+@media (prefers-reduced-motion:no-preference) and (min-width:901px){
+  #view-home > .hero{position:sticky;top:var(--hh,64px);z-index:0}
+  #view-home > .hero ~ *{position:relative;z-index:1}
+  #view-home > .svc,#view-home > .schaden-sec,#view-home > .gal-sec,#view-home > .check-sec,#view-home > .band-img{background-color:var(--ground)}
+  #view-home > .contact-sec{border-radius:0}
+  .kpi{border-radius:28px 28px 0 0;box-shadow:0 -30px 60px -20px rgba(0,0,0,.55);margin-top:-28px;background:var(--ground)}
+}
+/* Social-Links ausgeblendet, bis die Konten wirklich existieren */
+.social-row,.social-col{display:none!important}
 </style>
 </head>
 <body>
@@ -1286,7 +1300,7 @@ p,li{text-wrap:pretty}
     <div class="sec-head reveal"><span class="eyebrow">International</span><h2 id="map-h">Von Leverkusen aus in die Welt.</h2><p class="lead">Hochregallager stehen überall. Wir fahren dorthin, wo die Schiene liegt.</p></div>
     <div class="map-wrap">
       <div class="map-stage reveal" data-map="img/weltkarte-interaktiv.svg"><img class="map-fallback" src="img/weltkarte.svg" alt="" width="1010" height="440" loading="lazy" decoding="async"><span class="pin home" style="--x:49.9%;--y:53.64%;--d:0.0s"><span>Leverkusen</span></span><span class="pin" style="--x:50.99%;--y:57.27%;--d:0.2s"></span><span class="pin" style="--x:49.31%;--y:57.73%;--d:0.4s"></span><span class="pin" style="--x:47.72%;--y:57.73%;--d:0.6s"></span><span class="pin" style="--x:48.32%;--y:54.09%;--d:0.8s"></span><span class="pin" style="--x:76.14%;--y:65.91%;--d:1.0s"></span><span class="pin" style="--x:66.34%;--y:71.82%;--d:1.2s"></span><span class="pin" style="--x:51.58%;--y:38.41%;--d:1.4s"></span><span class="pin" style="--x:49.6%;--y:48.41%;--d:1.6s"></span><span class="pin" style="--x:18.51%;--y:75.45%;--d:1.8s"></span><span class="pin" style="--x:61.19%;--y:75%;--d:2.0s"></span><div class="map-panel" hidden data-dist="Einsätze an Fahr- und Hubschienen von Regalbediengeräten." data-home="Firmensitz in Leverkusen. Von hier aus fahren wir zu jedem Einsatz."><b class="mp-name"></b><p class="mp-text"></p><button type="button" class="map-back">← Zur Weltkarte</button></div></div>
-      <div class="map-side reveal"><h3>Einsätze unter anderem in</h3><ul class="map-list"><li class=home><button type="button" data-c="de" aria-pressed="false">Deutschland</button></li><li><button type="button" data-c="at" aria-pressed="false">Österreich</button></li><li><button type="button" data-c="ch" aria-pressed="false">Schweiz</button></li><li><button type="button" data-c="fr" aria-pressed="false">Frankreich</button></li><li><button type="button" data-c="be" aria-pressed="false">Belgien</button></li><li><button type="button" data-c="dk" aria-pressed="false">Dänemark</button></li><li><button type="button" data-c="se" aria-pressed="false">Schweden</button></li><li><button type="button" data-c="cn" aria-pressed="false">China</button></li><li><button type="button" data-c="pk" aria-pressed="false">Pakistan</button></li><li><button type="button" data-c="mx" aria-pressed="false">Mexiko</button></li><li><button type="button" data-c="qa" aria-pressed="false">Katar</button></li></ul><p style="margin-top:18px">Ein Team, eine Maschine, ein Transporter. So sind wir in zwei Tagen in Skandinavien und in einer Woche in Übersee, mit Zoll- und Sicherheitsunterweisung vor Ort.</p><p class="note">Originalaufnahme aus dem Einsatz</p></div>
+      <div class="map-side reveal"><h3>Einsätze unter anderem in</h3><ul class="map-list"><li class=home><button type="button" data-c="de" aria-pressed="false">Deutschland</button></li><li><button type="button" data-c="at" aria-pressed="false">Österreich</button></li><li><button type="button" data-c="ch" aria-pressed="false">Schweiz</button></li><li><button type="button" data-c="fr" aria-pressed="false">Frankreich</button></li><li><button type="button" data-c="be" aria-pressed="false">Belgien</button></li><li><button type="button" data-c="dk" aria-pressed="false">Dänemark</button></li><li><button type="button" data-c="se" aria-pressed="false">Schweden</button></li><li><button type="button" data-c="cn" aria-pressed="false">China</button></li><li><button type="button" data-c="pk" aria-pressed="false">Pakistan</button></li><li><button type="button" data-c="mx" aria-pressed="false">Mexiko</button></li><li><button type="button" data-c="qa" aria-pressed="false">Katar</button></li></ul><p style="margin-top:18px">Ein Team, eine Maschine, ein Transporter. So sind wir in zwei Tagen in Skandinavien und in einer Woche in Übersee, mit Zoll- und Sicherheitsunterweisung vor Ort.</p><p class="note">Karte schematisch. Weitere Länder auf Anfrage. Land antippen zum Vergrößern.</p></div>
     </div>
   </div>
 </section>
@@ -1316,7 +1330,7 @@ p,li{text-wrap:pretty}
           <div class="row"><div><span class="k">Anschrift</span><span class="v">Heinrichstraße 9-23, 51373 Leverkusen</span></div></div>
           <div class="row"><div><span class="k">E-Mail</span><span class="v" id="c-mail">info@rackrail-solutions.com</span></div><button class="copy" type="button" data-copy="c-mail">Kopieren</button></div>
         </address>
-        <p class="note">Originalaufnahme aus dem Einsatz</p>
+        <p class="note">Erreichbar Montag bis Freitag, in laufenden Projekten auch am Wochenende.</p>
         <div class="social-row"><span class="k">Folgen Sie uns</span>
         <ul class="social">
           <li><a href="https://www.instagram.com/rackrailsolution" target="_blank" rel="noopener noreferrer me" aria-label="Instagram (öffnet in neuem Fenster)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg><span>Instagram</span></a></li>
@@ -1351,7 +1365,7 @@ p,li{text-wrap:pretty}
         <label class="consent"><input type="checkbox" id="f-consent" name="einwilligung" required><span>Ich habe die <a href="#datenschutz">Datenschutzerklärung</a> gelesen. Meine Angaben werden ausschließlich zur Bearbeitung dieser Anfrage verwendet und nicht an Dritte weitergegeben.</span></label>
         <div><button class="btn" type="submit" id="f-submit">Anfrage senden</button></div>
         <div id="f-msg" class="msg" hidden role="status" aria-live="polite"></div>
-        <p class="note">Originalaufnahme aus dem Einsatz</p>
+        <p class="note">Keine Cookies, kein Tracking. Das Formular übermittelt nur das, was Sie eintragen.</p>
       </form>
     </div>
   </div>
