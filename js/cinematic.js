@@ -162,3 +162,27 @@ window.cinPaused=function(){return document.documentElement.classList.contains("
     new IntersectionObserver(function(e){if(user)return;fv._auto=true;if(e[0].isIntersecting&&!window.cinPaused()){fv.preload="auto";fv.play().catch(function(){});}else{fv.pause();}setTimeout(function(){fv._auto=false;},50);},{threshold:.5}).observe(fv);
   }
 })();
+
+/* 8. Cinematic-Kamerafahrt im Hero */
+(function(){
+  "use strict";
+  if(window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches)return;
+  var hero=document.querySelector("#view-home > .hero");if(!hero)return;
+  var desk=matchMedia("(min-width:901px)").matches;
+  var root=document.documentElement;root.classList.add("cine");
+  ["cin-sweep","cin-grain","cin-bars"].forEach(function(c){var d=document.createElement("div");d.className=c;d.setAttribute("aria-hidden","true");hero.appendChild(d);});
+  var t=document.createElement("div");t.className="cin-title";t.setAttribute("aria-hidden","true");t.setAttribute("translate","no");
+  t.innerHTML='RackRail Solutions<small>Leverkusen &middot; Germany</small>';hero.appendChild(t);
+  /* Anlaufstrecke: Hero bleibt stehen, während die Kamera fährt (nur Desktop, Vorhang aktiv) */
+  var run=null;
+  if(desk){run=document.createElement("div");run.className="cin-runway";run.setAttribute("aria-hidden","true");run.style.height="90vh";hero.after(run);}
+  var last=-1,ticking=false;
+  function upd(){ticking=false;
+    var vh=innerHeight,span=desk?(hero.offsetHeight*.15+vh*.9):hero.offsetHeight*.9;
+    var y=scrollY-hero.parentNode.offsetTop+(parseFloat(getComputedStyle(hero).top)||0);
+    var p=Math.max(0,Math.min(1,y/span));p=p<.5?2*p*p:1-Math.pow(-2*p+2,2)/2;
+    if(Math.abs(p-last)>.001){last=p;hero.style.setProperty("--cp",p.toFixed(4));}
+  }
+  addEventListener("scroll",function(){if(!ticking){ticking=true;requestAnimationFrame(upd);}},{passive:true});
+  addEventListener("resize",upd,{passive:true});upd();
+})();
