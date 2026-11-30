@@ -1097,6 +1097,37 @@ p,li{text-wrap:pretty}
 @media (prefers-reduced-motion:reduce){.cin-bars,.cin-sweep,.cin-grain,.cin-title{display:none}}
 @media (max-width:900px){.cin-title,.cin-bars,.cin-grain,.cin-sweep{display:none}.cine .hero-bg{transform:scale(calc(1.04 + var(--cp) * .2))}}
 .cin-runway{position:relative;z-index:0;pointer-events:none}
+
+/* Animations-Feinschliff (Regeln nach Emil Kowalski): starke Kurven, kurze UI-Dauern,
+   Druck-Feedback, Hover-Bewegung nur mit Maus, kein Nachfedern bei UI-Elementen */
+:root{--ease-out:cubic-bezier(.23,1,.32,1);--ease-in-out:cubic-bezier(.77,0,.175,1)}
+.cin-sw{transition:background .25s var(--ease-out) .1s,box-shadow .25s var(--ease-out) .1s}
+.cin-sw::before{transition:transform .25s var(--ease-out) .1s,background .25s var(--ease-out) .1s}
+.svc-card{transition:border-color .3s var(--ease-out),box-shadow .3s var(--ease-out),transform .2s var(--ease-out)}
+#hero-h{transition:opacity .25s var(--ease-out),transform .25s var(--ease-out)}
+.btn,#f-submit,.cin-pause,.holo-modes button,.lang-dd button,#theme-toggle,#menu-btn{transition-property:background,color,border-color,box-shadow,transform,filter;transition-duration:.16s;transition-timing-function:var(--ease-out)}
+.btn:active,#f-submit:active,.cin-pause:active,.holo-modes button:active,#theme-toggle:active,#menu-btn:active{transform:scale(.97)!important}
+@media not ((hover:hover) and (pointer:fine)){
+  .btn:hover,.svc-card:hover,.points li:hover,.ind a:hover,#f-submit:hover,.benefits li:hover{transform:none}
+}
+@media (prefers-reduced-motion:reduce){
+  .btn:active,#f-submit:active,.cin-pause:active,.holo-modes button:active,#theme-toggle:active,#menu-btn:active{transform:none!important}
+}
+
+/* Design-Check: Hubschienen-Film im Hochformat neben dem Text, ohne schwarze Balken */
+.film-sec .wrap{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:clamp(28px,6vw,96px);align-items:center}
+.film-sec .film-stage{margin:0;width:min(400px,38vw);aspect-ratio:408/720;max-height:78svh;border-radius:14px;background:#000;
+  box-shadow:0 40px 90px -40px rgba(0,0,0,.8),0 0 0 1px rgba(255,255,255,.06)}
+.film-sec .film-stage video{width:100%;height:100%;object-fit:cover}
+@media (max-width:860px){
+  .film-sec .wrap{grid-template-columns:1fr}
+  .film-sec .film-stage{width:min(100%,340px);margin:8px auto 0}
+}
+/* Kontaktkarte: echtes Einsatzfoto füllt die Lücke unter der Adresse */
+.coupon .left{display:flex;flex-direction:column}
+.cin-c-photo{display:block;width:100%;flex:1 1 auto;min-height:160px;max-height:300px;object-fit:cover;margin:24px 0 18px;border-radius:10px;
+  filter:saturate(.9) brightness(.85)}
+@media (max-width:860px){.cin-c-photo{display:none}}
 </style>
 <script type="speculationrules">{"prerender":[{"where":{"selector_matches":"a[hreflang]"},"eagerness":"moderate"}]}</script>
 </head>
@@ -1228,7 +1259,7 @@ p,li{text-wrap:pretty}
 <section class="film-sec" aria-labelledby="film-h">
   <div class="wrap">
     <div class="vid-head reveal"><span class="eyebrow">Видео</span><h2 id="film-h">Работа на подъёмном рельсе мачты.</h2><p class="lead">Подъёмный рельс на мачте крана-штабелёра направляет грузовую каретку вверх и вниз. Его мы тоже обрабатываем на месте, на действующем высотном складе.</p></div>
-    <figure class="film-stage reveal"><video controls muted playsinline loop preload="none" poster="../video/mark-einsatzfilm.webp" width="1280" height="720" aria-label="Видео: обработка рельса на высотном складе"><source src="../video/mark-einsatzfilm.mp4" type="video/mp4"></video></figure>
+    <figure class="film-stage reveal"><video controls muted playsinline loop preload="none" poster="../video/mark-einsatzfilm.webp" width="408" height="720" aria-label="Видео: обработка рельса на высотном складе"><source src="../video/mark-einsatzfilm.mp4" type="video/mp4"></video></figure>
   </div>
 </section>
 
@@ -1281,6 +1312,7 @@ p,li{text-wrap:pretty}
           <div class="row"><div><span class="k">Адрес</span><span class="v">Heinrichstraße 9-23, 51373 Leverkusen, Германия</span></div></div>
           <div class="row"><div><span class="k">E-mail</span><span class="v" id="c-mail">info@rackrail-solutions.com</span></div><button class="copy" type="button" data-copy="c-mail">Копировать</button></div>
         </address>
+        <img class="cin-c-photo" src="../img/akzent-schleifen-s.webp" width="810" height="540" alt="" loading="lazy" decoding="async">
         <p class="note">Доступны с понедельника по пятницу, в выходные во время текущих проектов.</p>
         <div class="social-row"><span class="k">Мы в соцсетях</span>
         <ul class="social">

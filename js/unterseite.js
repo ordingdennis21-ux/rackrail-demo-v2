@@ -22,4 +22,20 @@
     });
   });
   if(dlg){dlg.addEventListener("click",function(e){if(e.target===dlg)dlg.close();});}
+  /* Mess-Dashboard: Linie zeichnet sich, Zielband und Markierung erscheinen, Zahlen zählen hoch */
+  var dash=document.querySelector(".ms-dash");
+  if(dash&&!reduce&&"IntersectionObserver" in window){
+    root.classList.add("js");
+    var counters=[].slice.call(document.querySelectorAll("[data-count]"));
+    var dio=new IntersectionObserver(function(es){es.forEach(function(e){
+      if(!e.isIntersecting)return;dio.disconnect();dash.classList.add("go");
+      counters.forEach(function(el){
+        var end=parseFloat(el.getAttribute("data-count")),t0=null,dur=1400;
+        function step(t){if(t0===null)t0=t;var k=Math.min(1,(t-t0)/dur),v=end*(1-Math.pow(1-k,3));
+          el.textContent=v.toFixed(1).replace(".",",");if(k<1)requestAnimationFrame(step);}
+        el.textContent="0,0";requestAnimationFrame(step);
+      });
+    });},{threshold:.35});
+    dio.observe(dash);
+  }
 })();

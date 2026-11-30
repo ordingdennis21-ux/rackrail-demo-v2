@@ -176,3 +176,40 @@ p,li{text-wrap:pretty}
   .js .rv.on .sheet img{clip-path:inset(0 0 0 0)}
 }
 @view-transition{navigation:auto}
+/* Hover-Bewegung nur mit Maus */
+@media not ((hover:hover) and (pointer:fine)){.benefits li:hover{transform:none}}
+
+/* Mess-Dashboard: echter Messschrieb, baut sich beim Scrollen auf (nachgezeichnet aus dem Originalschrieb) */
+.ms-dash{margin-top:20px;padding:16px 18px 10px;border-radius:16px;background:var(--ground);border:1px solid var(--ground-3)}
+.ms-top{display:flex;flex-wrap:wrap;align-items:center;gap:8px 18px;font-size:.8rem;color:var(--ink-2)}
+.ms-live{display:inline-flex;align-items:center;gap:8px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--ink)}
+.ms-live i{width:7px;height:7px;border-radius:50%;background:var(--warm)}
+.ms-legend{display:inline-flex;gap:16px;margin-inline-start:auto}
+.ms-legend span{display:inline-flex;align-items:center;gap:6px}
+.lg-band::before{content:"";width:14px;height:10px;border-radius:2px;background:color-mix(in srgb,var(--after) 35%,transparent)}
+.lg-line::before{content:"";width:16px;height:3px;border-radius:2px;background:var(--warm)}
+.ms-chart{display:block;width:100%;height:auto;margin-top:10px;overflow:visible}
+.ms-grid line{stroke:var(--ground-3);stroke-width:1}
+.ms-ylab text,.ms-xlab text{fill:var(--ink-2);font:500 12px/1 var(--font-body,system-ui);font-variant-numeric:tabular-nums}
+.ms-band{fill:color-mix(in srgb,var(--after) 28%,transparent)}
+.ms-line{fill:none;stroke:var(--warm);stroke-width:2.6;stroke-linejoin:round;stroke-linecap:round}
+.ms-mark circle{fill:none;stroke:#d23c2c;stroke-width:2.4}
+.ms-mark text{fill:#d23c2c;font:700 13px/1 var(--font-body,system-ui)}
+@media (max-width:640px){.ms-legend{margin-inline-start:0}}
+/* Animation nur, wenn JS aktiv und Bewegung erlaubt */
+@media (prefers-reduced-motion:no-preference){
+  .js .ms-dash:not(.go) .ms-line{stroke-dasharray:1;stroke-dashoffset:1}
+  .js .ms-dash:not(.go) .ms-band{transform:scaleX(0);opacity:0}
+  .js .ms-dash:not(.go) .ms-mark{opacity:0;transform:scale(.92)}
+  .js .ms-dash:not(.go) .ms-live i{opacity:.3}
+  .ms-band{transform-origin:56px 0;transform-box:view-box}
+  .ms-dash.go .ms-band{transition:transform .7s cubic-bezier(.23,1,.32,1),opacity .4s cubic-bezier(.23,1,.32,1)}
+  .ms-line{stroke-dasharray:1}
+  .ms-dash.go .ms-line{transition:stroke-dashoffset 2.6s cubic-bezier(.77,0,.175,1) .35s}
+  .ms-mark{transform-box:fill-box;transform-origin:center}
+  .ms-dash.go .ms-mark{transition:opacity .3s cubic-bezier(.23,1,.32,1) 3s,transform .3s cubic-bezier(.23,1,.32,1) 3s}
+  .ms-dash.go .ms-live i{animation:ms-blink 1.4s ease-in-out 5}
+  @keyframes ms-blink{50%{opacity:.25}}
+}
+.ms-scroll{overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:thin}
+@media (max-width:640px){.ms-chart{min-width:680px}.ms-ylab text,.ms-xlab text{font-size:13px}.ms-mark text{font-size:14px}}
