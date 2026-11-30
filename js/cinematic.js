@@ -175,7 +175,7 @@ window.cinPaused=function(){return document.documentElement.classList.contains("
   t.innerHTML='RackRail Solutions<small>Leverkusen &middot; Germany</small>';hero.appendChild(t);
   /* Anlaufstrecke: Hero bleibt stehen, während die Kamera fährt (nur Desktop, Vorhang aktiv) */
   var run=null;
-  if(desk){run=document.createElement("div");run.className="cin-runway";run.setAttribute("aria-hidden","true");run.style.height="90vh";hero.after(run);}
+
   var last=-1,ticking=false;
   function upd(){ticking=false;
     var vh=innerHeight,span=desk?(hero.offsetHeight*.15+vh*.9):hero.offsetHeight*.9;

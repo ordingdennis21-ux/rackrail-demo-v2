@@ -1061,6 +1061,7 @@ p,li{text-wrap:pretty}
 @media (prefers-reduced-motion:no-preference) and (min-width:901px){
   #view-home > .hero{position:sticky;top:var(--hh,64px);z-index:0}
   #view-home > .hero ~ *{position:relative;z-index:1}
+  #view-home > .hero{margin-bottom:90vh}
   #view-home > .svc,#view-home > .schaden-sec,#view-home > .gal-sec,#view-home > .check-sec,#view-home > .band-img{background-color:var(--ground)}
   #view-home > .contact-sec{border-radius:0}
   .kpi{border-radius:28px 28px 0 0;box-shadow:0 -30px 60px -20px rgba(0,0,0,.55);margin-top:-28px;background:var(--ground)}
@@ -1082,9 +1083,9 @@ p,li{text-wrap:pretty}
 .cin-sweep{position:absolute;inset:-20% -40%;z-index:3;pointer-events:none;mix-blend-mode:screen;
   background:linear-gradient(105deg,transparent 42%,rgba(255,196,110,.0) 44%,rgba(255,196,110,.22) 50%,rgba(255,236,200,.08) 53%,transparent 58%);
   transform:translate3d(calc(-60% + var(--cp) * 140%),0,0);opacity:calc(var(--cp) * 4 * (1 - var(--cp)))}
-.cin-grain{position:absolute;inset:0;z-index:3;pointer-events:none;opacity:.07;mix-blend-mode:overlay;
+.cin-grain{position:absolute;inset:0;z-index:3;pointer-events:none;opacity:.06;
   background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
-  animation:cin-grain-move .9s steps(4) infinite}
+}
 @keyframes cin-grain-move{25%{background-position:-40px 20px}50%{background-position:30px -30px}75%{background-position:-20px -50px}}
 .cin-title{position:absolute;left:0;right:0;top:50%;z-index:5;text-align:center;pointer-events:none;color:#fff;
   font-family:var(--font-display);font-weight:700;letter-spacing:-.04em;font-size:clamp(2.6rem,7vw,6.5rem);line-height:1;
@@ -1094,7 +1095,7 @@ p,li{text-wrap:pretty}
 .cine .cin-rail{opacity:calc(1 - var(--cp) * 3)}
 .cin-paused .cin-grain{animation-play-state:paused}
 @media (prefers-reduced-motion:reduce){.cin-bars,.cin-sweep,.cin-grain,.cin-title{display:none}}
-@media (max-width:900px){.cin-title,.cin-bars{display:none}.cine .hero-bg{transform:scale(calc(1.04 + var(--cp) * .2))}}
+@media (max-width:900px){.cin-title,.cin-bars,.cin-grain,.cin-sweep{display:none}.cine .hero-bg{transform:scale(calc(1.04 + var(--cp) * .2))}}
 .cin-runway{position:relative;z-index:0;pointer-events:none}
 </style>
 <script type="speculationrules">{"prerender":[{"where":{"selector_matches":"a[hreflang]"},"eagerness":"moderate"}]}</script>
@@ -2216,6 +2217,6 @@ p,li{text-wrap:pretty}
 </script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "¿Con qué rapidez pueden estar en nuestras instalaciones?", "acceptedAnswer": {"@type": "Answer", "text": "Normalmente en un plazo de 14 días. Trabajamos también en fines de semana y durante paradas de producción para que su instalación esté parada el menor tiempo posible."}}, {"@type": "Question", "name": "¿Cómo sé que el carril necesita amolado?", "acceptedAnswer": {"@type": "Answer", "text": "A más tardar cuando se cambian las ruedas y cuando la superficie de contacto se extiende por todo el ancho de la cabeza. Otras señales son el aumento del ruido de marcha, las vibraciones en las juntas y el desgaste ondulatorio visible en la superficie de rodadura."}}, {"@type": "Question", "name": "¿Sueldan también las juntas?", "acceptedAnswer": {"@type": "Answer", "text": "Sí, cuando es necesario para un buen resultado del amolado. Las juntas hundidas y las roturas de carril se sueldan dentro de la intervención y después se amolan a ras del perfil. Nuestro negocio principal sigue siendo el amolado."}}, {"@type": "Question", "name": "¿Hay que vaciar el almacén para la intervención?", "acceptedAnswer": {"@type": "Answer", "text": "No. Las chispas del rectificado se enfrían y el material abrasivo se fija. La mercancía se queda en las estanterías y trabajamos pasillo a pasillo mientras el resto de la instalación sigue funcionando."}}, {"@type": "Question", "name": "¿Con qué perfiles de carril trabajan?", "acceptedAnswer": {"@type": "Answer", "text": "Con todos los perfiles habituales de A65 a A150, carril superior e inferior, independientemente del fabricante del transelevador."}}, {"@type": "Question", "name": "¿Cuántos metros de carril rectifican al día?", "acceptedAnswer": {"@type": "Answer", "text": "Hasta 120 m al día, según el estado, el acceso y el perfil. La remoción es de 0,4 a 0,8 mm por pasada."}}, {"@type": "Question", "name": "¿Trabajan también en carriles de elevación?", "acceptedAnswer": {"@type": "Answer", "text": "Sí. El carril de elevación del mástil del transelevador guía el carro hacia arriba y hacia abajo. También lo trabajamos in situ, con el almacén en funcionamiento."}}]}</script>
 <button type="button" id="cin-pause" class="cin-pause" aria-pressed="false" data-l-pause="Detener animaciones" data-l-play="Reanudar animaciones"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="ic-pause" d="M8 5h3v14H8zM13 5h3v14h-3z"/><path class="ic-play" d="M8 5l11 7-11 7z"/></svg><span>Detener animaciones</span></button>
-<script src="../js/cinematic.js?v=9" defer></script>
+<script src="../js/cinematic.js?v=10" defer></script>
 </body>
 </html>

@@ -1060,6 +1060,7 @@ p,li{text-wrap:pretty}
 @media (prefers-reduced-motion:no-preference) and (min-width:901px){
   #view-home > .hero{position:sticky;top:var(--hh,64px);z-index:0}
   #view-home > .hero ~ *{position:relative;z-index:1}
+  #view-home > .hero{margin-bottom:90vh}
   #view-home > .svc,#view-home > .schaden-sec,#view-home > .gal-sec,#view-home > .check-sec,#view-home > .band-img{background-color:var(--ground)}
   #view-home > .contact-sec{border-radius:0}
   .kpi{border-radius:28px 28px 0 0;box-shadow:0 -30px 60px -20px rgba(0,0,0,.55);margin-top:-28px;background:var(--ground)}
@@ -1081,9 +1082,9 @@ p,li{text-wrap:pretty}
 .cin-sweep{position:absolute;inset:-20% -40%;z-index:3;pointer-events:none;mix-blend-mode:screen;
   background:linear-gradient(105deg,transparent 42%,rgba(255,196,110,.0) 44%,rgba(255,196,110,.22) 50%,rgba(255,236,200,.08) 53%,transparent 58%);
   transform:translate3d(calc(-60% + var(--cp) * 140%),0,0);opacity:calc(var(--cp) * 4 * (1 - var(--cp)))}
-.cin-grain{position:absolute;inset:0;z-index:3;pointer-events:none;opacity:.07;mix-blend-mode:overlay;
+.cin-grain{position:absolute;inset:0;z-index:3;pointer-events:none;opacity:.06;
   background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
-  animation:cin-grain-move .9s steps(4) infinite}
+}
 @keyframes cin-grain-move{25%{background-position:-40px 20px}50%{background-position:30px -30px}75%{background-position:-20px -50px}}
 .cin-title{position:absolute;left:0;right:0;top:50%;z-index:5;text-align:center;pointer-events:none;color:#fff;
   font-family:var(--font-display);font-weight:700;letter-spacing:-.04em;font-size:clamp(2.6rem,7vw,6.5rem);line-height:1;
@@ -1093,7 +1094,7 @@ p,li{text-wrap:pretty}
 .cine .cin-rail{opacity:calc(1 - var(--cp) * 3)}
 .cin-paused .cin-grain{animation-play-state:paused}
 @media (prefers-reduced-motion:reduce){.cin-bars,.cin-sweep,.cin-grain,.cin-title{display:none}}
-@media (max-width:900px){.cin-title,.cin-bars{display:none}.cine .hero-bg{transform:scale(calc(1.04 + var(--cp) * .2))}}
+@media (max-width:900px){.cin-title,.cin-bars,.cin-grain,.cin-sweep{display:none}.cine .hero-bg{transform:scale(calc(1.04 + var(--cp) * .2))}}
 .cin-runway{position:relative;z-index:0;pointer-events:none}
 </style>
 <script type="speculationrules">{"prerender":[{"where":{"selector_matches":"a[hreflang]"},"eagerness":"moderate"}]}</script>
@@ -2217,6 +2218,6 @@ p,li{text-wrap:pretty}
 
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Wie schnell können Sie vor Ort sein?", "acceptedAnswer": {"@type": "Answer", "text": "In der Regel innerhalb von 14 Tagen. Wir arbeiten auch an Wochenenden und in Betriebspausen, damit Ihre Anlage so kurz wie möglich steht."}}, {"@type": "Question", "name": "Woran erkenne ich, dass die Schiene geschliffen werden muss?", "acceptedAnswer": {"@type": "Answer", "text": "Spätestens beim Laufradwechsel und wenn die Kontaktfläche über die gesamte Kopfbreite geht. Weitere Zeichen sind lauter werdende Fahrgeräusche, Vibrationen durch Stöße und sichtbare Riffel auf der Lauffläche."}}, {"@type": "Question", "name": "Schweißen Sie auch Schienenstöße?", "acceptedAnswer": {"@type": "Answer", "text": "Ja, sofern es für ein sauberes Schleifergebnis nötig ist. Gesetzte Stöße und Schienenbrüche schweißen wir im Zuge des Einsatzes und schleifen sie anschließend bündig auf Profil. Unser Kerngeschäft bleibt das Schleifen."}}, {"@type": "Question", "name": "Muss das Lager für den Einsatz geräumt werden?", "acceptedAnswer": {"@type": "Answer", "text": "Nein. Die Schleiffunken werden gekühlt und der Abrieb gebunden. Die Ware bleibt im Regal, gearbeitet wird gassenweise, während der Rest der Anlage weiterläuft."}}, {"@type": "Question", "name": "Welche Schienenprofile bearbeiten Sie?", "acceptedAnswer": {"@type": "Answer", "text": "Alle gängigen Profile von A65 bis A150, obere und untere Schiene, unabhängig vom Hersteller des Regalbediengeräts."}}, {"@type": "Question", "name": "Wie viel Schiene schaffen Sie pro Tag?", "acceptedAnswer": {"@type": "Answer", "text": "Bis 120 m pro Tag, je nach Zustand, Zugang und Profil. Der Abtrag liegt bei 0,4 bis 0,8 mm je Schleifvorgang."}}, {"@type": "Question", "name": "Bearbeiten Sie auch Hubschienen?", "acceptedAnswer": {"@type": "Answer", "text": "Ja. Die Hubschiene am Mast des Regalbediengeräts führt den Hubwagen nach oben und unten. Auch sie bearbeiten wir vor Ort, im laufenden Hochregallager."}}]}</script>
 <button type="button" id="cin-pause" class="cin-pause" aria-pressed="false" data-l-pause="Bewegung anhalten" data-l-play="Bewegung fortsetzen"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="ic-pause" d="M8 5h3v14H8zM13 5h3v14h-3z"/><path class="ic-play" d="M8 5l11 7-11 7z"/></svg><span>Bewegung anhalten</span></button>
-<script src="js/cinematic.js?v=9" defer></script>
+<script src="js/cinematic.js?v=10" defer></script>
 </body>
 </html>
