@@ -1079,6 +1079,17 @@ input[type="file"]:hover::file-selector-button{background:var(--accent)}
   .cin-grind{height:auto}
   .cin-grind .stick{position:static;height:auto;padding-block:64px}
 }
+/* Wechselnde Überschrift: Wörter steigen mit Unschärfe auf */
+#hero-h .cw{display:inline-block;transition:opacity .6s cubic-bezier(.22,1,.36,1) calc(var(--k)*70ms),transform .7s cubic-bezier(.22,1,.36,1) calc(var(--k)*70ms),filter .6s ease calc(var(--k)*70ms)}
+#hero-h.cw-out{transition:opacity .45s ease,filter .45s ease,transform .45s ease;opacity:0;filter:blur(8px);transform:translateY(-10px)}
+#hero-h.cw-in .cw{opacity:0;transform:translateY(28px);filter:blur(10px);transition:none}
+/* Typografie-Feinschliff */
+h1,h2,h3{text-wrap:balance}
+p,li{text-wrap:pretty}
+.kpi b,.steps .num,.svc-card .num,.svc-core .num{font-variant-numeric:tabular-nums lining-nums}
+.lead,.hero .lede{max-width:60ch}
+/* Explorer im Bernstein-Look */
+.holo-modes button[aria-pressed="true"]{border-color:var(--accent);box-shadow:var(--cin-glow)}
 </style>
 </head>
 <body>
@@ -1124,7 +1135,7 @@ input[type="file"]:hover::file-selector-button{background:var(--accent)}
   <div class="wrap">
     <div class="hero-copy">
       <span class="cin-eyebrow"><i></i>Meulage de rails en entrepôts grande hauteur</span>
-      <h1 id="hero-h">Rails de roulement remis au profil.</h1>
+      <h1 id="hero-h" data-rotate="La disponibilité commence au rail.|Rails de roulement remis au profil.|Douceur de roulement pour votre magasin grande hauteur.|Reprofiler plutôt que remplacer.">La disponibilité commence au rail.</h1>
       <p class="lede">RackRail Solutions meule et mesure les rails de roulement des transstockeurs dans les entrepôts grande hauteur. Meuler, c'est remettre en état&nbsp;: la table de roulement est reprofilée en cours d'exploitation, dans le créneau que votre entrepôt autorise.</p>
       <div class="cta">
         <a class="btn acc mag" href="#kontakt">Faire une demande <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
@@ -2198,6 +2209,6 @@ input[type="file"]:hover::file-selector-button{background:var(--accent)}
 })();
 </script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Sous quel délai pouvez-vous intervenir ?", "acceptedAnswer": {"@type": "Answer", "text": "En général sous 14 jours. Nous travaillons aussi le week-end et pendant les arrêts de production, pour que votre installation soit immobilisée le moins longtemps possible."}}, {"@type": "Question", "name": "Comment savoir si le rail doit être meulé ?", "acceptedAnswer": {"@type": "Answer", "text": "Au plus tard lors du remplacement des galets et lorsque la surface de contact s'étend sur toute la largeur du champignon. Autres signes : bruit de roulement croissant, vibrations aux joints et usure ondulatoire visible sur la table de roulement."}}, {"@type": "Question", "name": "Soudez-vous aussi les joints de rail ?", "acceptedAnswer": {"@type": "Answer", "text": "Oui, lorsque cela est nécessaire pour un bon résultat de meulage. Les joints affaissés et les ruptures de rail sont soudés dans le cadre de l'intervention, puis meulés au profil. Notre cœur de métier reste le meulage."}}]}</script>
-<script src="../js/cinematic.js?v=3" defer></script>
+<script src="../js/cinematic.js?v=4" defer></script>
 </body>
 </html>

@@ -1079,6 +1079,17 @@ input[type="file"]:hover::file-selector-button{background:var(--accent)}
   .cin-grind{height:auto}
   .cin-grind .stick{position:static;height:auto;padding-block:64px}
 }
+/* Wechselnde Überschrift: Wörter steigen mit Unschärfe auf */
+#hero-h .cw{display:inline-block;transition:opacity .6s cubic-bezier(.22,1,.36,1) calc(var(--k)*70ms),transform .7s cubic-bezier(.22,1,.36,1) calc(var(--k)*70ms),filter .6s ease calc(var(--k)*70ms)}
+#hero-h.cw-out{transition:opacity .45s ease,filter .45s ease,transform .45s ease;opacity:0;filter:blur(8px);transform:translateY(-10px)}
+#hero-h.cw-in .cw{opacity:0;transform:translateY(28px);filter:blur(10px);transition:none}
+/* Typografie-Feinschliff */
+h1,h2,h3{text-wrap:balance}
+p,li{text-wrap:pretty}
+.kpi b,.steps .num,.svc-card .num,.svc-core .num{font-variant-numeric:tabular-nums lining-nums}
+.lead,.hero .lede{max-width:60ch}
+/* Explorer im Bernstein-Look */
+.holo-modes button[aria-pressed="true"]{border-color:var(--accent);box-shadow:var(--cin-glow)}
 </style>
 </head>
 <body>
@@ -1124,7 +1135,7 @@ input[type="file"]:hover::file-selector-button{background:var(--accent)}
   <div class="wrap">
     <div class="hero-copy">
       <span class="cin-eyebrow"><i></i>Rail grinding in high-bay warehouses</span>
-      <h1 id="hero-h">Travel rails restored to profile.</h1>
+      <h1 id="hero-h" data-rotate="Availability starts at the rail.|Travel rails restored to profile.|Smooth running for your high-bay warehouse.|Reprofile instead of replace.">Availability starts at the rail.</h1>
       <p class="lede">RackRail Solutions grinds and surveys the running rails of stacker cranes in high-bay warehouses. Grinding means reconditioning: the running surface is reprofiled, during live operation, within the window your warehouse allows.</p>
       <div class="cta">
         <a class="btn acc mag" href="#kontakt">Make an enquiry <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
@@ -2198,6 +2209,6 @@ input[type="file"]:hover::file-selector-button{background:var(--accent)}
 })();
 </script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How fast can you be on site?", "acceptedAnswer": {"@type": "Answer", "text": "Usually within 14 days. We also work on weekends and during production breaks so your plant is down as briefly as possible."}}, {"@type": "Question", "name": "How do I know the rail needs grinding?", "acceptedAnswer": {"@type": "Answer", "text": "At the latest when wheels are replaced and when the contact surface extends across the full head width. Other signs are increasing running noise, vibration from joints and visible corrugation on the running surface."}}, {"@type": "Question", "name": "Do you also weld rail joints?", "acceptedAnswer": {"@type": "Answer", "text": "Yes, where it is needed for a clean grinding result. Settled joints and rail breaks are welded as part of the job and then ground flush to profile. Our core business remains grinding."}}]}</script>
-<script src="../js/cinematic.js?v=3" defer></script>
+<script src="../js/cinematic.js?v=4" defer></script>
 </body>
 </html>

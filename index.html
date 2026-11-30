@@ -1078,6 +1078,17 @@ input[type="file"]:hover::file-selector-button{background:var(--accent)}
   .cin-grind{height:auto}
   .cin-grind .stick{position:static;height:auto;padding-block:64px}
 }
+/* Wechselnde Überschrift: Wörter steigen mit Unschärfe auf */
+#hero-h .cw{display:inline-block;transition:opacity .6s cubic-bezier(.22,1,.36,1) calc(var(--k)*70ms),transform .7s cubic-bezier(.22,1,.36,1) calc(var(--k)*70ms),filter .6s ease calc(var(--k)*70ms)}
+#hero-h.cw-out{transition:opacity .45s ease,filter .45s ease,transform .45s ease;opacity:0;filter:blur(8px);transform:translateY(-10px)}
+#hero-h.cw-in .cw{opacity:0;transform:translateY(28px);filter:blur(10px);transition:none}
+/* Typografie-Feinschliff */
+h1,h2,h3{text-wrap:balance}
+p,li{text-wrap:pretty}
+.kpi b,.steps .num,.svc-card .num,.svc-core .num{font-variant-numeric:tabular-nums lining-nums}
+.lead,.hero .lede{max-width:60ch}
+/* Explorer im Bernstein-Look */
+.holo-modes button[aria-pressed="true"]{border-color:var(--accent);box-shadow:var(--cin-glow)}
 </style>
 </head>
 <body>
@@ -1123,7 +1134,7 @@ input[type="file"]:hover::file-selector-button{background:var(--accent)}
   <div class="wrap">
     <div class="hero-copy">
       <span class="cin-eyebrow"><i></i>Schienenschleifen im Hochregallager</span>
-      <h1 id="hero-h">Fahrschienen wieder auf Profil.</h1>
+      <h1 id="hero-h" data-rotate="Verfügbarkeit beginnt an der Schiene.|Fahrschienen wieder auf Profil.|Laufruhe für Ihr Hochregallager.|Reprofilieren statt tauschen.">Verfügbarkeit beginnt an der Schiene.</h1>
       <p class="lede">RackRail Solutions schleift und vermisst die Fahrschienen von Regalbediengeräten im Hochregallager. Schleifen heißt Sanieren: Die Lauffläche wird reprofiliert, im laufenden Betrieb, in dem Zeitfenster, das Ihr Lager hergibt.</p>
       <div class="cta">
         <a class="btn acc mag" href="#kontakt">Anfrage stellen <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
@@ -2199,6 +2210,6 @@ input[type="file"]:hover::file-selector-button{background:var(--accent)}
 </script>
 
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Wie schnell können Sie vor Ort sein?", "acceptedAnswer": {"@type": "Answer", "text": "In der Regel innerhalb von 14 Tagen. Wir arbeiten auch an Wochenenden und in Betriebspausen, damit Ihre Anlage so kurz wie möglich steht."}}, {"@type": "Question", "name": "Woran erkenne ich, dass die Schiene geschliffen werden muss?", "acceptedAnswer": {"@type": "Answer", "text": "Spätestens beim Laufradwechsel und wenn die Kontaktfläche über die gesamte Kopfbreite geht. Weitere Zeichen sind lauter werdende Fahrgeräusche, Vibrationen durch Stöße und sichtbare Riffel auf der Lauffläche."}}, {"@type": "Question", "name": "Schweißen Sie auch Schienenstöße?", "acceptedAnswer": {"@type": "Answer", "text": "Ja, sofern es für ein sauberes Schleifergebnis nötig ist. Gesetzte Stöße und Schienenbrüche schweißen wir im Zuge des Einsatzes und schleifen sie anschließend bündig auf Profil. Unser Kerngeschäft bleibt das Schleifen."}}]}</script>
-<script src="js/cinematic.js?v=3" defer></script>
+<script src="js/cinematic.js?v=4" defer></script>
 </body>
 </html>

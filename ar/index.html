@@ -1079,6 +1079,17 @@ input[type="file"]:hover::file-selector-button{background:var(--accent)}
   .cin-grind{height:auto}
   .cin-grind .stick{position:static;height:auto;padding-block:64px}
 }
+/* Wechselnde Überschrift: Wörter steigen mit Unschärfe auf */
+#hero-h .cw{display:inline-block;transition:opacity .6s cubic-bezier(.22,1,.36,1) calc(var(--k)*70ms),transform .7s cubic-bezier(.22,1,.36,1) calc(var(--k)*70ms),filter .6s ease calc(var(--k)*70ms)}
+#hero-h.cw-out{transition:opacity .45s ease,filter .45s ease,transform .45s ease;opacity:0;filter:blur(8px);transform:translateY(-10px)}
+#hero-h.cw-in .cw{opacity:0;transform:translateY(28px);filter:blur(10px);transition:none}
+/* Typografie-Feinschliff */
+h1,h2,h3{text-wrap:balance}
+p,li{text-wrap:pretty}
+.kpi b,.steps .num,.svc-card .num,.svc-core .num{font-variant-numeric:tabular-nums lining-nums}
+.lead,.hero .lede{max-width:60ch}
+/* Explorer im Bernstein-Look */
+.holo-modes button[aria-pressed="true"]{border-color:var(--accent);box-shadow:var(--cin-glow)}
 </style>
 </head>
 <body>
@@ -1124,7 +1135,7 @@ input[type="file"]:hover::file-selector-button{background:var(--accent)}
   <div class="wrap">
     <div class="hero-copy">
       <span class="cin-eyebrow"><i></i>جلخ القضبان في المستودعات عالية الرفوف</span>
-      <h1 id="hero-h">سكك الجرّ تعود إلى مقطعها.</h1>
+      <h1 id="hero-h" data-rotate="الجاهزية تبدأ من السكة.|سكك الجرّ تعود إلى مقطعها.|حركة سلسة لمستودعك عالي الرفوف.|إعادة التشكيل بدلاً من الاستبدال.">الجاهزية تبدأ من السكة.</h1>
       <p class="lede">تقوم RackRail Solutions بجلخ وقياس قضبان سير رافعات التخزين في المستودعات العالية. الجلخ هو الترميم: يُعاد تشكيل سطح السير أثناء التشغيل، وضمن النافذة الزمنية التي يسمح بها مستودعكم.</p>
       <div class="cta">
         <a class="btn acc mag" href="#kontakt">إرسال طلب <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></a>
@@ -2198,6 +2209,6 @@ input[type="file"]:hover::file-selector-button{background:var(--accent)}
 })();
 </script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "ما مدى سرعة وصولكم إلى الموقع؟", "acceptedAnswer": {"@type": "Answer", "text": "عادةً خلال 14 يومًا. نعمل أيضًا في عطلات نهاية الأسبوع وفترات توقف الإنتاج ليكون التوقف أقصر ما يمكن."}}, {"@type": "Question", "name": "كيف أعرف أن القضيب يحتاج إلى جلخ؟", "acceptedAnswer": {"@type": "Answer", "text": "على أبعد تقدير عند تبديل العجلات وعندما يمتد سطح التلامس على كامل عرض رأس القضيب. ومن العلامات الأخرى: ازدياد ضجيج السير، والاهتزاز بسبب الوصلات، والتموّج المرئي على سطح السير."}}, {"@type": "Question", "name": "هل تلحمون وصلات القضبان أيضًا؟", "acceptedAnswer": {"@type": "Answer", "text": "نعم، عند الحاجة للحصول على نتيجة جلخ نظيفة. نلحم الوصلات الهابطة وكسور القضبان ضمن العملية ثم نجلخها لتستوي مع المقطع. يبقى عملنا الأساسي هو الجلخ."}}]}</script>
-<script src="../js/cinematic.js?v=3" defer></script>
+<script src="../js/cinematic.js?v=4" defer></script>
 </body>
 </html>

@@ -1079,6 +1079,17 @@ input[type="file"]:hover::file-selector-button{background:var(--accent)}
   .cin-grind{height:auto}
   .cin-grind .stick{position:static;height:auto;padding-block:64px}
 }
+/* Wechselnde Überschrift: Wörter steigen mit Unschärfe auf */
+#hero-h .cw{display:inline-block;transition:opacity .6s cubic-bezier(.22,1,.36,1) calc(var(--k)*70ms),transform .7s cubic-bezier(.22,1,.36,1) calc(var(--k)*70ms),filter .6s ease calc(var(--k)*70ms)}
+#hero-h.cw-out{transition:opacity .45s ease,filter .45s ease,transform .45s ease;opacity:0;filter:blur(8px);transform:translateY(-10px)}
+#hero-h.cw-in .cw{opacity:0;transform:translateY(28px);filter:blur(10px);transition:none}
+/* Typografie-Feinschliff */
+h1,h2,h3{text-wrap:balance}
+p,li{text-wrap:pretty}
+.kpi b,.steps .num,.svc-card .num,.svc-core .num{font-variant-numeric:tabular-nums lining-nums}
+.lead,.hero .lede{max-width:60ch}
+/* Explorer im Bernstein-Look */
+.holo-modes button[aria-pressed="true"]{border-color:var(--accent);box-shadow:var(--cin-glow)}
 </style>
 </head>
 <body>
@@ -1124,7 +1135,7 @@ input[type="file"]:hover::file-selector-button{background:var(--accent)}
   <div class="wrap">
     <div class="hero-copy">
       <span class="cin-eyebrow"><i></i>Rettifica delle rotaie nei magazzini automatici</span>
-      <h1 id="hero-h">Rotaie di corsa di nuovo a profilo.</h1>
+      <h1 id="hero-h" data-rotate="La disponibilità inizia dalla rotaia.|Rotaie di corsa di nuovo a profilo.|Marcia fluida per il vostro magazzino automatico.|Riprofilare invece di sostituire.">La disponibilità inizia dalla rotaia.</h1>
       <p class="lede">RackRail Solutions esegue la molatura e la misurazione delle rotaie di scorrimento dei trasloelevatori nei magazzini verticali. Molare significa risanare: la superficie di rotolamento viene riprofilata durante il normale esercizio, nella finestra di tempo che il vostro magazzino consente.</p>
       <div class="cta">
         <a class="btn acc mag" href="#kontakt">Invia una richiesta <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
@@ -2198,6 +2209,6 @@ input[type="file"]:hover::file-selector-button{background:var(--accent)}
 })();
 </script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "In quanto tempo potete essere sul posto?", "acceptedAnswer": {"@type": "Answer", "text": "Di norma entro 14 giorni. Lavoriamo anche nei weekend e durante le pause di produzione, così il vostro impianto resta fermo il meno possibile."}}, {"@type": "Question", "name": "Come capisco che la rotaia va molata?", "acceptedAnswer": {"@type": "Answer", "text": "Al più tardi quando si sostituiscono le ruote e quando la superficie di contatto si estende su tutta la larghezza del fungo. Altri segnali sono il rumore di marcia crescente, le vibrazioni ai giunti e le ondulazioni visibili sulla superficie di rotolamento."}}, {"@type": "Question", "name": "Saldate anche i giunti?", "acceptedAnswer": {"@type": "Answer", "text": "Sì, quando serve per un buon risultato di molatura. Giunti abbassati e rotture della rotaia vengono saldati nell'ambito dell'intervento e poi molati a filo del profilo. Il nostro core business resta la molatura."}}]}</script>
-<script src="../js/cinematic.js?v=3" defer></script>
+<script src="../js/cinematic.js?v=4" defer></script>
 </body>
 </html>

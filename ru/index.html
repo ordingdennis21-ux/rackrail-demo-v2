@@ -1079,6 +1079,17 @@ input[type="file"]:hover::file-selector-button{background:var(--accent)}
   .cin-grind{height:auto}
   .cin-grind .stick{position:static;height:auto;padding-block:64px}
 }
+/* Wechselnde Überschrift: Wörter steigen mit Unschärfe auf */
+#hero-h .cw{display:inline-block;transition:opacity .6s cubic-bezier(.22,1,.36,1) calc(var(--k)*70ms),transform .7s cubic-bezier(.22,1,.36,1) calc(var(--k)*70ms),filter .6s ease calc(var(--k)*70ms)}
+#hero-h.cw-out{transition:opacity .45s ease,filter .45s ease,transform .45s ease;opacity:0;filter:blur(8px);transform:translateY(-10px)}
+#hero-h.cw-in .cw{opacity:0;transform:translateY(28px);filter:blur(10px);transition:none}
+/* Typografie-Feinschliff */
+h1,h2,h3{text-wrap:balance}
+p,li{text-wrap:pretty}
+.kpi b,.steps .num,.svc-card .num,.svc-core .num{font-variant-numeric:tabular-nums lining-nums}
+.lead,.hero .lede{max-width:60ch}
+/* Explorer im Bernstein-Look */
+.holo-modes button[aria-pressed="true"]{border-color:var(--accent);box-shadow:var(--cin-glow)}
 </style>
 </head>
 <body>
@@ -1124,7 +1135,7 @@ input[type="file"]:hover::file-selector-button{background:var(--accent)}
   <div class="wrap">
     <div class="hero-copy">
       <span class="cin-eyebrow"><i></i>Шлифовка рельсов на высотных складах</span>
-      <h1 id="hero-h">Ходовые рельсы снова в профиль.</h1>
+      <h1 id="hero-h" data-rotate="Доступность начинается с рельса.|Ходовые рельсы снова в профиль.|Плавный ход для вашего высотного склада.|Репрофилирование вместо замены.">Доступность начинается с рельса.</h1>
       <p class="lede">RackRail Solutions шлифует и измеряет ходовые рельсы кранов-штабелёров на высотных складах. Шлифовка и есть восстановление: поверхность катания репрофилируется, без остановки склада, в то окно, которое даёт ваше производство.</p>
       <div class="cta">
         <a class="btn acc mag" href="#kontakt">Отправить запрос <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
@@ -2198,6 +2209,6 @@ input[type="file"]:hover::file-selector-button{background:var(--accent)}
 })();
 </script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Как быстро вы можете приехать?", "acceptedAnswer": {"@type": "Answer", "text": "Как правило, в течение 14 дней. Мы работаем также по выходным и в технологические паузы, чтобы простой был минимальным."}}, {"@type": "Question", "name": "Как понять, что рельс пора шлифовать?", "acceptedAnswer": {"@type": "Answer", "text": "Не позднее замены ходовых колёс и когда контактная поверхность занимает всю ширину головки. Другие признаки: растущий шум хода, вибрация от стыков и видимая волнообразность на поверхности катания."}}, {"@type": "Question", "name": "Вы также свариваете стыки рельсов?", "acceptedAnswer": {"@type": "Answer", "text": "Да, если это нужно для чистого результата шлифовки. Просевшие стыки и изломы рельсов свариваем в ходе работ и затем шлифуем заподлицо по профилю. Наше основное направление остаётся шлифовка."}}]}</script>
-<script src="../js/cinematic.js?v=3" defer></script>
+<script src="../js/cinematic.js?v=4" defer></script>
 </body>
 </html>
