@@ -36,7 +36,7 @@
     function loop(ts){
       if(!t0)t0=ts;var t=(ts-t0)%(DUR+PAUSE),run=t<DUR,p=run?t/DUR:1;
       var e=p<.5?2*p*p:1-Math.pow(-2*p+2,2)/2;x=.04+e*.92;
-      if(vis){head.style.transform="translateX("+(x*rail.clientWidth)+"px)";head.style.opacity=run?1:0;
+      if(vis&&!(window.cinPaused&&window.cinPaused())){head.style.transform="translateX("+(x*rail.clientWidth)+"px)";head.style.opacity=run?1:0;
         pol.style.transform="scaleX("+(run?x:1)+")";pol.style.opacity=run?1:Math.max(0,1-(t-DUR)/PAUSE);
         draw(run);}
       requestAnimationFrame(loop);
@@ -88,6 +88,14 @@
   addEventListener("scroll",onScroll,{passive:true});addEventListener("resize",onScroll,{passive:true});onScroll();
 })();
 
+/* 0. Pause für alle Bewegung (WCAG 2.2.2) */
+window.cinPaused=function(){return document.documentElement.classList.contains("cin-paused");};
+(function(){var b=document.getElementById("cin-pause");if(!b)return;var KEY="rrMotion";
+  function set(p){document.documentElement.classList.toggle("cin-paused",p);b.setAttribute("aria-pressed",p?"true":"false");b.querySelector("span").textContent=p?b.dataset.lPlay:b.dataset.lPause;b.setAttribute("aria-label",p?b.dataset.lPlay:b.dataset.lPause);
+    document.querySelectorAll("video").forEach(function(v){if(p){v.pause();}else if(v.autoplay||v.closest(".film-stage")){var r=v.getBoundingClientRect();if(r.bottom>0&&r.top<innerHeight)v.play().catch(function(){});}});try{localStorage.setItem(KEY,p?"off":"on");}catch(e){}}
+  var init=false;try{init=localStorage.getItem(KEY)==="off";}catch(e){}set(init);
+  b.addEventListener("click",function(){set(!window.cinPaused());});})();
+
 /* 5. Wechselnde Startüberschrift (Kino-Übergang), 6. Explorer läuft von selbst, 7. Hubschienen-Film spielt im Bild */
 (function(){
   "use strict";
@@ -103,7 +111,7 @@
       if(reduce||ph.length<2)return;
       new IntersectionObserver(function(e){vis=e[0].isIntersecting;}).observe(h);
       setInterval(function(){
-        if(!vis||document.hidden)return;
+        if(!vis||document.hidden||window.cinPaused())return;
         h.classList.add("cw-out");
         setTimeout(function(){
           i=(i+1)%ph.length;h.innerHTML=wordsHTML(ph[i]);
@@ -120,7 +128,7 @@
     var stop=false,hv=false,t=null;
     function step(){
       if(stop)return;
-      if(hv){
+      if(hv&&!window.cinPaused()){
         var view=holo.querySelector(".holo-view.is-on"),hs=view?[].slice.call(view.querySelectorAll(".hs")):[];
         var cur=hs.findIndex(function(b){return b.getAttribute("aria-pressed")==="true";});
         if(cur>=hs.length-1&&hs.length){var modes=[].slice.call(holo.querySelectorAll(".holo-modes button"));var mi=modes.findIndex(function(b){return b.getAttribute("aria-pressed")==="true";});
@@ -139,6 +147,6 @@
   if(fv&&!reduce&&"IntersectionObserver" in window){
     fv.muted=true;fv.setAttribute("muted","");
     var user=false;fv.addEventListener("pause",function(e){if(e.isTrusted&&!fv._auto)user=true;});
-    new IntersectionObserver(function(e){if(user)return;fv._auto=true;if(e[0].isIntersecting){fv.preload="auto";fv.play().catch(function(){});}else{fv.pause();}setTimeout(function(){fv._auto=false;},50);},{threshold:.5}).observe(fv);
+    new IntersectionObserver(function(e){if(user)return;fv._auto=true;if(e[0].isIntersecting&&!window.cinPaused()){fv.preload="auto";fv.play().catch(function(){});}else{fv.pause();}setTimeout(function(){fv._auto=false;},50);},{threshold:.5}).observe(fv);
   }
 })();

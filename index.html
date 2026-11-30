@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self' 'unsafe-inline'; script-src 'self' 'sha256-li5V+c2KkiAfwQ7pqufPbRs/3q9dnvT496v366FwLRc='; img-src 'self' data:; font-src 'self'; manifest-src 'self'; media-src 'self'; connect-src 'self'; form-action 'self' mailto:; base-uri 'none'; object-src 'none'; upgrade-insecure-requests">
 <meta name="robots" content="index, follow">
-<meta name="theme-color" content="#ffffff">
+<meta name="theme-color" content="#06080c">
 <link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="manifest" href="site.webmanifest">
@@ -1092,6 +1092,23 @@ p,li{text-wrap:pretty}
 .lead,.hero .lede{max-width:60ch}
 /* Explorer im Bernstein-Look */
 .holo-modes button[aria-pressed="true"]{border-color:var(--accent);box-shadow:var(--cin-glow)}
+
+/* Audit: Eingabefelder mobil 16px (kein iOS-Zoom), Klickflächen mind. 24px, Pause-Knopf (WCAG 2.2.2) */
+@media (max-width:900px){input,select,textarea{font-size:16px!important}}
+.svc-links a,.consent a,label a{display:inline-flex;align-items:center;min-height:24px}
+.cin-pause{position:fixed;z-index:30;left:16px;bottom:calc(16px + env(safe-area-inset-bottom,0px));display:inline-flex;align-items:center;gap:8px;min-height:40px;padding:0 14px 0 12px;
+  border-radius:999px;border:1px solid rgba(255,255,255,.14);background:rgba(8,10,14,.72);color:#e9edf3;font:600 .8rem/1 inherit;cursor:pointer;
+  -webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);touch-action:manipulation;transition:background .2s ease,border-color .2s ease}
+.cin-pause:hover{border-color:var(--accent)}
+.cin-pause:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.cin-pause svg{width:14px;height:14px;fill:currentColor}
+.cin-pause .ic-play{display:none}
+.cin-pause[aria-pressed="true"] .ic-play{display:inline}.cin-pause[aria-pressed="true"] .ic-pause{display:none}
+:root[data-theme="light"] .cin-pause{background:rgba(255,255,255,.85);color:#121417;border-color:rgba(0,0,0,.12)}
+@media (max-width:900px){.cin-pause{left:auto;right:16px;bottom:calc(150px + env(safe-area-inset-bottom,0px));min-height:40px;min-width:40px;justify-content:center}.cin-pause span{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}.cin-pause{padding:0}}
+.cin-paused *,.cin-paused *::before,.cin-paused *::after{animation-play-state:paused!important}
+.cin-paused .sparks,.cin-paused .cin-rail canvas,.cin-paused .cin-rail .head{visibility:hidden}
+@media (prefers-reduced-motion:reduce){.cin-pause{display:none}}
 </style>
 </head>
 <body>
@@ -1103,7 +1120,7 @@ p,li{text-wrap:pretty}
     <details class="lang-dd" id="lang-dd"><summary aria-label="Sprache wählen: Deutsch"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.8 3 2.8 15 0 18M12 3c-2.8 3-2.8 15 0 18"/></svg><span class="lang-cur" lang="de">Deutsch</span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary><ul aria-label="Sprache wählen"><li><a href="index.html" lang="de" hreflang="de" aria-current="page">Deutsch</a></li><li><a href="en/index.html" lang="en" hreflang="en">English</a></li><li><a href="ru/index.html" lang="ru" hreflang="ru">Русский</a></li><li><a href="ar/index.html" lang="ar" hreflang="ar">العربية</a></li><li><a href="it/index.html" lang="it" hreflang="it">Italiano</a></li><li><a href="es/index.html" lang="es" hreflang="es">Español</a></li><li><a href="fr/index.html" lang="fr" hreflang="fr">Français</a></li></ul></details>
     <a class="brand" href="#start" id="brand-link" aria-label="RackRail Solutions, zur Startseite">
       <img class="logo-mark lm-dark" src="mark-light.webp" alt="" width="40" height="40" decoding="async"><img class="logo-mark lm-light" src="mark.webp" alt="" width="40" height="40" decoding="async">
-      <span>RackRail Solutions</span>
+      <span translate="no">RackRail Solutions</span>
     </a>
     <nav class="main" id="main-nav" aria-label="Hauptnavigation">
       <ul>
@@ -1261,7 +1278,7 @@ p,li{text-wrap:pretty}
 <section class="faq-sec" id="faq" aria-labelledby="faq-h">
   <div class="wrap">
     <div class="reveal"><span class="eyebrow sec-eyebrow">Häufige Fragen</span><h2 id="faq-h">Was Kunden vor dem ersten Einsatz wissen wollen.</h2><p class="lead" style="margin-top:18px">Kurz beantwortet. Alles Weitere klären wir im Gespräch.</p></div>
-    <div class="faq reveal"><details name="faq"><summary>Wie schnell können Sie vor Ort sein?<span class="pm" aria-hidden="true"></span></summary><div class="body">In der Regel innerhalb von 14 Tagen. Wir arbeiten auch an Wochenenden und in Betriebspausen, damit Ihre Anlage so kurz wie möglich steht.</div></details><details name="faq"><summary>Woran erkenne ich, dass die Schiene geschliffen werden muss?<span class="pm" aria-hidden="true"></span></summary><div class="body">Spätestens beim Laufradwechsel und wenn die Kontaktfläche über die gesamte Kopfbreite geht. Weitere Zeichen sind lauter werdende Fahrgeräusche, Vibrationen durch Stöße und sichtbare Riffel auf der Lauffläche.</div></details><details name="faq"><summary>Schweißen Sie auch Schienenstöße?<span class="pm" aria-hidden="true"></span></summary><div class="body">Ja, sofern es für ein sauberes Schleifergebnis nötig ist. Gesetzte Stöße und Schienenbrüche schweißen wir im Zuge des Einsatzes und schleifen sie anschließend bündig auf Profil. Unser Kerngeschäft bleibt das Schleifen.</div></details></div>
+    <div class="faq reveal"><details name="faq"><summary>Wie schnell können Sie vor Ort sein?<span class="pm" aria-hidden="true"></span></summary><div class="body">In der Regel innerhalb von 14 Tagen. Wir arbeiten auch an Wochenenden und in Betriebspausen, damit Ihre Anlage so kurz wie möglich steht.</div></details><details name="faq"><summary>Woran erkenne ich, dass die Schiene geschliffen werden muss?<span class="pm" aria-hidden="true"></span></summary><div class="body">Spätestens beim Laufradwechsel und wenn die Kontaktfläche über die gesamte Kopfbreite geht. Weitere Zeichen sind lauter werdende Fahrgeräusche, Vibrationen durch Stöße und sichtbare Riffel auf der Lauffläche.</div></details><details name="faq"><summary>Schweißen Sie auch Schienenstöße?<span class="pm" aria-hidden="true"></span></summary><div class="body">Ja, sofern es für ein sauberes Schleifergebnis nötig ist. Gesetzte Stöße und Schienenbrüche schweißen wir im Zuge des Einsatzes und schleifen sie anschließend bündig auf Profil. Unser Kerngeschäft bleibt das Schleifen.</div></details><details name="faq" data-cin-faq><summary>Muss das Lager für den Einsatz geräumt werden?<span class="pm" aria-hidden="true"></span></summary><div class="body">Nein. Die Schleiffunken werden gekühlt und der Abrieb gebunden. Die Ware bleibt im Regal, gearbeitet wird gassenweise, während der Rest der Anlage weiterläuft.</div></details><details name="faq" data-cin-faq><summary>Welche Schienenprofile bearbeiten Sie?<span class="pm" aria-hidden="true"></span></summary><div class="body">Alle gängigen Profile von A65 bis A150, obere und untere Schiene, unabhängig vom Hersteller des Regalbediengeräts.</div></details><details name="faq" data-cin-faq><summary>Wie viel Schiene schaffen Sie pro Tag?<span class="pm" aria-hidden="true"></span></summary><div class="body">Bis 120&nbsp;m pro Tag, je nach Zustand, Zugang und Profil. Der Abtrag liegt bei 0,4 bis 0,8&nbsp;mm je Schleifvorgang.</div></details><details name="faq" data-cin-faq><summary>Bearbeiten Sie auch Hubschienen?<span class="pm" aria-hidden="true"></span></summary><div class="body">Ja. Die Hubschiene am Mast des Regalbediengeräts führt den Hubwagen nach oben und unten. Auch sie bearbeiten wir vor Ort, im laufenden Hochregallager.</div></details></div>
   </div>
 </section>
 <section class="band-img" aria-label="Schleifen"><img src="img/akzent-schleifen.webp" srcset="img/akzent-schleifen-s.webp 810w, img/akzent-schleifen.webp 1200w" sizes="100vw" width="1200" height="800" alt="Schleifmaschine von RackRail Solutions im Einsatz auf der Fahrschiene, mit Funkenflug im Hochregallager" loading="lazy" decoding="async" data-parallax><div class="wrap"><h2>Schleifen ist Präzisionsarbeit.</h2></div></section>
@@ -1482,9 +1499,7 @@ p,li{text-wrap:pretty}
 </button>
 
 
-<script type="application/ld+json">
-{"@context":"https://schema.org","@type":"LocalBusiness","name":"RackRail Solutions","legalName":"RRS Rack Rail Solutions GmbH","description":"Schleifen und Vermessen von Fahrschienen für Regalbediengeräte im Hochregallager. Reprofilieren im laufenden Betrieb.","sameAs":["https://www.instagram.com/rackrailsolution","https://www.facebook.com/rackrailsolution","https://www.linkedin.com/company/rackrailsolution","https://www.tiktok.com/@rackrailsolution"],"email":"info@rackrail-solutions.com","foundingDate":"2026","address":{"@type":"PostalAddress","streetAddress":"Heinrichstraße 9-23","postalCode":"51373","addressLocality":"Leverkusen","addressCountry":"DE"},"areaServed":["DE","AT","CH","BE","NL","FR","DK","SE"],"knowsAbout":["Schienenschleifen","Regalbediengeräte","Hochregallager","Kranbahnen"]}
-</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "LocalBusiness", "name": "RackRail Solutions", "legalName": "RRS Rack Rail Solutions GmbH", "description": "Schleifen und Vermessen von Fahrschienen für Regalbediengeräte im Hochregallager. Reprofilieren im laufenden Betrieb.", "email": "info@rackrail-solutions.com", "foundingDate": "2026", "address": {"@type": "PostalAddress", "streetAddress": "Heinrichstraße 9-23", "postalCode": "51373", "addressLocality": "Leverkusen", "addressCountry": "DE"}, "areaServed": ["DE", "AT", "CH", "BE", "NL", "FR", "DK", "SE"], "knowsAbout": ["Schienenschleifen", "Regalbediengeräte", "Hochregallager", "Kranbahnen"]}</script>
 <script src="vendor/lenis.min.js" defer></script>
 <script src="vendor/motion.min.js" defer></script>
 <script>
@@ -2212,7 +2227,8 @@ p,li{text-wrap:pretty}
 })();
 </script>
 
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Wie schnell können Sie vor Ort sein?", "acceptedAnswer": {"@type": "Answer", "text": "In der Regel innerhalb von 14 Tagen. Wir arbeiten auch an Wochenenden und in Betriebspausen, damit Ihre Anlage so kurz wie möglich steht."}}, {"@type": "Question", "name": "Woran erkenne ich, dass die Schiene geschliffen werden muss?", "acceptedAnswer": {"@type": "Answer", "text": "Spätestens beim Laufradwechsel und wenn die Kontaktfläche über die gesamte Kopfbreite geht. Weitere Zeichen sind lauter werdende Fahrgeräusche, Vibrationen durch Stöße und sichtbare Riffel auf der Lauffläche."}}, {"@type": "Question", "name": "Schweißen Sie auch Schienenstöße?", "acceptedAnswer": {"@type": "Answer", "text": "Ja, sofern es für ein sauberes Schleifergebnis nötig ist. Gesetzte Stöße und Schienenbrüche schweißen wir im Zuge des Einsatzes und schleifen sie anschließend bündig auf Profil. Unser Kerngeschäft bleibt das Schleifen."}}]}</script>
-<script src="js/cinematic.js?v=5" defer></script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Wie schnell können Sie vor Ort sein?", "acceptedAnswer": {"@type": "Answer", "text": "In der Regel innerhalb von 14 Tagen. Wir arbeiten auch an Wochenenden und in Betriebspausen, damit Ihre Anlage so kurz wie möglich steht."}}, {"@type": "Question", "name": "Woran erkenne ich, dass die Schiene geschliffen werden muss?", "acceptedAnswer": {"@type": "Answer", "text": "Spätestens beim Laufradwechsel und wenn die Kontaktfläche über die gesamte Kopfbreite geht. Weitere Zeichen sind lauter werdende Fahrgeräusche, Vibrationen durch Stöße und sichtbare Riffel auf der Lauffläche."}}, {"@type": "Question", "name": "Schweißen Sie auch Schienenstöße?", "acceptedAnswer": {"@type": "Answer", "text": "Ja, sofern es für ein sauberes Schleifergebnis nötig ist. Gesetzte Stöße und Schienenbrüche schweißen wir im Zuge des Einsatzes und schleifen sie anschließend bündig auf Profil. Unser Kerngeschäft bleibt das Schleifen."}}, {"@type": "Question", "name": "Muss das Lager für den Einsatz geräumt werden?", "acceptedAnswer": {"@type": "Answer", "text": "Nein. Die Schleiffunken werden gekühlt und der Abrieb gebunden. Die Ware bleibt im Regal, gearbeitet wird gassenweise, während der Rest der Anlage weiterläuft."}}, {"@type": "Question", "name": "Welche Schienenprofile bearbeiten Sie?", "acceptedAnswer": {"@type": "Answer", "text": "Alle gängigen Profile von A65 bis A150, obere und untere Schiene, unabhängig vom Hersteller des Regalbediengeräts."}}, {"@type": "Question", "name": "Wie viel Schiene schaffen Sie pro Tag?", "acceptedAnswer": {"@type": "Answer", "text": "Bis 120 m pro Tag, je nach Zustand, Zugang und Profil. Der Abtrag liegt bei 0,4 bis 0,8 mm je Schleifvorgang."}}, {"@type": "Question", "name": "Bearbeiten Sie auch Hubschienen?", "acceptedAnswer": {"@type": "Answer", "text": "Ja. Die Hubschiene am Mast des Regalbediengeräts führt den Hubwagen nach oben und unten. Auch sie bearbeiten wir vor Ort, im laufenden Hochregallager."}}]}</script>
+<button type="button" id="cin-pause" class="cin-pause" aria-pressed="false" data-l-pause="Bewegung anhalten" data-l-play="Bewegung fortsetzen"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="ic-pause" d="M8 5h3v14H8zM13 5h3v14h-3z"/><path class="ic-play" d="M8 5l11 7-11 7z"/></svg><span>Bewegung anhalten</span></button>
+<script src="js/cinematic.js?v=6" defer></script>
 </body>
 </html>

@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self' 'unsafe-inline'; script-src 'self' 'sha256-li5V+c2KkiAfwQ7pqufPbRs/3q9dnvT496v366FwLRc='; img-src 'self' data:; font-src 'self'; manifest-src 'self'; media-src 'self'; connect-src 'self'; form-action 'self' mailto:; base-uri 'none'; object-src 'none'; upgrade-insecure-requests">
 <meta name="robots" content="index, follow">
-<meta name="theme-color" content="#ffffff">
+<meta name="theme-color" content="#06080c">
 <link rel="icon" href="../favicon-32.png" sizes="32x32" type="image/png">
 <link rel="apple-touch-icon" href="../apple-touch-icon.png">
 <link rel="manifest" href="../site.webmanifest">
@@ -1093,6 +1093,23 @@ p,li{text-wrap:pretty}
 .lead,.hero .lede{max-width:60ch}
 /* Explorer im Bernstein-Look */
 .holo-modes button[aria-pressed="true"]{border-color:var(--accent);box-shadow:var(--cin-glow)}
+
+/* Audit: Eingabefelder mobil 16px (kein iOS-Zoom), Klickflächen mind. 24px, Pause-Knopf (WCAG 2.2.2) */
+@media (max-width:900px){input,select,textarea{font-size:16px!important}}
+.svc-links a,.consent a,label a{display:inline-flex;align-items:center;min-height:24px}
+.cin-pause{position:fixed;z-index:30;left:16px;bottom:calc(16px + env(safe-area-inset-bottom,0px));display:inline-flex;align-items:center;gap:8px;min-height:40px;padding:0 14px 0 12px;
+  border-radius:999px;border:1px solid rgba(255,255,255,.14);background:rgba(8,10,14,.72);color:#e9edf3;font:600 .8rem/1 inherit;cursor:pointer;
+  -webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);touch-action:manipulation;transition:background .2s ease,border-color .2s ease}
+.cin-pause:hover{border-color:var(--accent)}
+.cin-pause:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.cin-pause svg{width:14px;height:14px;fill:currentColor}
+.cin-pause .ic-play{display:none}
+.cin-pause[aria-pressed="true"] .ic-play{display:inline}.cin-pause[aria-pressed="true"] .ic-pause{display:none}
+:root[data-theme="light"] .cin-pause{background:rgba(255,255,255,.85);color:#121417;border-color:rgba(0,0,0,.12)}
+@media (max-width:900px){.cin-pause{left:auto;right:16px;bottom:calc(150px + env(safe-area-inset-bottom,0px));min-height:40px;min-width:40px;justify-content:center}.cin-pause span{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}.cin-pause{padding:0}}
+.cin-paused *,.cin-paused *::before,.cin-paused *::after{animation-play-state:paused!important}
+.cin-paused .sparks,.cin-paused .cin-rail canvas,.cin-paused .cin-rail .head{visibility:hidden}
+@media (prefers-reduced-motion:reduce){.cin-pause{display:none}}
 </style>
 </head>
 <body>
@@ -1104,7 +1121,7 @@ p,li{text-wrap:pretty}
     <details class="lang-dd" id="lang-dd"><summary aria-label="Выбрать язык: Русский"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.8 3 2.8 15 0 18M12 3c-2.8 3-2.8 15 0 18"/></svg><span class="lang-cur" lang="ru">Русский</span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary><ul aria-label="Выбрать язык"><li><a href="../index.html" lang="de" hreflang="de">Deutsch</a></li><li><a href="../en/index.html" lang="en" hreflang="en">English</a></li><li><a href="../ru/index.html" lang="ru" hreflang="ru" aria-current="page">Русский</a></li><li><a href="../ar/index.html" lang="ar" hreflang="ar">العربية</a></li><li><a href="../it/index.html" lang="it" hreflang="it">Italiano</a></li><li><a href="../es/index.html" lang="es" hreflang="es">Español</a></li><li><a href="../fr/index.html" lang="fr" hreflang="fr">Français</a></li></ul></details>
     <a class="brand" href="#start" id="brand-link" aria-label="RackRail Solutions, на главную">
       <img class="logo-mark lm-dark" src="../mark-light.webp" alt="" width="40" height="40" decoding="async"><img class="logo-mark lm-light" src="../mark.webp" alt="" width="40" height="40" decoding="async">
-      <span>RackRail Solutions</span>
+      <span translate="no">RackRail Solutions</span>
     </a>
     <nav class="main" id="main-nav" aria-label="Основная навигация">
       <ul>
@@ -1262,7 +1279,7 @@ p,li{text-wrap:pretty}
 <section class="faq-sec" id="faq" aria-labelledby="faq-h">
   <div class="wrap">
     <div class="reveal"><span class="eyebrow sec-eyebrow">Частые вопросы</span><h2 id="faq-h">Что спрашивают заказчики перед первым выездом.</h2><p class="lead" style="margin-top:18px">Коротко отвечаем. Остальное обсудим лично.</p></div>
-    <div class="faq reveal"><details name="faq"><summary>Как быстро вы можете приехать?<span class="pm" aria-hidden="true"></span></summary><div class="body">Как правило, в течение 14 дней. Мы работаем также по выходным и в технологические паузы, чтобы простой был минимальным.</div></details><details name="faq"><summary>Как понять, что рельс пора шлифовать?<span class="pm" aria-hidden="true"></span></summary><div class="body">Не позднее замены ходовых колёс и когда контактная поверхность занимает всю ширину головки. Другие признаки: растущий шум хода, вибрация от стыков и видимая волнообразность на поверхности катания.</div></details><details name="faq"><summary>Вы также свариваете стыки рельсов?<span class="pm" aria-hidden="true"></span></summary><div class="body">Да, если это нужно для чистого результата шлифовки. Просевшие стыки и изломы рельсов свариваем в ходе работ и затем шлифуем заподлицо по профилю. Наше основное направление остаётся шлифовка.</div></details></div>
+    <div class="faq reveal"><details name="faq"><summary>Как быстро вы можете приехать?<span class="pm" aria-hidden="true"></span></summary><div class="body">Как правило, в течение 14 дней. Мы работаем также по выходным и в технологические паузы, чтобы простой был минимальным.</div></details><details name="faq"><summary>Как понять, что рельс пора шлифовать?<span class="pm" aria-hidden="true"></span></summary><div class="body">Не позднее замены ходовых колёс и когда контактная поверхность занимает всю ширину головки. Другие признаки: растущий шум хода, вибрация от стыков и видимая волнообразность на поверхности катания.</div></details><details name="faq"><summary>Вы также свариваете стыки рельсов?<span class="pm" aria-hidden="true"></span></summary><div class="body">Да, если это нужно для чистого результата шлифовки. Просевшие стыки и изломы рельсов свариваем в ходе работ и затем шлифуем заподлицо по профилю. Наше основное направление остаётся шлифовка.</div></details><details name="faq" data-cin-faq><summary>Нужно ли освобождать склад на время работ?<span class="pm" aria-hidden="true"></span></summary><div class="body">Нет. Искры при шлифовке охлаждаются, абразивная пыль связывается. Товар остаётся на стеллажах, мы работаем проход за проходом, пока остальная часть склада работает.</div></details><details name="faq" data-cin-faq><summary>С какими профилями рельсов вы работаете?<span class="pm" aria-hidden="true"></span></summary><div class="body">Со всеми распространёнными профилями от A65 до A150, верхний и нижний рельс, независимо от производителя штабелёра.</div></details><details name="faq" data-cin-faq><summary>Сколько метров рельса вы шлифуете за день?<span class="pm" aria-hidden="true"></span></summary><div class="body">До 120&nbsp;м в день, в зависимости от состояния, доступа и профиля. Съём составляет от 0,4 до 0,8&nbsp;мм за один проход.</div></details><details name="faq" data-cin-faq><summary>Работаете ли вы с подъёмными рельсами мачты?<span class="pm" aria-hidden="true"></span></summary><div class="body">Да. Подъёмный рельс на мачте штабелёра направляет грузовую каретку вверх и вниз. Его мы также обрабатываем на месте, не останавливая высотный склад.</div></details></div>
   </div>
 </section>
 <section class="band-img" aria-label="Шлифовка"><img src="../img/akzent-schleifen.webp" srcset="../img/akzent-schleifen-s.webp 810w, ../img/akzent-schleifen.webp 1200w" sizes="100vw" width="1200" height="800" alt="Углошлифовальная машина с искрами при обработке стали" loading="lazy" decoding="async" data-parallax><div class="wrap"><h2>Шлифовка, это точная работа.</h2></div></section>
@@ -1481,9 +1498,7 @@ p,li{text-wrap:pretty}
   <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg>
 </button>
 
-<script type="application/ld+json">
-{"@context":"https://schema.org","@type":"LocalBusiness","name":"RackRail Solutions","legalName":"RRS Rack Rail Solutions GmbH","description":"Шлифовка и измерение ходовых рельсов кранов-штабелёров на высотных складах. Репрофилирование без остановки склада.","sameAs":["https://www.instagram.com/rackrailsolution","https://www.facebook.com/rackrailsolution","https://www.linkedin.com/company/rackrailsolution","https://www.tiktok.com/@rackrailsolution"],"email":"info@rackrail-solutions.com","foundingDate":"2026","address":{"@type":"PostalAddress","streetAddress":"Heinrichstraße 9-23","postalCode":"51373","addressLocality":"Leverkusen","addressCountry":"DE"},"areaServed":["DE","AT","CH","BE","NL","FR","DK","SE"],"knowsAbout":["Шлифовка рельсов","Краны-штабелёры","Высотные склады","Крановые пути"]}
-</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "LocalBusiness", "name": "RackRail Solutions", "legalName": "RRS Rack Rail Solutions GmbH", "description": "Шлифовка и измерение ходовых рельсов кранов-штабелёров на высотных складах. Репрофилирование без остановки склада.", "email": "info@rackrail-solutions.com", "foundingDate": "2026", "address": {"@type": "PostalAddress", "streetAddress": "Heinrichstraße 9-23", "postalCode": "51373", "addressLocality": "Leverkusen", "addressCountry": "DE"}, "areaServed": ["DE", "AT", "CH", "BE", "NL", "FR", "DK", "SE"], "knowsAbout": ["Шлифовка рельсов", "Краны-штабелёры", "Высотные склады", "Крановые пути"]}</script>
 
 <script src="../vendor/lenis.min.js" defer></script>
 <script src="../vendor/motion.min.js" defer></script>
@@ -2211,7 +2226,8 @@ p,li{text-wrap:pretty}
   }
 })();
 </script>
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Как быстро вы можете приехать?", "acceptedAnswer": {"@type": "Answer", "text": "Как правило, в течение 14 дней. Мы работаем также по выходным и в технологические паузы, чтобы простой был минимальным."}}, {"@type": "Question", "name": "Как понять, что рельс пора шлифовать?", "acceptedAnswer": {"@type": "Answer", "text": "Не позднее замены ходовых колёс и когда контактная поверхность занимает всю ширину головки. Другие признаки: растущий шум хода, вибрация от стыков и видимая волнообразность на поверхности катания."}}, {"@type": "Question", "name": "Вы также свариваете стыки рельсов?", "acceptedAnswer": {"@type": "Answer", "text": "Да, если это нужно для чистого результата шлифовки. Просевшие стыки и изломы рельсов свариваем в ходе работ и затем шлифуем заподлицо по профилю. Наше основное направление остаётся шлифовка."}}]}</script>
-<script src="../js/cinematic.js?v=5" defer></script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Как быстро вы можете приехать?", "acceptedAnswer": {"@type": "Answer", "text": "Как правило, в течение 14 дней. Мы работаем также по выходным и в технологические паузы, чтобы простой был минимальным."}}, {"@type": "Question", "name": "Как понять, что рельс пора шлифовать?", "acceptedAnswer": {"@type": "Answer", "text": "Не позднее замены ходовых колёс и когда контактная поверхность занимает всю ширину головки. Другие признаки: растущий шум хода, вибрация от стыков и видимая волнообразность на поверхности катания."}}, {"@type": "Question", "name": "Вы также свариваете стыки рельсов?", "acceptedAnswer": {"@type": "Answer", "text": "Да, если это нужно для чистого результата шлифовки. Просевшие стыки и изломы рельсов свариваем в ходе работ и затем шлифуем заподлицо по профилю. Наше основное направление остаётся шлифовка."}}, {"@type": "Question", "name": "Нужно ли освобождать склад на время работ?", "acceptedAnswer": {"@type": "Answer", "text": "Нет. Искры при шлифовке охлаждаются, абразивная пыль связывается. Товар остаётся на стеллажах, мы работаем проход за проходом, пока остальная часть склада работает."}}, {"@type": "Question", "name": "С какими профилями рельсов вы работаете?", "acceptedAnswer": {"@type": "Answer", "text": "Со всеми распространёнными профилями от A65 до A150, верхний и нижний рельс, независимо от производителя штабелёра."}}, {"@type": "Question", "name": "Сколько метров рельса вы шлифуете за день?", "acceptedAnswer": {"@type": "Answer", "text": "До 120 м в день, в зависимости от состояния, доступа и профиля. Съём составляет от 0,4 до 0,8 мм за один проход."}}, {"@type": "Question", "name": "Работаете ли вы с подъёмными рельсами мачты?", "acceptedAnswer": {"@type": "Answer", "text": "Да. Подъёмный рельс на мачте штабелёра направляет грузовую каретку вверх и вниз. Его мы также обрабатываем на месте, не останавливая высотный склад."}}]}</script>
+<button type="button" id="cin-pause" class="cin-pause" aria-pressed="false" data-l-pause="Остановить анимацию" data-l-play="Возобновить анимацию"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="ic-pause" d="M8 5h3v14H8zM13 5h3v14h-3z"/><path class="ic-play" d="M8 5l11 7-11 7z"/></svg><span>Остановить анимацию</span></button>
+<script src="../js/cinematic.js?v=6" defer></script>
 </body>
 </html>

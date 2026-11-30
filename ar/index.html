@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self' 'unsafe-inline'; script-src 'self' 'sha256-li5V+c2KkiAfwQ7pqufPbRs/3q9dnvT496v366FwLRc='; img-src 'self' data:; font-src 'self'; manifest-src 'self'; media-src 'self'; connect-src 'self'; form-action 'self' mailto:; base-uri 'none'; object-src 'none'; upgrade-insecure-requests">
 <meta name="robots" content="index, follow">
-<meta name="theme-color" content="#ffffff">
+<meta name="theme-color" content="#06080c">
 <link rel="icon" href="../favicon-32.png" sizes="32x32" type="image/png">
 <link rel="apple-touch-icon" href="../apple-touch-icon.png">
 <link rel="manifest" href="../site.webmanifest">
@@ -1093,6 +1093,23 @@ p,li{text-wrap:pretty}
 .lead,.hero .lede{max-width:60ch}
 /* Explorer im Bernstein-Look */
 .holo-modes button[aria-pressed="true"]{border-color:var(--accent);box-shadow:var(--cin-glow)}
+
+/* Audit: Eingabefelder mobil 16px (kein iOS-Zoom), Klickflächen mind. 24px, Pause-Knopf (WCAG 2.2.2) */
+@media (max-width:900px){input,select,textarea{font-size:16px!important}}
+.svc-links a,.consent a,label a{display:inline-flex;align-items:center;min-height:24px}
+.cin-pause{position:fixed;z-index:30;left:16px;bottom:calc(16px + env(safe-area-inset-bottom,0px));display:inline-flex;align-items:center;gap:8px;min-height:40px;padding:0 14px 0 12px;
+  border-radius:999px;border:1px solid rgba(255,255,255,.14);background:rgba(8,10,14,.72);color:#e9edf3;font:600 .8rem/1 inherit;cursor:pointer;
+  -webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);touch-action:manipulation;transition:background .2s ease,border-color .2s ease}
+.cin-pause:hover{border-color:var(--accent)}
+.cin-pause:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.cin-pause svg{width:14px;height:14px;fill:currentColor}
+.cin-pause .ic-play{display:none}
+.cin-pause[aria-pressed="true"] .ic-play{display:inline}.cin-pause[aria-pressed="true"] .ic-pause{display:none}
+:root[data-theme="light"] .cin-pause{background:rgba(255,255,255,.85);color:#121417;border-color:rgba(0,0,0,.12)}
+@media (max-width:900px){.cin-pause{left:auto;right:16px;bottom:calc(150px + env(safe-area-inset-bottom,0px));min-height:40px;min-width:40px;justify-content:center}.cin-pause span{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}.cin-pause{padding:0}}
+.cin-paused *,.cin-paused *::before,.cin-paused *::after{animation-play-state:paused!important}
+.cin-paused .sparks,.cin-paused .cin-rail canvas,.cin-paused .cin-rail .head{visibility:hidden}
+@media (prefers-reduced-motion:reduce){.cin-pause{display:none}}
 </style>
 </head>
 <body>
@@ -1262,7 +1279,7 @@ p,li{text-wrap:pretty}
 <section class="faq-sec" id="faq" aria-labelledby="faq-h">
   <div class="wrap">
     <div class="reveal"><span class="eyebrow sec-eyebrow">الأسئلة الشائعة</span><h2 id="faq-h">ما يسأل عنه العملاء قبل أول عملية.</h2><p class="lead" style="margin-top:18px">إجابات مختصرة. وما تبقى نوضحه في مكالمة.</p></div>
-    <div class="faq reveal"><details name="faq"><summary>ما مدى سرعة وصولكم إلى الموقع؟<span class="pm" aria-hidden="true"></span></summary><div class="body">عادةً خلال 14 يومًا. نعمل أيضًا في عطلات نهاية الأسبوع وفترات توقف الإنتاج ليكون التوقف أقصر ما يمكن.</div></details><details name="faq"><summary>كيف أعرف أن القضيب يحتاج إلى جلخ؟<span class="pm" aria-hidden="true"></span></summary><div class="body">على أبعد تقدير عند تبديل العجلات وعندما يمتد سطح التلامس على كامل عرض رأس القضيب. ومن العلامات الأخرى: ازدياد ضجيج السير، والاهتزاز بسبب الوصلات، والتموّج المرئي على سطح السير.</div></details><details name="faq"><summary>هل تلحمون وصلات القضبان أيضًا؟<span class="pm" aria-hidden="true"></span></summary><div class="body">نعم، عند الحاجة للحصول على نتيجة جلخ نظيفة. نلحم الوصلات الهابطة وكسور القضبان ضمن العملية ثم نجلخها لتستوي مع المقطع. يبقى عملنا الأساسي هو الجلخ.</div></details></div>
+    <div class="faq reveal"><details name="faq"><summary>ما مدى سرعة وصولكم إلى الموقع؟<span class="pm" aria-hidden="true"></span></summary><div class="body">عادةً خلال 14 يومًا. نعمل أيضًا في عطلات نهاية الأسبوع وفترات توقف الإنتاج ليكون التوقف أقصر ما يمكن.</div></details><details name="faq"><summary>كيف أعرف أن القضيب يحتاج إلى جلخ؟<span class="pm" aria-hidden="true"></span></summary><div class="body">على أبعد تقدير عند تبديل العجلات وعندما يمتد سطح التلامس على كامل عرض رأس القضيب. ومن العلامات الأخرى: ازدياد ضجيج السير، والاهتزاز بسبب الوصلات، والتموّج المرئي على سطح السير.</div></details><details name="faq"><summary>هل تلحمون وصلات القضبان أيضًا؟<span class="pm" aria-hidden="true"></span></summary><div class="body">نعم، عند الحاجة للحصول على نتيجة جلخ نظيفة. نلحم الوصلات الهابطة وكسور القضبان ضمن العملية ثم نجلخها لتستوي مع المقطع. يبقى عملنا الأساسي هو الجلخ.</div></details><details name="faq" data-cin-faq><summary>هل يجب إخلاء المستودع أثناء العمل؟<span class="pm" aria-hidden="true"></span></summary><div class="body">لا. يتم تبريد شرر الجلخ وتثبيت الغبار الناتج. تبقى البضائع على الرفوف، ونعمل ممرًا تلو الآخر بينما يستمر باقي المنشأة في العمل.</div></details><details name="faq" data-cin-faq><summary>ما مقاطع القضبان التي تعملون عليها؟<span class="pm" aria-hidden="true"></span></summary><div class="body">جميع المقاطع الشائعة من A65 إلى A150، القضيب العلوي والسفلي، بغض النظر عن الشركة المصنعة لرافعة التخزين.</div></details><details name="faq" data-cin-faq><summary>كم مترًا من القضبان تجلخون في اليوم؟<span class="pm" aria-hidden="true"></span></summary><div class="body">حتى 120&nbsp;م في اليوم حسب الحالة وإمكانية الوصول والمقطع. تبلغ كمية الإزالة من 0.4 إلى 0.8&nbsp;مم في كل مرة جلخ.</div></details><details name="faq" data-cin-faq><summary>هل تعملون أيضًا على قضبان الرفع في الصاري؟<span class="pm" aria-hidden="true"></span></summary><div class="body">نعم. يوجّه قضيب الرفع في صاري رافعة التخزين عربة الرفع صعودًا وهبوطًا. نعالجه أيضًا في الموقع أثناء تشغيل المستودع.</div></details></div>
   </div>
 </section>
 <section class="band-img" aria-label="الجلخ"><img src="../img/akzent-schleifen.webp" srcset="../img/akzent-schleifen-s.webp 810w, ../img/akzent-schleifen.webp 1200w" sizes="100vw" width="1200" height="800" alt="آلة جلخ زاوية يتطاير منها الشرر أثناء العمل على الفولاذ" loading="lazy" decoding="async" data-parallax><div class="wrap"><h2>الجلخ عمل دقيق.</h2></div></section>
@@ -1481,9 +1498,7 @@ p,li{text-wrap:pretty}
   <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg>
 </button>
 
-<script type="application/ld+json">
-{"@context":"https://schema.org","@type":"LocalBusiness","name":"RackRail Solutions","legalName":"RRS Rack Rail Solutions GmbH","description":"جلخ وقياس قضبان سير رافعات التخزين في المستودعات العالية. إعادة التشكيل أثناء التشغيل.","sameAs":["https://www.instagram.com/rackrailsolution","https://www.facebook.com/rackrailsolution","https://www.linkedin.com/company/rackrailsolution","https://www.tiktok.com/@rackrailsolution"],"email":"info@rackrail-solutions.com","foundingDate":"2026","address":{"@type":"PostalAddress","streetAddress":"Heinrichstraße 9-23","postalCode":"51373","addressLocality":"Leverkusen","addressCountry":"DE"},"areaServed":["DE","AT","CH","BE","NL","FR","DK","SE"],"knowsAbout":["جلخ القضبان","رافعات التخزين","المستودعات العالية","مسارات الرافعات"]}
-</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "LocalBusiness", "name": "RackRail Solutions", "legalName": "RRS Rack Rail Solutions GmbH", "description": "جلخ وقياس قضبان سير رافعات التخزين في المستودعات العالية. إعادة التشكيل أثناء التشغيل.", "email": "info@rackrail-solutions.com", "foundingDate": "2026", "address": {"@type": "PostalAddress", "streetAddress": "Heinrichstraße 9-23", "postalCode": "51373", "addressLocality": "Leverkusen", "addressCountry": "DE"}, "areaServed": ["DE", "AT", "CH", "BE", "NL", "FR", "DK", "SE"], "knowsAbout": ["جلخ القضبان", "رافعات التخزين", "المستودعات العالية", "مسارات الرافعات"]}</script>
 
 <script src="../vendor/lenis.min.js" defer></script>
 <script src="../vendor/motion.min.js" defer></script>
@@ -2211,7 +2226,8 @@ p,li{text-wrap:pretty}
   }
 })();
 </script>
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "ما مدى سرعة وصولكم إلى الموقع؟", "acceptedAnswer": {"@type": "Answer", "text": "عادةً خلال 14 يومًا. نعمل أيضًا في عطلات نهاية الأسبوع وفترات توقف الإنتاج ليكون التوقف أقصر ما يمكن."}}, {"@type": "Question", "name": "كيف أعرف أن القضيب يحتاج إلى جلخ؟", "acceptedAnswer": {"@type": "Answer", "text": "على أبعد تقدير عند تبديل العجلات وعندما يمتد سطح التلامس على كامل عرض رأس القضيب. ومن العلامات الأخرى: ازدياد ضجيج السير، والاهتزاز بسبب الوصلات، والتموّج المرئي على سطح السير."}}, {"@type": "Question", "name": "هل تلحمون وصلات القضبان أيضًا؟", "acceptedAnswer": {"@type": "Answer", "text": "نعم، عند الحاجة للحصول على نتيجة جلخ نظيفة. نلحم الوصلات الهابطة وكسور القضبان ضمن العملية ثم نجلخها لتستوي مع المقطع. يبقى عملنا الأساسي هو الجلخ."}}]}</script>
-<script src="../js/cinematic.js?v=5" defer></script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "ما مدى سرعة وصولكم إلى الموقع؟", "acceptedAnswer": {"@type": "Answer", "text": "عادةً خلال 14 يومًا. نعمل أيضًا في عطلات نهاية الأسبوع وفترات توقف الإنتاج ليكون التوقف أقصر ما يمكن."}}, {"@type": "Question", "name": "كيف أعرف أن القضيب يحتاج إلى جلخ؟", "acceptedAnswer": {"@type": "Answer", "text": "على أبعد تقدير عند تبديل العجلات وعندما يمتد سطح التلامس على كامل عرض رأس القضيب. ومن العلامات الأخرى: ازدياد ضجيج السير، والاهتزاز بسبب الوصلات، والتموّج المرئي على سطح السير."}}, {"@type": "Question", "name": "هل تلحمون وصلات القضبان أيضًا؟", "acceptedAnswer": {"@type": "Answer", "text": "نعم، عند الحاجة للحصول على نتيجة جلخ نظيفة. نلحم الوصلات الهابطة وكسور القضبان ضمن العملية ثم نجلخها لتستوي مع المقطع. يبقى عملنا الأساسي هو الجلخ."}}, {"@type": "Question", "name": "هل يجب إخلاء المستودع أثناء العمل؟", "acceptedAnswer": {"@type": "Answer", "text": "لا. يتم تبريد شرر الجلخ وتثبيت الغبار الناتج. تبقى البضائع على الرفوف، ونعمل ممرًا تلو الآخر بينما يستمر باقي المنشأة في العمل."}}, {"@type": "Question", "name": "ما مقاطع القضبان التي تعملون عليها؟", "acceptedAnswer": {"@type": "Answer", "text": "جميع المقاطع الشائعة من A65 إلى A150، القضيب العلوي والسفلي، بغض النظر عن الشركة المصنعة لرافعة التخزين."}}, {"@type": "Question", "name": "كم مترًا من القضبان تجلخون في اليوم؟", "acceptedAnswer": {"@type": "Answer", "text": "حتى 120 م في اليوم حسب الحالة وإمكانية الوصول والمقطع. تبلغ كمية الإزالة من 0.4 إلى 0.8 مم في كل مرة جلخ."}}, {"@type": "Question", "name": "هل تعملون أيضًا على قضبان الرفع في الصاري؟", "acceptedAnswer": {"@type": "Answer", "text": "نعم. يوجّه قضيب الرفع في صاري رافعة التخزين عربة الرفع صعودًا وهبوطًا. نعالجه أيضًا في الموقع أثناء تشغيل المستودع."}}]}</script>
+<button type="button" id="cin-pause" class="cin-pause" aria-pressed="false" data-l-pause="إيقاف الحركة" data-l-play="استئناف الحركة"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="ic-pause" d="M8 5h3v14H8zM13 5h3v14h-3z"/><path class="ic-play" d="M8 5l11 7-11 7z"/></svg><span>إيقاف الحركة</span></button>
+<script src="../js/cinematic.js?v=6" defer></script>
 </body>
 </html>

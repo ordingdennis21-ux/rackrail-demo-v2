@@ -180,3 +180,20 @@ p,li{text-wrap:pretty}
 .lead,.hero .lede{max-width:60ch}
 /* Explorer im Bernstein-Look */
 .holo-modes button[aria-pressed="true"]{border-color:var(--accent);box-shadow:var(--cin-glow)}
+
+/* Audit: Eingabefelder mobil 16px (kein iOS-Zoom), Klickflächen mind. 24px, Pause-Knopf (WCAG 2.2.2) */
+@media (max-width:900px){input,select,textarea{font-size:16px!important}}
+.svc-links a,.consent a,label a{display:inline-flex;align-items:center;min-height:24px}
+.cin-pause{position:fixed;z-index:30;left:16px;bottom:calc(16px + env(safe-area-inset-bottom,0px));display:inline-flex;align-items:center;gap:8px;min-height:40px;padding:0 14px 0 12px;
+  border-radius:999px;border:1px solid rgba(255,255,255,.14);background:rgba(8,10,14,.72);color:#e9edf3;font:600 .8rem/1 inherit;cursor:pointer;
+  -webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);touch-action:manipulation;transition:background .2s ease,border-color .2s ease}
+.cin-pause:hover{border-color:var(--accent)}
+.cin-pause:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.cin-pause svg{width:14px;height:14px;fill:currentColor}
+.cin-pause .ic-play{display:none}
+.cin-pause[aria-pressed="true"] .ic-play{display:inline}.cin-pause[aria-pressed="true"] .ic-pause{display:none}
+:root[data-theme="light"] .cin-pause{background:rgba(255,255,255,.85);color:#121417;border-color:rgba(0,0,0,.12)}
+@media (max-width:900px){.cin-pause{left:auto;right:16px;bottom:calc(150px + env(safe-area-inset-bottom,0px));min-height:40px;min-width:40px;justify-content:center}.cin-pause span{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}.cin-pause{padding:0}}
+.cin-paused *,.cin-paused *::before,.cin-paused *::after{animation-play-state:paused!important}
+.cin-paused .sparks,.cin-paused .cin-rail canvas,.cin-paused .cin-rail .head{visibility:hidden}
+@media (prefers-reduced-motion:reduce){.cin-pause{display:none}}
