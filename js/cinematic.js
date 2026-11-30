@@ -105,8 +105,11 @@
       setInterval(function(){
         if(!vis||document.hidden)return;
         h.classList.add("cw-out");
-        setTimeout(function(){i=(i+1)%ph.length;h.innerHTML=wordsHTML(ph[i]);h.classList.remove("cw-out");h.classList.add("cw-in");
-          requestAnimationFrame(function(){requestAnimationFrame(function(){h.classList.remove("cw-in");});});},650);
+        setTimeout(function(){
+          i=(i+1)%ph.length;h.innerHTML=wordsHTML(ph[i]);
+          h.classList.add("cw-in");h.classList.remove("cw-out");
+          setTimeout(function(){h.classList.remove("cw-in");},1600);
+        },420);
       },5200);
     }
     (document.fonts&&document.fonts.ready?document.fonts.ready:Promise.resolve()).then(start);

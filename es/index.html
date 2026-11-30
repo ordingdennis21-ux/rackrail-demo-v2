@@ -1079,10 +1079,13 @@ input[type="file"]:hover::file-selector-button{background:var(--accent)}
   .cin-grind{height:auto}
   .cin-grind .stick{position:static;height:auto;padding-block:64px}
 }
-/* Wechselnde Überschrift: Wörter steigen mit Unschärfe auf */
-#hero-h .cw{display:inline-block;transition:opacity .6s cubic-bezier(.22,1,.36,1) calc(var(--k)*70ms),transform .7s cubic-bezier(.22,1,.36,1) calc(var(--k)*70ms),filter .6s ease calc(var(--k)*70ms)}
-#hero-h.cw-out{transition:opacity .45s ease,filter .45s ease,transform .45s ease;opacity:0;filter:blur(8px);transform:translateY(-10px)}
-#hero-h.cw-in .cw{opacity:0;transform:translateY(28px);filter:blur(10px);transition:none}
+/* Wechselnde Überschrift: Wörter steigen auf (nur transform/opacity, ruckelfrei) */
+#hero-h{transition:opacity .4s ease,transform .4s ease}
+#hero-h.cw-out{opacity:0;transform:translateY(-8px)}
+#hero-h .cw{display:inline-block}
+#hero-h.cw-in .cw{animation:cw-rise .7s cubic-bezier(.22,1,.36,1) both;animation-delay:calc(var(--k)*70ms)}
+@keyframes cw-rise{from{opacity:0;transform:translateY(.35em)}to{opacity:1;transform:none}}
+
 /* Typografie-Feinschliff */
 h1,h2,h3{text-wrap:balance}
 p,li{text-wrap:pretty}
@@ -2209,6 +2212,6 @@ p,li{text-wrap:pretty}
 })();
 </script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "¿Con qué rapidez pueden estar en nuestras instalaciones?", "acceptedAnswer": {"@type": "Answer", "text": "Normalmente en un plazo de 14 días. Trabajamos también en fines de semana y durante paradas de producción para que su instalación esté parada el menor tiempo posible."}}, {"@type": "Question", "name": "¿Cómo sé que el carril necesita amolado?", "acceptedAnswer": {"@type": "Answer", "text": "A más tardar cuando se cambian las ruedas y cuando la superficie de contacto se extiende por todo el ancho de la cabeza. Otras señales son el aumento del ruido de marcha, las vibraciones en las juntas y el desgaste ondulatorio visible en la superficie de rodadura."}}, {"@type": "Question", "name": "¿Sueldan también las juntas?", "acceptedAnswer": {"@type": "Answer", "text": "Sí, cuando es necesario para un buen resultado del amolado. Las juntas hundidas y las roturas de carril se sueldan dentro de la intervención y después se amolan a ras del perfil. Nuestro negocio principal sigue siendo el amolado."}}]}</script>
-<script src="../js/cinematic.js?v=4" defer></script>
+<script src="../js/cinematic.js?v=5" defer></script>
 </body>
 </html>

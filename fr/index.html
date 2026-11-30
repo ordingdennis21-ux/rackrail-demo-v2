@@ -1079,10 +1079,13 @@ input[type="file"]:hover::file-selector-button{background:var(--accent)}
   .cin-grind{height:auto}
   .cin-grind .stick{position:static;height:auto;padding-block:64px}
 }
-/* Wechselnde Überschrift: Wörter steigen mit Unschärfe auf */
-#hero-h .cw{display:inline-block;transition:opacity .6s cubic-bezier(.22,1,.36,1) calc(var(--k)*70ms),transform .7s cubic-bezier(.22,1,.36,1) calc(var(--k)*70ms),filter .6s ease calc(var(--k)*70ms)}
-#hero-h.cw-out{transition:opacity .45s ease,filter .45s ease,transform .45s ease;opacity:0;filter:blur(8px);transform:translateY(-10px)}
-#hero-h.cw-in .cw{opacity:0;transform:translateY(28px);filter:blur(10px);transition:none}
+/* Wechselnde Überschrift: Wörter steigen auf (nur transform/opacity, ruckelfrei) */
+#hero-h{transition:opacity .4s ease,transform .4s ease}
+#hero-h.cw-out{opacity:0;transform:translateY(-8px)}
+#hero-h .cw{display:inline-block}
+#hero-h.cw-in .cw{animation:cw-rise .7s cubic-bezier(.22,1,.36,1) both;animation-delay:calc(var(--k)*70ms)}
+@keyframes cw-rise{from{opacity:0;transform:translateY(.35em)}to{opacity:1;transform:none}}
+
 /* Typografie-Feinschliff */
 h1,h2,h3{text-wrap:balance}
 p,li{text-wrap:pretty}
@@ -2209,6 +2212,6 @@ p,li{text-wrap:pretty}
 })();
 </script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Sous quel délai pouvez-vous intervenir ?", "acceptedAnswer": {"@type": "Answer", "text": "En général sous 14 jours. Nous travaillons aussi le week-end et pendant les arrêts de production, pour que votre installation soit immobilisée le moins longtemps possible."}}, {"@type": "Question", "name": "Comment savoir si le rail doit être meulé ?", "acceptedAnswer": {"@type": "Answer", "text": "Au plus tard lors du remplacement des galets et lorsque la surface de contact s'étend sur toute la largeur du champignon. Autres signes : bruit de roulement croissant, vibrations aux joints et usure ondulatoire visible sur la table de roulement."}}, {"@type": "Question", "name": "Soudez-vous aussi les joints de rail ?", "acceptedAnswer": {"@type": "Answer", "text": "Oui, lorsque cela est nécessaire pour un bon résultat de meulage. Les joints affaissés et les ruptures de rail sont soudés dans le cadre de l'intervention, puis meulés au profil. Notre cœur de métier reste le meulage."}}]}</script>
-<script src="../js/cinematic.js?v=4" defer></script>
+<script src="../js/cinematic.js?v=5" defer></script>
 </body>
 </html>
