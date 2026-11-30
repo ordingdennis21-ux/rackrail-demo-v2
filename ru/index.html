@@ -1110,6 +1110,30 @@ p,li{text-wrap:pretty}
 .cin-paused *,.cin-paused *::before,.cin-paused *::after{animation-play-state:paused!important}
 .cin-paused .sparks,.cin-paused .cin-rail canvas,.cin-paused .cin-rail .head{visibility:hidden}
 @media (prefers-reduced-motion:reduce){.cin-pause{display:none}}
+
+/* Weiche Übergänge (View Transitions) */
+@media (prefers-reduced-motion:no-preference){
+  @view-transition{navigation:auto}
+  header.top{view-transition-name:site-header}
+  ::view-transition-old(root),::view-transition-new(root){animation-duration:.45s;animation-timing-function:cubic-bezier(.23,1,.32,1)}
+  ::view-transition-group(site-header){animation-duration:0s}
+  /* Hell/Dunkel: Kreis öffnet sich vom Umschalter aus */
+  html.cin-theme-vt::view-transition-old(root){animation:none}
+  html.cin-theme-vt::view-transition-new(root){animation:cin-circle .6s cubic-bezier(.23,1,.32,1)}
+  @keyframes cin-circle{from{clip-path:circle(0 at var(--vt-x,90%) var(--vt-y,4%))}to{clip-path:circle(150vmax at var(--vt-x,90%) var(--vt-y,4%))}}
+}
+
+/* Scroll-Effekte direkt per CSS (wo unterstützt), JS bleibt als Rückfall */
+@supports (animation-timeline: view()){
+  @media (prefers-reduced-motion:no-preference){
+    .hero .wrap{animation:cin-hero-exit linear both;animation-timeline:view();animation-range:exit 0% exit 70%}
+    @keyframes cin-hero-exit{to{opacity:0;transform:translateY(-6vh) scale(.97)}}
+    .steps::before{animation:cin-grow linear both;animation-timeline:view();animation-range:entry 20% cover 55%;transform:scaleX(0)}
+    @keyframes cin-grow{to{transform:scaleX(1)}}
+    .sec-head h2{animation:cin-tighten linear both;animation-timeline:view();animation-range:entry 0% cover 35%}
+    @keyframes cin-tighten{from{letter-spacing:.02em;opacity:.35}to{letter-spacing:-.035em;opacity:1}}
+  }
+}
 </style>
 </head>
 <body>
@@ -2228,6 +2252,6 @@ p,li{text-wrap:pretty}
 </script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Как быстро вы можете приехать?", "acceptedAnswer": {"@type": "Answer", "text": "Как правило, в течение 14 дней. Мы работаем также по выходным и в технологические паузы, чтобы простой был минимальным."}}, {"@type": "Question", "name": "Как понять, что рельс пора шлифовать?", "acceptedAnswer": {"@type": "Answer", "text": "Не позднее замены ходовых колёс и когда контактная поверхность занимает всю ширину головки. Другие признаки: растущий шум хода, вибрация от стыков и видимая волнообразность на поверхности катания."}}, {"@type": "Question", "name": "Вы также свариваете стыки рельсов?", "acceptedAnswer": {"@type": "Answer", "text": "Да, если это нужно для чистого результата шлифовки. Просевшие стыки и изломы рельсов свариваем в ходе работ и затем шлифуем заподлицо по профилю. Наше основное направление остаётся шлифовка."}}, {"@type": "Question", "name": "Нужно ли освобождать склад на время работ?", "acceptedAnswer": {"@type": "Answer", "text": "Нет. Искры при шлифовке охлаждаются, абразивная пыль связывается. Товар остаётся на стеллажах, мы работаем проход за проходом, пока остальная часть склада работает."}}, {"@type": "Question", "name": "С какими профилями рельсов вы работаете?", "acceptedAnswer": {"@type": "Answer", "text": "Со всеми распространёнными профилями от A65 до A150, верхний и нижний рельс, независимо от производителя штабелёра."}}, {"@type": "Question", "name": "Сколько метров рельса вы шлифуете за день?", "acceptedAnswer": {"@type": "Answer", "text": "До 120 м в день, в зависимости от состояния, доступа и профиля. Съём составляет от 0,4 до 0,8 мм за один проход."}}, {"@type": "Question", "name": "Работаете ли вы с подъёмными рельсами мачты?", "acceptedAnswer": {"@type": "Answer", "text": "Да. Подъёмный рельс на мачте штабелёра направляет грузовую каретку вверх и вниз. Его мы также обрабатываем на месте, не останавливая высотный склад."}}]}</script>
 <button type="button" id="cin-pause" class="cin-pause" aria-pressed="false" data-l-pause="Остановить анимацию" data-l-play="Возобновить анимацию"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="ic-pause" d="M8 5h3v14H8zM13 5h3v14h-3z"/><path class="ic-play" d="M8 5l11 7-11 7z"/></svg><span>Остановить анимацию</span></button>
-<script src="../js/cinematic.js?v=6" defer></script>
+<script src="../js/cinematic.js?v=8" defer></script>
 </body>
 </html>

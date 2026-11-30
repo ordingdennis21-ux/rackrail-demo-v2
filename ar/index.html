@@ -1110,6 +1110,30 @@ p,li{text-wrap:pretty}
 .cin-paused *,.cin-paused *::before,.cin-paused *::after{animation-play-state:paused!important}
 .cin-paused .sparks,.cin-paused .cin-rail canvas,.cin-paused .cin-rail .head{visibility:hidden}
 @media (prefers-reduced-motion:reduce){.cin-pause{display:none}}
+
+/* Weiche Übergänge (View Transitions) */
+@media (prefers-reduced-motion:no-preference){
+  @view-transition{navigation:auto}
+  header.top{view-transition-name:site-header}
+  ::view-transition-old(root),::view-transition-new(root){animation-duration:.45s;animation-timing-function:cubic-bezier(.23,1,.32,1)}
+  ::view-transition-group(site-header){animation-duration:0s}
+  /* Hell/Dunkel: Kreis öffnet sich vom Umschalter aus */
+  html.cin-theme-vt::view-transition-old(root){animation:none}
+  html.cin-theme-vt::view-transition-new(root){animation:cin-circle .6s cubic-bezier(.23,1,.32,1)}
+  @keyframes cin-circle{from{clip-path:circle(0 at var(--vt-x,90%) var(--vt-y,4%))}to{clip-path:circle(150vmax at var(--vt-x,90%) var(--vt-y,4%))}}
+}
+
+/* Scroll-Effekte direkt per CSS (wo unterstützt), JS bleibt als Rückfall */
+@supports (animation-timeline: view()){
+  @media (prefers-reduced-motion:no-preference){
+    .hero .wrap{animation:cin-hero-exit linear both;animation-timeline:view();animation-range:exit 0% exit 70%}
+    @keyframes cin-hero-exit{to{opacity:0;transform:translateY(-6vh) scale(.97)}}
+    .steps::before{animation:cin-grow linear both;animation-timeline:view();animation-range:entry 20% cover 55%;transform:scaleX(0)}
+    @keyframes cin-grow{to{transform:scaleX(1)}}
+    .sec-head h2{animation:cin-tighten linear both;animation-timeline:view();animation-range:entry 0% cover 35%}
+    @keyframes cin-tighten{from{letter-spacing:.02em;opacity:.35}to{letter-spacing:-.035em;opacity:1}}
+  }
+}
 </style>
 </head>
 <body>
@@ -2228,6 +2252,6 @@ p,li{text-wrap:pretty}
 </script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "ما مدى سرعة وصولكم إلى الموقع؟", "acceptedAnswer": {"@type": "Answer", "text": "عادةً خلال 14 يومًا. نعمل أيضًا في عطلات نهاية الأسبوع وفترات توقف الإنتاج ليكون التوقف أقصر ما يمكن."}}, {"@type": "Question", "name": "كيف أعرف أن القضيب يحتاج إلى جلخ؟", "acceptedAnswer": {"@type": "Answer", "text": "على أبعد تقدير عند تبديل العجلات وعندما يمتد سطح التلامس على كامل عرض رأس القضيب. ومن العلامات الأخرى: ازدياد ضجيج السير، والاهتزاز بسبب الوصلات، والتموّج المرئي على سطح السير."}}, {"@type": "Question", "name": "هل تلحمون وصلات القضبان أيضًا؟", "acceptedAnswer": {"@type": "Answer", "text": "نعم، عند الحاجة للحصول على نتيجة جلخ نظيفة. نلحم الوصلات الهابطة وكسور القضبان ضمن العملية ثم نجلخها لتستوي مع المقطع. يبقى عملنا الأساسي هو الجلخ."}}, {"@type": "Question", "name": "هل يجب إخلاء المستودع أثناء العمل؟", "acceptedAnswer": {"@type": "Answer", "text": "لا. يتم تبريد شرر الجلخ وتثبيت الغبار الناتج. تبقى البضائع على الرفوف، ونعمل ممرًا تلو الآخر بينما يستمر باقي المنشأة في العمل."}}, {"@type": "Question", "name": "ما مقاطع القضبان التي تعملون عليها؟", "acceptedAnswer": {"@type": "Answer", "text": "جميع المقاطع الشائعة من A65 إلى A150، القضيب العلوي والسفلي، بغض النظر عن الشركة المصنعة لرافعة التخزين."}}, {"@type": "Question", "name": "كم مترًا من القضبان تجلخون في اليوم؟", "acceptedAnswer": {"@type": "Answer", "text": "حتى 120 م في اليوم حسب الحالة وإمكانية الوصول والمقطع. تبلغ كمية الإزالة من 0.4 إلى 0.8 مم في كل مرة جلخ."}}, {"@type": "Question", "name": "هل تعملون أيضًا على قضبان الرفع في الصاري؟", "acceptedAnswer": {"@type": "Answer", "text": "نعم. يوجّه قضيب الرفع في صاري رافعة التخزين عربة الرفع صعودًا وهبوطًا. نعالجه أيضًا في الموقع أثناء تشغيل المستودع."}}]}</script>
 <button type="button" id="cin-pause" class="cin-pause" aria-pressed="false" data-l-pause="إيقاف الحركة" data-l-play="استئناف الحركة"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="ic-pause" d="M8 5h3v14H8zM13 5h3v14h-3z"/><path class="ic-play" d="M8 5l11 7-11 7z"/></svg><span>إيقاف الحركة</span></button>
-<script src="../js/cinematic.js?v=6" defer></script>
+<script src="../js/cinematic.js?v=8" defer></script>
 </body>
 </html>

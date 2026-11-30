@@ -1110,6 +1110,30 @@ p,li{text-wrap:pretty}
 .cin-paused *,.cin-paused *::before,.cin-paused *::after{animation-play-state:paused!important}
 .cin-paused .sparks,.cin-paused .cin-rail canvas,.cin-paused .cin-rail .head{visibility:hidden}
 @media (prefers-reduced-motion:reduce){.cin-pause{display:none}}
+
+/* Weiche Übergänge (View Transitions) */
+@media (prefers-reduced-motion:no-preference){
+  @view-transition{navigation:auto}
+  header.top{view-transition-name:site-header}
+  ::view-transition-old(root),::view-transition-new(root){animation-duration:.45s;animation-timing-function:cubic-bezier(.23,1,.32,1)}
+  ::view-transition-group(site-header){animation-duration:0s}
+  /* Hell/Dunkel: Kreis öffnet sich vom Umschalter aus */
+  html.cin-theme-vt::view-transition-old(root){animation:none}
+  html.cin-theme-vt::view-transition-new(root){animation:cin-circle .6s cubic-bezier(.23,1,.32,1)}
+  @keyframes cin-circle{from{clip-path:circle(0 at var(--vt-x,90%) var(--vt-y,4%))}to{clip-path:circle(150vmax at var(--vt-x,90%) var(--vt-y,4%))}}
+}
+
+/* Scroll-Effekte direkt per CSS (wo unterstützt), JS bleibt als Rückfall */
+@supports (animation-timeline: view()){
+  @media (prefers-reduced-motion:no-preference){
+    .hero .wrap{animation:cin-hero-exit linear both;animation-timeline:view();animation-range:exit 0% exit 70%}
+    @keyframes cin-hero-exit{to{opacity:0;transform:translateY(-6vh) scale(.97)}}
+    .steps::before{animation:cin-grow linear both;animation-timeline:view();animation-range:entry 20% cover 55%;transform:scaleX(0)}
+    @keyframes cin-grow{to{transform:scaleX(1)}}
+    .sec-head h2{animation:cin-tighten linear both;animation-timeline:view();animation-range:entry 0% cover 35%}
+    @keyframes cin-tighten{from{letter-spacing:.02em;opacity:.35}to{letter-spacing:-.035em;opacity:1}}
+  }
+}
 </style>
 </head>
 <body>
@@ -2228,6 +2252,6 @@ p,li{text-wrap:pretty}
 </script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "In quanto tempo potete essere sul posto?", "acceptedAnswer": {"@type": "Answer", "text": "Di norma entro 14 giorni. Lavoriamo anche nei weekend e durante le pause di produzione, così il vostro impianto resta fermo il meno possibile."}}, {"@type": "Question", "name": "Come capisco che la rotaia va molata?", "acceptedAnswer": {"@type": "Answer", "text": "Al più tardi quando si sostituiscono le ruote e quando la superficie di contatto si estende su tutta la larghezza del fungo. Altri segnali sono il rumore di marcia crescente, le vibrazioni ai giunti e le ondulazioni visibili sulla superficie di rotolamento."}}, {"@type": "Question", "name": "Saldate anche i giunti?", "acceptedAnswer": {"@type": "Answer", "text": "Sì, quando serve per un buon risultato di molatura. Giunti abbassati e rotture della rotaia vengono saldati nell'ambito dell'intervento e poi molati a filo del profilo. Il nostro core business resta la molatura."}}, {"@type": "Question", "name": "Il magazzino deve essere svuotato per l’intervento?", "acceptedAnswer": {"@type": "Answer", "text": "No. Le scintille di rettifica vengono raffreddate e il materiale asportato viene legato. La merce resta a scaffale e lavoriamo corsia per corsia, mentre il resto dell’impianto continua a funzionare."}}, {"@type": "Question", "name": "Su quali profili di rotaia lavorate?", "acceptedAnswer": {"@type": "Answer", "text": "Su tutti i profili comuni da A65 ad A150, rotaia superiore e inferiore, indipendentemente dal costruttore del trasloelevatore."}}, {"@type": "Question", "name": "Quanti metri di rotaia rettificate al giorno?", "acceptedAnswer": {"@type": "Answer", "text": "Fino a 120 m al giorno, a seconda di stato, accesso e profilo. L’asportazione è di 0,4–0,8 mm per passata."}}, {"@type": "Question", "name": "Lavorate anche sulle rotaie di sollevamento?", "acceptedAnswer": {"@type": "Answer", "text": "Sì. La rotaia di sollevamento sul montante del trasloelevatore guida il carrello su e giù. Interveniamo anche su di essa in loco, con il magazzino in funzione."}}]}</script>
 <button type="button" id="cin-pause" class="cin-pause" aria-pressed="false" data-l-pause="Ferma animazioni" data-l-play="Riprendi animazioni"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="ic-pause" d="M8 5h3v14H8zM13 5h3v14h-3z"/><path class="ic-play" d="M8 5l11 7-11 7z"/></svg><span>Ferma animazioni</span></button>
-<script src="../js/cinematic.js?v=6" defer></script>
+<script src="../js/cinematic.js?v=8" defer></script>
 </body>
 </html>

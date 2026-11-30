@@ -197,3 +197,27 @@ p,li{text-wrap:pretty}
 .cin-paused *,.cin-paused *::before,.cin-paused *::after{animation-play-state:paused!important}
 .cin-paused .sparks,.cin-paused .cin-rail canvas,.cin-paused .cin-rail .head{visibility:hidden}
 @media (prefers-reduced-motion:reduce){.cin-pause{display:none}}
+
+/* Weiche Übergänge (View Transitions) */
+@media (prefers-reduced-motion:no-preference){
+  @view-transition{navigation:auto}
+  header.top{view-transition-name:site-header}
+  ::view-transition-old(root),::view-transition-new(root){animation-duration:.45s;animation-timing-function:cubic-bezier(.23,1,.32,1)}
+  ::view-transition-group(site-header){animation-duration:0s}
+  /* Hell/Dunkel: Kreis öffnet sich vom Umschalter aus */
+  html.cin-theme-vt::view-transition-old(root){animation:none}
+  html.cin-theme-vt::view-transition-new(root){animation:cin-circle .6s cubic-bezier(.23,1,.32,1)}
+  @keyframes cin-circle{from{clip-path:circle(0 at var(--vt-x,90%) var(--vt-y,4%))}to{clip-path:circle(150vmax at var(--vt-x,90%) var(--vt-y,4%))}}
+}
+
+/* Scroll-Effekte direkt per CSS (wo unterstützt), JS bleibt als Rückfall */
+@supports (animation-timeline: view()){
+  @media (prefers-reduced-motion:no-preference){
+    .hero .wrap{animation:cin-hero-exit linear both;animation-timeline:view();animation-range:exit 0% exit 70%}
+    @keyframes cin-hero-exit{to{opacity:0;transform:translateY(-6vh) scale(.97)}}
+    .steps::before{animation:cin-grow linear both;animation-timeline:view();animation-range:entry 20% cover 55%;transform:scaleX(0)}
+    @keyframes cin-grow{to{transform:scaleX(1)}}
+    .sec-head h2{animation:cin-tighten linear both;animation-timeline:view();animation-range:entry 0% cover 35%}
+    @keyframes cin-tighten{from{letter-spacing:.02em;opacity:.35}to{letter-spacing:-.035em;opacity:1}}
+  }
+}

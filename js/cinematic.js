@@ -81,7 +81,7 @@
   function clamp(v){return v<0?0:v>1?1:v;}
   function onScroll(){
     var vh=innerHeight;
-    if(steps){var r=steps.getBoundingClientRect();steps.style.setProperty("--cin-p",reduce?1:clamp((vh*.85-r.top)/(vh*.6)).toFixed(3));}
+    if(steps&&!(window.CSS&&CSS.supports("animation-timeline: view()"))){var r=steps.getBoundingClientRect();steps.style.setProperty("--cin-p",reduce?1:clamp((vh*.85-r.top)/(vh*.6)).toFixed(3));}
     if(stage){var g=grind.getBoundingClientRect(),span=Math.max(1,g.height-vh);var p=reduce?1:clamp((-g.top+vh*.05)/(span*.9));
       stage.style.setProperty("--cin-g",p.toFixed(4));if(stage._seek)stage._seek(p);}
   }
@@ -96,6 +96,18 @@ window.cinPaused=function(){return document.documentElement.classList.contains("
   var init=false;try{init=localStorage.getItem(KEY)==="off";}catch(e){}set(init);
   b.addEventListener("click",function(){set(!window.cinPaused());});})();
 
+/* 0b. Hell/Dunkel mit Kreis-Übergang */
+(function(){var b=document.getElementById("theme-toggle");if(!b||!document.startViewTransition)return;
+  if(window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches)return;
+  var pass=false,root=document.documentElement;
+  b.addEventListener("click",function(e){if(pass)return;e.stopImmediatePropagation();e.preventDefault();
+    var r=b.getBoundingClientRect();root.style.setProperty("--vt-x",(r.left+r.width/2)+"px");root.style.setProperty("--vt-y",(r.top+r.height/2)+"px");
+    root.classList.add("cin-theme-vt");
+    var vt=document.startViewTransition(function(){pass=true;b.click();pass=false;});
+    vt.finished.finally(function(){root.classList.remove("cin-theme-vt");});
+  },true);
+})();
+
 /* 5. Wechselnde Startüberschrift (Kino-Übergang), 6. Explorer läuft von selbst, 7. Hubschienen-Film spielt im Bild */
 (function(){
   "use strict";
@@ -105,7 +117,7 @@ window.cinPaused=function(){return document.documentElement.classList.contains("
   if(h&&h.getAttribute("data-rotate")){
     var ph=h.getAttribute("data-rotate").split("|"),i=0,vis=true;
     function wordsHTML(t){return t.split(" ").map(function(w,k){return '<span class="cw" style="--k:'+k+'">'+w.replace(/&/g,"&amp;").replace(/</g,"&lt;")+'</span>';}).join(" ");}
-    function reserve(){var cur=h.innerHTML,mh=0;h.style.minHeight="";ph.forEach(function(t){h.textContent=t;mh=Math.max(mh,h.offsetHeight);});h.innerHTML=cur;h.style.minHeight=mh+"px";}
+    function reserve(){var c=h.cloneNode(false);c.removeAttribute("id");c.setAttribute("aria-hidden","true");c.style.cssText="position:absolute;visibility:hidden;pointer-events:none;left:0;top:0;min-height:0;width:"+h.getBoundingClientRect().width+"px";h.parentNode.appendChild(c);var mh=0;ph.forEach(function(t){c.textContent=t;mh=Math.max(mh,c.offsetHeight);});c.remove();h.style.minHeight=mh+"px";}
     function start(){
       reserve();addEventListener("resize",reserve,{passive:true});
       if(reduce||ph.length<2)return;
