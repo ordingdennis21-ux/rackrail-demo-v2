@@ -99,14 +99,15 @@ html{scroll-padding-top:calc(var(--hh,64px) + 12px)}
 [tabindex="-1"]:focus{outline:none}
 .hero h1{overflow-wrap:break-word;hyphens:auto}
 
-/* 14. Startfoto: größer und nach rechts gerückt, damit Schleifmaschine und Funken neben dem Text stehen */
+/* 14. Startfoto: füllt die rechte Seite in voller Höhe, weicher Übergang zum Text, keine harten Bildkanten */
 @media (min-width:901px){
-  .hero-bg img[data-parallax],.hero-bg img{position:absolute;left:auto;right:-6%;top:auto;bottom:-4%;width:92%;height:auto;min-height:0;object-fit:contain;transform:none!important;filter:saturate(.95) contrast(1.06) brightness(.9)}
+  .hero-bg img[data-parallax],.hero-bg img{position:absolute;left:auto;right:0;top:0;bottom:0;width:72%;height:100%;min-height:0;object-fit:cover;object-position:58% 60%;transform:none!important;filter:saturate(.95) contrast(1.06) brightness(.9)}
   .cine .hero-bg img{filter:saturate(.95) contrast(1.06) brightness(.9)}
   .hero-bg{background:#06080c}
-  .hero-bg::after{background:linear-gradient(90deg,#06080c 0%,#06080c 14%,rgba(6,8,12,.86) 30%,rgba(6,8,12,.25) 52%,rgba(6,8,12,.05) 100%),linear-gradient(180deg,#06080c 0%,rgba(6,8,12,0) 22%),linear-gradient(0deg,rgba(6,8,12,.7) 0%,rgba(6,8,12,0) 18%)}
+  .hero-bg::after{background:linear-gradient(90deg,#06080c 0%,#06080c 26%,rgba(6,8,12,.82) 38%,rgba(6,8,12,.3) 56%,rgba(6,8,12,.05) 100%),linear-gradient(180deg,rgba(6,8,12,.55) 0%,rgba(6,8,12,0) 18%),linear-gradient(0deg,rgba(6,8,12,.75) 0%,rgba(6,8,12,0) 22%)}
+  [dir="rtl"] .hero-bg img[data-parallax],[dir="rtl"] .hero-bg img{right:auto;left:0;transform:scaleX(-1)!important}
+  [dir="rtl"] .hero-bg::after{background:linear-gradient(270deg,#06080c 0%,#06080c 26%,rgba(6,8,12,.82) 38%,rgba(6,8,12,.3) 56%,rgba(6,8,12,.05) 100%),linear-gradient(180deg,rgba(6,8,12,.55) 0%,rgba(6,8,12,0) 18%),linear-gradient(0deg,rgba(6,8,12,.75) 0%,rgba(6,8,12,0) 22%)}
 }
-
 /* 15. Handy und Tablet: Text oben, darunter das Einsatzfoto in voller Breite; Pause-Knopf in der unteren Leiste; größere Tippflächen */
 @media (max-width:900px){
   #view-home > .hero{margin-bottom:0;position:relative;top:auto}

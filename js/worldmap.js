@@ -8,16 +8,15 @@
   fetch(stage.getAttribute('data-map')).then(function(r){return r.text();}).then(function(txt){
     var doc=new DOMParser().parseFromString(txt,'image/svg+xml'); var svg=document.importNode(doc.documentElement,true);
     var old=stage.querySelector('img.map-fallback'); if(old) old.remove(); stage.querySelectorAll('.pin').forEach(function(p){p.remove();});
-    stage.insertBefore(svg,stage.firstChild); stage.classList.add('is-live'); init(svg);
+    svg.setAttribute('aria-hidden','true'); svg.setAttribute('focusable','false'); stage.insertBefore(svg,stage.firstChild); stage.classList.add('is-live'); init(svg);
   }).catch(function(){});
   function init(svg){
     var full=[0,0,1000,500], cur=full.slice(), raf=0, sel=null;
     svg.querySelectorAll('[data-c]').forEach(function(el){
       var c=el.getAttribute('data-c');
       var t=document.createElementNS('http://www.w3.org/2000/svg','title'); t.textContent=names[c]||''; el.appendChild(t);
-      el.setAttribute('tabindex','0'); el.setAttribute('role','button'); el.setAttribute('aria-label',names[c]||c);
+      el.style.cursor='pointer';
       el.addEventListener('click',function(){open(c);});
-      el.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();open(c);}});
     });
     btns.forEach(function(b){b.addEventListener('click',function(){open(b.getAttribute('data-c'));});});
     var back=panel.querySelector('.map-back'); back.addEventListener('click',close);
