@@ -106,6 +106,14 @@ header.top .wrap{display:flex;align-items:center;justify-content:space-between;g
 nav.main ul{list-style:none;margin:0;padding:0;display:flex;gap:4px;align-items:center}
 nav.main a{display:inline-flex;align-items:center;min-height:44px;padding:0 10px;white-space:nowrap;text-decoration:none;font-size:var(--step-small);font-weight:500;color:var(--ink-2);border-radius:var(--m) var(--m) 2px 2px}
 nav.main a:hover,nav.main a[aria-current="true"]{color:var(--ink);background:var(--ground-2)}
+nav.main .nav-dd{position:relative}
+nav.main .nav-dd summary{list-style:none;cursor:pointer;display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 10px;white-space:nowrap;font-size:var(--step-small);font-weight:500;color:var(--ink-2);border-radius:var(--m) var(--m) 2px 2px}
+nav.main .nav-dd summary::-webkit-details-marker{display:none}
+nav.main .nav-dd summary svg{width:14px;height:14px;transition:transform .2s;flex:none}
+nav.main .nav-dd summary:hover,nav.main .nav-dd[open] summary{color:var(--ink);background:var(--ground-2)}
+nav.main .nav-dd[open] summary svg{transform:rotate(180deg)}
+nav.main .nav-dd ul{position:absolute;top:calc(100% + 6px);inset-inline-start:0;z-index:60;min-width:260px;padding:6px;display:flex;flex-direction:column;gap:2px;align-items:stretch;background:var(--ground);border:1px solid var(--ground-3);border-radius:10px 10px 2px 2px;box-shadow:0 18px 40px -20px rgba(15,23,38,.35)}
+nav.main .nav-dd li a{min-height:44px}
 .head-right{display:flex;gap:10px;align-items:center}
 .head-tel{text-decoration:none;font-weight:600;font-size:var(--step-small);color:var(--ink);padding:0 12px;min-height:44px;display:inline-flex;align-items:center;font-variant-numeric:tabular-nums;white-space:nowrap}
 .head-cta{min-height:44px;padding:0 18px;font-size:var(--step-small)}
@@ -117,6 +125,10 @@ nav.main a:hover,nav.main a[aria-current="true"]{color:var(--ink);background:var
   nav.main.open{display:block}
   nav.main ul{flex-direction:column;align-items:stretch;gap:2px}
   nav.main a{font-size:1.4rem;font-weight:600;min-height:56px;color:var(--ink)}
+  nav.main .nav-dd summary{font-size:1.4rem;font-weight:600;min-height:56px;color:var(--ink);padding:0 10px}
+  nav.main .nav-dd summary svg{width:20px;height:20px}
+  nav.main .nav-dd ul{position:static;min-width:0;padding:0 0 0 14px;margin:0;border:0;box-shadow:none;background:none}
+  nav.main .nav-dd li a{font-size:1.2rem;min-height:52px}
   .head-tel{display:none}
   .menu-btn{display:inline-flex}
   body.menu-open{overflow:hidden}
@@ -1288,9 +1300,9 @@ html{scroll-padding-top:calc(var(--hh,64px) + 12px)}
     <nav class="main" id="main-nav" aria-label="Основная навигация">
       <ul>
         <li><a href="#leistungen" data-nav>Услуги</a></li>
-        <li><a href="richten-schleifen.html">Рихтовка и шлифовка</a></li>
-        <li><a href="#einsatz" data-nav>На объекте</a></li>
         <li><a href="#story" data-nav>Как мы работаем</a></li>
+        <li><a href="#branchen" data-nav>Специализация</a></li>
+        <li class="nav-dd"><details><summary>Подробнее<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary><ul><li><a href="richten-schleifen.html">Рихтовка и шлифовка</a></li><li><a href="fahrschienen-schleifen.html">Шлифовка ходовых рельсов кранов-штабелёров</a></li><li><a href="hubschiene-schleifen.html">Шлифовка подъёмного рельса на мачте</a></li><li><a href="schienen-vermessen.html">Измерение ходовых рельсов на высотном складе</a></li></ul></details></li>
         <li><a href="#faq" data-nav>Вопросы</a></li>
         <li><a href="#kontakt" data-nav>Контакт</a></li>
       </ul>
