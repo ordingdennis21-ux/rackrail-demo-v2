@@ -4,7 +4,7 @@
 .legal{max-width:78ch}
 .legal .crumb{margin:0 0 28px;font-size:.88rem;color:var(--ink-2)}
 .legal .crumb a{color:var(--ink-2)}.legal .crumb a:hover{color:var(--ink)}
-.legal h2{font-size:clamp(2rem,1.2rem + 3vw,3.4rem);margin:0 0 18px}
+.legal h1{font-size:clamp(2rem,1.2rem + 3vw,3.4rem);margin:0 0 18px}
 .legal h3{font-size:clamp(1.1rem,1rem + .4vw,1.35rem);letter-spacing:-.015em;line-height:1.25;margin:36px 0 10px}
 .legal p,.legal li{color:var(--ink-2);max-width:72ch;overflow-wrap:anywhere}
 .legal p{margin:0 0 14px}

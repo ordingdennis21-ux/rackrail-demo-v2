@@ -32,7 +32,7 @@
       counters.forEach(function(el){
         var end=parseFloat(el.getAttribute("data-count")),t0=null,dur=1400;
         function step(t){if(t0===null)t0=t;var k=Math.min(1,(t-t0)/dur),v=end*(1-Math.pow(1-k,3));
-          el.textContent=v.toFixed(1).replace(".",",");if(k<1)requestAnimationFrame(step);}
+          el.textContent=v.toFixed(1).replace(".",/^(en|ar)/.test(document.documentElement.lang)?".":",");if(k<1)requestAnimationFrame(step);}
         el.textContent="0,0";requestAnimationFrame(step);
       });
     });},{threshold:.35});
