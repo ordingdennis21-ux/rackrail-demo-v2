@@ -236,7 +236,7 @@ p,li{text-wrap:pretty}
   .kpi{border-radius:28px 28px 0 0;box-shadow:0 -30px 60px -20px rgba(0,0,0,.55);margin-top:-28px;background:var(--ground)}
 }
 /* Social-Links ausgeblendet, bis die Konten wirklich existieren */
-.social-row,.social-col{display:none!important}
+/* Social-Links: sichtbar, sobald Konten bestätigt sind */
 
 /* Cinematic-Kamerafahrt im Hero (scrollgesteuert, echtes Einsatzfoto) */
 .cine .hero{--cp:0}
