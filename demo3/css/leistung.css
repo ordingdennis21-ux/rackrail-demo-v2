@@ -1,0 +1,53 @@
+/* Leistungsseiten (Fahrschienen schleifen, Hubschiene schleifen, Schienen vermessen).
+   Ergänzt unterseite.css, wird nur auf diesen drei Seiten geladen. */
+
+/* Kopfbereich flacher als auf der Seite Richten und Schleifen, lange H1 */
+.sub-hero.kurz{min-height:0;padding:112px 0 56px}
+.sub-hero.kurz h1{font-size:clamp(2rem,1.25rem + 3.2vw,3.7rem);line-height:1.08;margin-top:0;max-width:20ch;hyphens:auto;overflow-wrap:break-word}
+.sub-hero.kurz .lede{max-width:60ch}
+.sub-hero.ohne-bild{background:#06080c}
+.sub-hero.ohne-bild::before{background:none}
+.crumbs{flex-wrap:wrap}
+.btn.acc{box-shadow:none}
+
+/* Textabschnitte */
+.ls{padding:clamp(48px,6vw,88px) 0;border-top:1px solid var(--ground-3)}
+.ls h2{font-size:clamp(1.55rem,1.15rem + 1.6vw,2.3rem);line-height:1.15;letter-spacing:-.025em;max-width:26ch}
+.ls-grid{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(28px,5vw,72px);align-items:start}
+.ls-text{max-width:66ch}
+.ls-text p{margin:18px 0 0;color:var(--ink-2)}
+.ls-text p:first-of-type{margin-top:20px}
+.ls-text ul{margin:18px 0 0;padding:0 0 0 1.15em;color:var(--ink-2)}
+.ls-text li{margin-top:8px}
+.ls-text li::marker{color:var(--accent)}
+.ls-text a,.fragen a{color:var(--accent);text-underline-offset:3px}
+.ls-text b,.ls-text strong{color:var(--ink);font-weight:600}
+
+.ls-bild{margin:0}
+.ls-bild img,.ls-bild video{width:100%;height:auto;border-radius:10px;background:var(--ground-2)}
+.ls-bild figcaption{margin-top:10px;font-size:.88rem;color:var(--ink-2)}
+.ls-bild.hoch{max-width:400px;justify-self:end}
+.ls-bild.paar{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.ls-bild.paar figcaption{grid-column:1 / -1;margin-top:0}
+.ls-bild.film{max-width:330px;justify-self:end}
+@media (max-width:860px){
+  .ls-grid{grid-template-columns:1fr}
+  .ls-bild.hoch,.ls-bild.film{justify-self:start}
+}
+
+/* Fragen und Antworten */
+.fragen{display:grid;grid-template-columns:1fr 1fr;gap:28px clamp(28px,5vw,72px);margin-top:28px}
+.fragen h3{font-size:1.12rem;line-height:1.3;letter-spacing:-.01em}
+.fragen p{margin:8px 0 0;color:var(--ink-2)}
+@media (max-width:760px){.fragen{grid-template-columns:1fr}}
+
+/* Kontakt und Querverweise */
+.sub-cta.schmal{padding:clamp(48px,6vw,88px) 0}
+.sub-cta.schmal h2{font-size:clamp(1.55rem,1.15rem + 1.6vw,2.3rem);line-height:1.15;letter-spacing:-.025em;max-width:26ch;margin-top:0}
+.sub-cta.schmal p{margin:16px 0 0;color:var(--ink-2);max-width:62ch}
+.weiter{list-style:none;margin:20px 0 0;padding:0;border-top:1px solid var(--ground-3);max-width:760px}
+.weiter li{border-bottom:1px solid var(--ground-3)}
+.weiter a{display:flex;flex-wrap:wrap;gap:4px 16px;align-items:baseline;justify-content:space-between;padding:16px 0;text-decoration:none}
+.weiter b{font-family:var(--font-display);font-weight:600;font-size:1.08rem;letter-spacing:-.01em}
+.weiter span{color:var(--ink-2);font-size:.93rem}
+.weiter a:hover b{color:var(--accent)}
