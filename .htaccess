@@ -5,8 +5,8 @@
 <IfModule mod_rewrite.c>
   RewriteEngine On
   # Ohne www auf www (nur auf der echten Domain)
-  RewriteCond %{HTTP_HOST} ^rackrail-solutions\.de$ [NC]
-  RewriteRule ^ https://www.rackrail-solutions.de%{REQUEST_URI} [R=301,L]
+  RewriteCond %{HTTP_HOST} ^rackrail-solutions\.com$ [NC]
+  RewriteRule ^ https://www.rackrail-solutions.com%{REQUEST_URI} [R=301,L]
   # HTTP auf HTTPS
   RewriteCond %{HTTPS} !=on
   RewriteCond %{HTTP:X-Forwarded-Proto} !=https
