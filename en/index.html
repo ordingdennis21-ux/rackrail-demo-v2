@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self' 'unsafe-inline'; script-src 'self' 'sha256-li5V+c2KkiAfwQ7pqufPbRs/3q9dnvT496v366FwLRc=' 'sha256-tBbQTey4yNcz2eCT6JWNiU0juSTucXtXw92YGAQ5P5w='; img-src 'self' data:; font-src 'self'; manifest-src 'self'; media-src 'self'; connect-src 'self'; form-action 'self' mailto:; base-uri 'none'; object-src 'none'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self' 'unsafe-inline'; script-src 'self' 'sha256-3zyq3qkVZBwBw41j/QhwxlYHGPWPhZvKYffeHcnLmNY=' 'sha256-tBbQTey4yNcz2eCT6JWNiU0juSTucXtXw92YGAQ5P5w='; img-src 'self' data:; font-src 'self'; manifest-src 'self'; media-src 'self'; connect-src 'self'; form-action 'self' mailto:; base-uri 'none'; object-src 'none'; upgrade-insecure-requests">
 <meta name="robots" content="index, follow">
 <meta name="theme-color" content="#06080c">
 <link rel="icon" href="../favicon-32.png" sizes="32x32" type="image/png">
@@ -11,9 +11,11 @@
 <link rel="manifest" href="../site.webmanifest">
 <meta property="og:title" content="RackRail Solutions · Rail grinding for high-bay warehouses">
 <meta property="og:description" content="Grinding and surveying stacker crane rails. Reprofiling during live operation, up to 120 m per day.">
+<meta property="og:url" content="https://www.rackrail-solutions.de/en/">
+<meta property="og:site_name" content="RackRail Solutions">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="en_GB">
-<meta property="og:image" content="https://ordingdennis21-ux.github.io/rackrail-demo-v2/og-image-en.jpg">
+<meta property="og:image" content="https://www.rackrail-solutions.de/og-image-en.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
@@ -827,7 +829,7 @@ input[type="file"]:hover::file-selector-button{background:var(--accent)}
 :root[data-theme="dark"] .theme-toggle .t-moon{display:none}:root[data-theme="dark"] .theme-toggle .t-sun{display:inline}
 :root[data-theme="light"] .theme-toggle .t-moon{display:inline}:root[data-theme="light"] .theme-toggle .t-sun{display:none}
 </style>
-<script src="../js/theme.js?v=2"></script>
+<script src="../js/theme.js?v=3"></script>
 <script src="../js/worldmap.js?v=2" defer></script>
 <style id="cinematic-css">/* Variante 07 "Cinematic Nacht"
    Dunkler Kino-Look, Bernstein-Akzent wie Funkenflug, Bewegung läuft von selbst.
@@ -1130,6 +1132,107 @@ p,li{text-wrap:pretty}
 @media (max-width:860px){.cin-c-photo{display:none}}
 </style>
 <script type="speculationrules">{"prerender":[{"where":{"selector_matches":"a[hreflang]"},"eagerness":"moderate"}]}</script>
+<style id="ruhig-css">/* Ruhige Fassung (01.12.2026): nimmt die Baukasten-Effekte heraus. Wird in jede Sprachseite als <style id="ruhig-css"> eingesetzt. */
+
+/* 1. Ein Akzent, kein Schein */
+:root,:root[data-theme="light"],:root[data-theme="dark"]{--cin-glow:none;--ring:0 0 0 3px color-mix(in srgb,var(--accent) 45%,transparent)}
+.btn.acc,.btn.acc:hover,#f-submit,header.top .btn{box-shadow:none}
+.cin-eyebrow i{animation:none;box-shadow:none}
+
+/* 2. Vorzeilen und Geisterwörter weg, die Überschrift trägt allein */
+.ghost{display:none!important}
+@supports (animation-timeline: view()){.sec-head h2,.vid-head h2{animation:none!important;letter-spacing:-.03em}}
+.sec-head h2 .w,.vid-head h2 .w{opacity:1!important;transform:none!important}
+
+/* 3. Leistungen: kein Zierschalter, Kern groß, der Rest als ruhige Liste */
+.cin-sw{display:none}
+.svc-core,.svc-core.cin-on{border-color:var(--ground-3)}
+.svc-card,.svc-card.cin-on{background:none;border:0;border-top:1px solid var(--ground-3);border-radius:0;padding:26px 0 8px;box-shadow:none;transform:none!important}
+.svc-card .num,.svc-core .num,.svc-core .badge{display:none}
+.svc-card h3{font-size:1.2rem}
+.svc-card p,.steps p,.faq .body{font-size:1rem;line-height:1.6}
+.svc-grid{gap:0 clamp(28px,4vw,56px)}
+
+/* 4. Ablauf: eine Linie mit vier Punkten statt vier Nummernkästen */
+.steps{background:none;border:0;border-radius:0;overflow:visible;gap:0 clamp(20px,3vw,40px);border-top:1px solid var(--ground-3);position:relative}
+.steps li{background:none;padding:26px 0 0;position:relative}
+.steps li::before{content:"";position:absolute;top:-5px;inset-inline-start:0;width:9px;height:9px;border-radius:50%;background:var(--accent)}
+.steps .num{font-size:.95rem;font-weight:600;color:var(--ink-2);letter-spacing:0}
+.steps .num::after{display:none}
+.steps h3{margin-top:8px}
+.process .cin-prog,.steps::before{box-shadow:none}
+@media (max-width:560px){.steps{border-top:0;border-inline-start:1px solid var(--ground-3);padding-inline-start:22px}.steps li{padding:0 0 26px}.steps li::before{top:6px;inset-inline-start:-27px}}
+
+/* 5. Explorer: echtes Foto, keine erfundene Anzeige, eine Farbwelt */
+.hud{display:none!important}
+.holo-sec{background:var(--ground-2);color:var(--ink)}
+.holo-sec::before{display:none}
+.holo-sec .sec-head h2,.holo-sec .sec-head p{color:var(--ink)}.holo-sec .sec-head .lead{color:var(--ink-2)}
+.holo-stage{animation:none;border-color:var(--ground-3);box-shadow:none;background:var(--ground)}
+.holo-view::before,.holo-info::after{display:none}
+.holo-view.is-on{animation:none}
+.hs .orbit{display:none}
+.hs .ring{border-color:var(--accent)}
+.hs .dot{box-shadow:0 0 0 3px color-mix(in srgb,var(--accent) 55%,transparent);background:#fff}
+.holo-info{background:var(--ground);border-color:var(--ground-3);box-shadow:none;color:var(--ink)}
+.holo-info h3{color:var(--ink)}.holo-info p{color:var(--ink-2)}
+.holo-tag{font:600 .85rem/1.2 var(--font-body);letter-spacing:0;text-transform:none;color:var(--ink-2)}
+.holo-tag::after{display:none}
+.holo-info .val div{font:500 .85rem/1.3 var(--font-body);letter-spacing:0;text-transform:none;color:var(--ink-2)}
+.holo-info .val b{color:var(--ink)}
+.holo-modes button{background:none;border-color:var(--ground-3);color:var(--ink);letter-spacing:0;text-transform:none;font-size:.95rem;box-shadow:none}
+.holo-modes button::before{display:none}
+.holo-modes button[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:var(--accent-ink);box-shadow:none}
+.holo-modes button:focus-visible,.hs:focus-visible{outline-color:var(--accent)}
+
+/* 6. Startbild: ein Moment statt acht. Kamerafahrt und wechselnde Überschrift bleiben */
+.cin-rail,.cin-grain,.cin-sweep,.hero .sparks{display:none!important}
+@media (prefers-reduced-motion:no-preference){.cine .hero-bg{transform:scale(calc(1.04 + var(--cp) * .42))!important}}
+@media (max-width:900px){.cine .hero-bg{transform:scale(calc(1.04 + var(--cp) * .2))!important}}
+.cine .hero-bg img{filter:saturate(.95) contrast(1.06) brightness(.74)}
+@media (max-width:900px){
+  .hero-bg::after{background:linear-gradient(0deg,rgba(6,8,12,.9) 0%,rgba(6,8,12,.45) 50%,rgba(6,8,12,.25) 100%)}
+  .hero::before{background:linear-gradient(180deg,rgba(4,6,10,.7) 0%,rgba(4,6,10,.35) 45%,rgba(4,6,10,.8) 100%)}
+  .cine .hero-bg img,.hero-bg img{filter:saturate(.9) contrast(1.05) brightness(.8);object-position:60% 40%}
+}
+
+/* 7. Kontakt: lesbarer Hauptknopf und Dateiknopf */
+#f-submit{background:var(--accent);color:var(--accent-ink)}
+#f-submit:hover{background:var(--accent-2)}
+input[type="file"]::file-selector-button{background:var(--ground-3);color:var(--ink)}
+input[type="file"]:hover::file-selector-button{background:var(--accent);color:var(--accent-ink)}
+
+/* 8. Schwebende Knöpfe entzerren */
+.cin-pause{left:auto;inset-inline-end:84px;bottom:calc(20px + env(safe-area-inset-bottom,0px))}
+@media (max-width:900px){
+  .totop{display:none!important}
+  .cin-pause{inset-inline-end:12px;bottom:calc(82px + env(safe-area-inset-bottom,0px));width:40px;height:40px;padding:0;justify-content:center;overflow:hidden;font-size:0;gap:0}
+}
+
+/* 9. Aufnahme ist kein Livebild */
+.cin-stage .live i{display:none}
+.cin-stage .live{letter-spacing:0;text-transform:none;font-size:.85rem}
+
+/* 10. Fuß ohne Schienenparade, Lesegrößen */
+.foot-mark{display:none!important}
+.lead{font-size:clamp(1.125rem,1.6vw,1.4rem);line-height:1.5}
+.kpi span{font-size:.95rem}
+#view-home > .hero{margin-bottom:60vh}
+
+/* 11. Film: Text bleibt neben dem Hochformat stehen */
+@media (min-width:861px){.film-sec .vid-head{position:sticky;top:calc(var(--hh,64px) + 40px);align-self:start}}
+
+/* 12. Zugänglichkeit */
+.faq details::details-content{transition:content-visibility .25s allow-discrete,opacity .25s ease;opacity:0}
+.faq details[open]::details-content{opacity:1}
+@media (prefers-reduced-transparency:reduce){header.top,.cin-pause,.cin-stage .tag,.cin-stage .live,.map-panel{-webkit-backdrop-filter:none;backdrop-filter:none;background:var(--ground-2)}}
+@media (prefers-contrast:more){:root{--ink-2:var(--ink)}.svc-card,.faq details{border-color:var(--ink)}}
+
+/* 13. Tastatur: Fokus nie unter der Kopfleiste, Sprungziele ohne Rahmen */
+html{scroll-padding-top:calc(var(--hh,64px) + 12px)}
+[tabindex="-1"]:focus{outline:none}
+.hero h1{overflow-wrap:break-word;hyphens:auto}
+</style>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -1173,8 +1276,7 @@ p,li{text-wrap:pretty}
   </div>
   <div class="wrap">
     <div class="hero-copy">
-      <span class="cin-eyebrow"><i></i>Rail grinding in high-bay warehouses</span>
-      <h1 id="hero-h" data-rotate="Availability starts at the rail.|Travel rails restored to profile.|Smooth running for your high-bay warehouse.|Reprofile instead of replace.">Availability starts at the rail.</h1>
+      <h1 id="hero-h" data-rotate="Rail grinding in high-bay warehouses.|Travel rails restored to profile.|Smooth running for your high-bay warehouse.|Reprofile instead of replace.">Rail grinding in high-bay warehouses.</h1>
       <p class="lede">We grind and survey the running rails of stacker cranes. During live operation, within the window your warehouse allows.</p>
       <div class="cta">
         <a class="btn acc mag" href="#kontakt">Make an enquiry <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
@@ -1185,12 +1287,12 @@ p,li{text-wrap:pretty}
 </section>
 
 
-<div class="kpi" aria-label="Key figures"><div class="wrap"><ul><li><b>120 m</b><span>Grinding output per day</span></li><li><b>0.1 mm</b><span>Measurable when surveying</span></li><li><b>12 countries</b><span>Projects worldwide</span></li><li><b>7 days</b><span>Work at weekends too</span></li></ul></div></div>
+<div class="kpi" aria-label="Key figures"><div class="wrap"><ul><li><b>up to 120 m</b><span>Grinding output per day</span></li><li><b>0.1 mm</b><span>Measurable when surveying</span></li><li><b>12 countries</b><span>Projects worldwide</span></li><li><b>7 days</b><span>Work at weekends too</span></li></ul></div></div>
 
 
 <section class="schaden-sec" aria-labelledby="schaden-h">
   <div class="wrap">
-    <div class="sec-head reveal"><span class="eyebrow">Why grind</span><h2 id="schaden-h">What an uneven travel rail leads to.</h2><p class="lead" style="margin-top:18px">Corrugation, spalling and stepped joints cost smooth running, service life and ultimately availability. We bring the running surface back to profile before the damage turns into downtime.</p></div>
+    <div class="sec-head reveal"><h2 id="schaden-h">What an uneven travel rail leads to.</h2><p class="lead" style="margin-top:18px">Corrugation, spalling and stepped joints cost smooth running, service life and ultimately availability. We bring the running surface back to profile before the damage turns into downtime.</p></div>
     <div class="schaden-grid reveal">
       <figure><img src="../img/schaden-stoss.webp" srcset="../img/schaden-stoss-s.webp 330w, ../img/schaden-stoss.webp 600w" sizes="(max-width:760px) 92vw, 31vw" width="600" height="800" alt="Stepped rail joint with spalling on the running surface" loading="lazy" decoding="async"><figcaption>Stepped rail joint<span class="cap-sub">Impacts and vibration on every pass.</span></figcaption></figure>
       <figure><img src="../img/schaden-lauffl.webp" srcset="../img/schaden-lauffl-s.webp 330w, ../img/schaden-lauffl.webp 600w" sizes="(max-width:760px) 92vw, 31vw" width="600" height="800" alt="Worn and spalled running surface of a travel rail" loading="lazy" decoding="async"><figcaption>Worn running surface<span class="cap-sub">The contact surface loses its shape and the ride turns rough.</span></figcaption></figure>
@@ -1202,7 +1304,7 @@ p,li{text-wrap:pretty}
 
 <section class="svc" id="leistungen" aria-labelledby="l-h">
   <div class="wrap">
-    <div class="sec-head reveal"><span class="eyebrow">Services</span><h2 id="l-h">Grinding is our core.</h2><p class="lead" style="margin-top:18px">The running surface decides smoothness, wear and availability. We bring it back into shape.</p></div>
+    <div class="sec-head reveal"><h2 id="l-h">Grinding is our core.</h2><p class="lead" style="margin-top:18px">The running surface decides smoothness, wear and availability. We bring it back into shape.</p></div>
     <div class="svc-core reveal tilt">
       <div><span class="badge">Core service</span><div class="num">01</div><h3>Rail grinding</h3><p>Grinding is reconditioning. Reprofiling is the standard case: corrugation, roll-over and settled joints are removed before they cause noise, vibration and downtime. Semi-automatic grinding machine of our own design, 0.4 to 0.8 mm removal per pass, up to 120 m per day.</p>
       </div>
@@ -1217,7 +1319,7 @@ p,li{text-wrap:pretty}
 
 <section class="industries" id="branchen" aria-labelledby="b-h">
   <div class="wrap">
-    <div class="sec-head reveal"><span class="eyebrow">Focus</span><h2 id="b-h">Running rails of stacker cranes.</h2><p class="lead" style="margin-top:18px">Our specialty is the high-bay warehouse: long aisles, heavy loads, no room for downtime.</p></div>
+    <div class="sec-head reveal"><h2 id="b-h">Running rails of stacker cranes.</h2><p class="lead" style="margin-top:18px">Our specialty is the high-bay warehouse: long aisles, heavy loads, no room for downtime.</p></div>
     <div class="hrl reveal">
       <div class="ph"><img src="../img/branche-hochregal.webp" srcset="../img/branche-hochregal-s.webp 587w, ../img/branche-hochregal.webp 1067w" sizes="(max-width:860px) 92vw, 48vw" width="1067" height="800" alt="Running rail of a stacker crane in a high-bay warehouse aisle" loading="lazy" decoding="async" data-parallax></div>
       <div class="hrl-points"><div class="p"><b>Stacker cranes</b><span>Running rails of stacker cranes, upper and lower rail, plus the lifting rails on the mast.</span></div><div class="p"><b>All profiles</b><span>Rail profiles A65 to A150, regardless of manufacturer.</span></div><div class="p"><b>Other installations</b><span>Beyond that, we also grind running rails in production, crane systems and plant engineering.</span></div>
@@ -1229,7 +1331,7 @@ p,li{text-wrap:pretty}
 <section class="cin-grind" aria-labelledby="cin-h">
   <div class="stick"><div class="wrap">
     <div class="cin-copy">
-      <span class="eyebrow">Grinding trace</span>
+      
       <h2 id="cin-h">From worn back to profile.</h2>
       <p class="lead">Keep scrolling to see how the grinding machine reprofiles the running surface: corrugation and spalling are removed, leaving a clean contact surface.</p>
       <p class="note">Original footage from a job</p>
@@ -1246,10 +1348,10 @@ p,li{text-wrap:pretty}
 
 <section class="holo-sec" id="einsatz" aria-labelledby="holo-h">
   <div class="wrap">
-    <div class="sec-head reveal"><span class="eyebrow">Interactive</span><h2 id="holo-h">Look over our shoulder.</h2><p class="lead">Pick a view, tap the points. This is how we work in your aisle.</p></div>
+    <div class="sec-head reveal"><h2 id="holo-h">Look over our shoulder.</h2><p class="lead">Pick a view, tap the points. This is how we work in your aisle.</p></div>
     <div class="holo reveal">
       <div class="holo-modes"><button type="button" data-mode="schleifen" aria-pressed="true">Grinding</button><button type="button" data-mode="vermessen" aria-pressed="false">Surveying</button></div>
-      <div class="holo-stage"><div class="holo-view is-on" data-view="schleifen"><img src="../img/einsatz-hero.webp" alt="Grinding job in a high-bay warehouse" loading="lazy" decoding="async" width="900" height="600"><button type="button" class="hs" style="--x:50%;--y:55%" aria-label="Grinding machine" aria-pressed="false" data-tag="01 / 05 · Grinding machine" data-title="Semi-automatic grinding machine of our own design" data-text="Runs true on the running rail with controlled feed. Reprofiling is the standard case: 0.4 to 0.8 mm removal per pass, up to 120 m per day." data-v1="0.4 to 0.8 mm per pass" data-v2="Up to 120 m per day"><span class="ring"></span><span class="ring"></span><span class="orbit"></span><span class="dot"></span><span class="lbl" aria-hidden="true">Grinding machine</span></button><button type="button" class="hs" style="--x:40%;--y:90%" aria-label="Sparks" aria-pressed="false" data-tag="02 / 05 · Sparks" data-title="Sparks under control" data-text="The grinding sparks are cooled down and the abrasion is bound. Best possible dust avoidance, stored goods stay untouched." data-v1="" data-v2="No clearing out"><span class="ring"></span><span class="ring"></span><span class="orbit"></span><span class="dot"></span><span class="lbl" aria-hidden="true">Sparks</span></button><button type="button" class="hs" style="--x:46%;--y:22%" aria-label="Cooling" aria-pressed="false" data-tag="03 / 05 · Cooling" data-title="Water tank for cooling and dust binding" data-text="The running surface is cooled while grinding and the abrasion is bound. No heat distortion, no dust on racks or goods." data-v1="20 l" data-v2="No dust"><span class="ring"></span><span class="ring"></span><span class="orbit"></span><span class="dot"></span><span class="lbl" aria-hidden="true">Cooling</span></button><button type="button" class="hs" style="--x:85%;--y:74%" aria-label="Running rail" aria-pressed="false" data-tag="04 / 05 · Running rail" data-title="The surface everything runs on" data-text="This is where the smoothness and wear of the stacker crane are decided. After grinding: reprofiled running surface, clean joints, quiet running." data-v1="Profiles A65 to A150" data-v2="All manufacturers"><span class="ring"></span><span class="ring"></span><span class="orbit"></span><span class="dot"></span><span class="lbl" aria-hidden="true">Running rail</span></button><button type="button" class="hs" style="--x:68%;--y:13%" aria-label="Team" aria-pressed="false" data-tag="05 / 05 · Team" data-title="Small team, no large crew" data-text="A well-rehearsed small team works through the aisle while the rest of the warehouse keeps running. Coordinated directly with your shift lead." data-v1="" data-v2="During live operation"><span class="ring"></span><span class="ring"></span><span class="orbit"></span><span class="dot"></span><span class="lbl" aria-hidden="true">Team</span></button></div><div class="holo-view" data-view="vermessen"><img src="../img/gal-schiene.webp" alt="Surveying the running surface" loading="lazy" decoding="async" width="900" height="600"><button type="button" class="hs" style="--x:50%;--y:50%" aria-label="Running surface" aria-pressed="false" data-tag="01 / 03 · Running surface" data-title="Height and alignment along the whole aisle" data-text="We measure height and alignment of the rail along the whole aisle length. The result shows exactly where work is needed." data-v1="Measurable to 0.1 mm" data-v2="Whole aisle"><span class="ring"></span><span class="ring"></span><span class="orbit"></span><span class="dot"></span><span class="lbl" aria-hidden="true">Running surface</span></button><button type="button" class="hs" style="--x:30%;--y:70%" aria-label="Joint" aria-pressed="false" data-tag="02 / 03 · Joint" data-title="Every rail joint individually" data-text="Settled or offset joints are the most common cause of impacts, vibration and noise. Each joint is recorded and rated individually." data-v1="Per joint" data-v2="Avoid vibration"><span class="ring"></span><span class="ring"></span><span class="orbit"></span><span class="dot"></span><span class="lbl" aria-hidden="true">Joint</span></button><button type="button" class="hs" style="--x:70%;--y:30%" aria-label="Alignment" aria-pressed="false" data-tag="03 / 03 · Alignment" data-title="Measuring alignment" data-text="The lateral position of the rail is recorded along the aisle. Even a 1 mm deviation over 80 m becomes visible." data-v1="1 mm over 80 m" data-v2="Whole aisle"><span class="ring"></span><span class="ring"></span><span class="orbit"></span><span class="dot"></span><span class="lbl" aria-hidden="true">Alignment</span></button></div><div class="hud" aria-hidden="true"><div class="grid"></div><div class="lines"></div><div class="scan"></div><i class="c tl"></i><i class="c tr"></i><i class="c bl"></i><i class="c br"></i><div class="tick t"></div><div class="tick b"></div><div class="edge l"></div><div class="edge r"></div><div class="read">RRS · LIVE VIEW<br><b>0.1 mm</b> · SCAN 100%<br>GASSE 07 · OK</div><div class="cross"></div></div></div>
+      <div class="holo-stage"><div class="holo-view is-on" data-view="schleifen"><img src="../img/einsatz-hero.webp" alt="Grinding job in a high-bay warehouse" loading="lazy" decoding="async" width="900" height="600"><button type="button" class="hs" style="--x:50%;--y:55%" aria-label="Grinding machine" aria-pressed="false" data-tag="01 / 05 · Grinding machine" data-title="Semi-automatic grinding machine of our own design" data-text="Runs true on the running rail with controlled feed. Reprofiling is the standard case: 0.4 to 0.8 mm removal per pass, up to 120 m per day." data-v1="0.4 to 0.8 mm per pass" data-v2="Up to 120 m per day"><span class="ring"></span><span class="ring"></span><span class="orbit"></span><span class="dot"></span><span class="lbl" aria-hidden="true">Grinding machine</span></button><button type="button" class="hs" style="--x:40%;--y:90%" aria-label="Sparks" aria-pressed="false" data-tag="02 / 05 · Sparks" data-title="Sparks under control" data-text="The grinding sparks are cooled down and the abrasion is bound. Best possible dust avoidance, stored goods stay untouched." data-v1="" data-v2="No clearing out"><span class="ring"></span><span class="ring"></span><span class="orbit"></span><span class="dot"></span><span class="lbl" aria-hidden="true">Sparks</span></button><button type="button" class="hs" style="--x:46%;--y:22%" aria-label="Cooling" aria-pressed="false" data-tag="03 / 05 · Cooling" data-title="Water tank for cooling and dust binding" data-text="The running surface is cooled while grinding and the abrasion is bound. No heat distortion, no dust on racks or goods." data-v1="20 l" data-v2="No dust"><span class="ring"></span><span class="ring"></span><span class="orbit"></span><span class="dot"></span><span class="lbl" aria-hidden="true">Cooling</span></button><button type="button" class="hs" style="--x:85%;--y:74%" aria-label="Running rail" aria-pressed="false" data-tag="04 / 05 · Running rail" data-title="The surface everything runs on" data-text="This is where the smoothness and wear of the stacker crane are decided. After grinding: reprofiled running surface, clean joints, quiet running." data-v1="Profiles A65 to A150" data-v2="All manufacturers"><span class="ring"></span><span class="ring"></span><span class="orbit"></span><span class="dot"></span><span class="lbl" aria-hidden="true">Running rail</span></button><button type="button" class="hs" style="--x:68%;--y:13%" aria-label="Team" aria-pressed="false" data-tag="05 / 05 · Team" data-title="Small team, no large crew" data-text="A well-rehearsed small team works through the aisle while the rest of the warehouse keeps running. Coordinated directly with your shift lead." data-v1="" data-v2="During live operation"><span class="ring"></span><span class="ring"></span><span class="orbit"></span><span class="dot"></span><span class="lbl" aria-hidden="true">Team</span></button></div><div class="holo-view" data-view="vermessen"><img src="../img/gal-schiene.webp" alt="Surveying the running surface" loading="lazy" decoding="async" width="900" height="600"><button type="button" class="hs" style="--x:50%;--y:50%" aria-label="Running surface" aria-pressed="false" data-tag="01 / 03 · Running surface" data-title="Height and alignment along the whole aisle" data-text="We measure height and alignment of the rail along the whole aisle length. The result shows exactly where work is needed." data-v1="Measurable to 0.1 mm" data-v2="Whole aisle"><span class="ring"></span><span class="ring"></span><span class="orbit"></span><span class="dot"></span><span class="lbl" aria-hidden="true">Running surface</span></button><button type="button" class="hs" style="--x:30%;--y:70%" aria-label="Joint" aria-pressed="false" data-tag="02 / 03 · Joint" data-title="Every rail joint individually" data-text="Settled or offset joints are the most common cause of impacts, vibration and noise. Each joint is recorded and rated individually." data-v1="Per joint" data-v2="Avoid vibration"><span class="ring"></span><span class="ring"></span><span class="orbit"></span><span class="dot"></span><span class="lbl" aria-hidden="true">Joint</span></button><button type="button" class="hs" style="--x:70%;--y:30%" aria-label="Alignment" aria-pressed="false" data-tag="03 / 03 · Alignment" data-title="Measuring alignment" data-text="The lateral position of the rail is recorded along the aisle. Even a 1 mm deviation over 80 m becomes visible." data-v1="1 mm over 80 m" data-v2="Whole aisle"><span class="ring"></span><span class="ring"></span><span class="orbit"></span><span class="dot"></span><span class="lbl" aria-hidden="true">Alignment</span></button></div></div>
       <aside class="holo-info" aria-live="polite"><span class="holo-tag"></span><h3></h3><p></p><div class="val"><div>Key value<b class="v1"></b></div><div>On site<b class="v2"></b></div></div><span class="hint">Tap a point for details</span></aside>
     </div>
   </div>
@@ -1258,15 +1360,15 @@ p,li{text-wrap:pretty}
 
 <section class="film-sec" aria-labelledby="film-h">
   <div class="wrap">
-    <div class="vid-head reveal"><span class="eyebrow">Film</span><h2 id="film-h">On site at the mast rail.</h2><p class="lead">The lifting rail on the stacker crane mast guides the lifting carriage up and down. We machine it on site too, in a live high-bay warehouse.</p></div>
-    <figure class="film-stage reveal"><video controls muted playsinline loop preload="none" poster="../video/mark-einsatzfilm.webp" width="408" height="720" aria-label="Film: rail machining in the high-bay warehouse"><source src="../video/mark-einsatzfilm.mp4" type="video/mp4"></video></figure>
+    <div class="vid-head reveal"><h2 id="film-h">On site at the mast rail.</h2><p class="lead">The lifting rail on the stacker crane mast guides the lifting carriage up and down. We machine it on site too, in a live high-bay warehouse.</p></div>
+    <figure class="film-stage reveal"><video controls muted playsinline loop preload="none" poster="../video/hubschiene-einsatzfilm.webp" width="408" height="720" aria-label="Film: rail machining in the high-bay warehouse"><source src="../video/hubschiene-einsatzfilm.mp4" type="video/mp4"></video></figure>
   </div>
 </section>
 
 
 <section class="gal-sec" aria-label="Insights">
   <div class="wrap">
-    <div class="vid-head reveal"><span class="eyebrow">On the job</span><h2>Real footage from the rail.</h2><p class="lead">This is what our work looks like on site. Tap to play.</p></div>
+    <div class="vid-head reveal"><h2>Real footage from the rail.</h2><p class="lead">This is what our work looks like on site. Tap to play.</p></div>
     <div class="vid-grid reveal">
       <figure><video controls muted playsinline loop preload="none" poster="../video/einsatz-schleifen.webp" width="480" height="640" aria-label="Video: Grinding in a high-bay warehouse"><source src="../video/einsatz-schleifen.mp4" type="video/mp4"></video><figcaption>Grinding in a high-bay warehouse</figcaption></figure>
       <figure><video controls muted playsinline loop preload="none" poster="../video/einsatz-laufflaeche.webp" width="480" height="640" aria-label="Video: Running surface after grinding"><source src="../video/einsatz-laufflaeche.mp4" type="video/mp4"></video><figcaption>Running surface after grinding</figcaption></figure>
@@ -1279,7 +1381,7 @@ p,li{text-wrap:pretty}
 
 <section class="process" id="story" aria-labelledby="p-h">
   <div class="wrap">
-    <div class="sec-head reveal"><span class="eyebrow">Process</span><h2 id="p-h">Four steps. No downtime.</h2></div>
+    <div class="sec-head reveal"><h2 id="p-h">How a job runs.</h2></div>
     <ol class="steps"><li class="reveal"><span class="num">01</span><h3>Enquiry and call</h3><p>You describe the system and the problem. We clarify rail profile, access and time window, weekends included.</p></li><li class="reveal"><span class="num">02</span><h3>System-specific analysis</h3><p>We analyse your system: stacker crane, wheels, rail profile, joints and contact surface. That determines what gets ground.</p></li><li class="reveal"><span class="num">03</span><h3>Work during operation</h3><p>Reprofiling with the semi-automatic grinding machine. Aisle by aisle, while the rest of the system keeps running.</p></li><li class="reveal"><span class="num">04</span><h3>Acceptance and recommendation</h3><p>Joint acceptance in the aisle and a recommendation on when the next job makes sense.</p></li></ol>
   </div>
 </section>
@@ -1287,7 +1389,7 @@ p,li{text-wrap:pretty}
 
 <section class="map-sec" id="international" aria-labelledby="map-h">
   <div class="wrap">
-    <div class="sec-head reveal"><span class="eyebrow">International</span><h2 id="map-h">From Leverkusen to the world.</h2><p class="lead">High-bay warehouses are everywhere. We go where the rail is.</p></div>
+    <div class="sec-head reveal"><h2 id="map-h">From Leverkusen to the world.</h2><p class="lead">High-bay warehouses are everywhere. We go where the rail is.</p></div>
     <div class="map-wrap">
       <div class="map-stage reveal" data-map="../img/weltkarte-interaktiv.svg"><img class="map-fallback" src="../img/weltkarte.svg" alt="" width="1010" height="440" loading="lazy" decoding="async"><span class="pin home" style="--x:49.9%;--y:53.64%;--d:0.0s"><span>Leverkusen</span></span><span class="pin" style="--x:50.99%;--y:57.27%;--d:0.2s"></span><span class="pin" style="--x:49.31%;--y:57.73%;--d:0.4s"></span><span class="pin" style="--x:47.72%;--y:57.73%;--d:0.6s"></span><span class="pin" style="--x:48.32%;--y:54.09%;--d:0.8s"></span><span class="pin" style="--x:76.14%;--y:65.91%;--d:1.0s"></span><span class="pin" style="--x:66.34%;--y:71.82%;--d:1.2s"></span><span class="pin" style="--x:51.58%;--y:38.41%;--d:1.4s"></span><span class="pin" style="--x:49.6%;--y:48.41%;--d:1.6s"></span><span class="pin" style="--x:18.51%;--y:75.45%;--d:1.8s"></span><span class="pin" style="--x:61.19%;--y:75%;--d:2.0s"></span><div class="map-panel" hidden data-dist="Projects on running and lifting rails of stacker cranes." data-home="Headquarters in Leverkusen. Every project starts here."><b class="mp-name"></b><p class="mp-text"></p><button type="button" class="map-back">← Back to world map</button></div></div>
       <div class="map-side reveal"><h3>Jobs completed in, among others</h3><ul class="map-list"><li class=home><button type="button" data-c="de" aria-pressed="false">Germany</button></li><li><button type="button" data-c="at" aria-pressed="false">Austria</button></li><li><button type="button" data-c="ch" aria-pressed="false">Switzerland</button></li><li><button type="button" data-c="fr" aria-pressed="false">France</button></li><li><button type="button" data-c="be" aria-pressed="false">Belgium</button></li><li><button type="button" data-c="dk" aria-pressed="false">Denmark</button></li><li><button type="button" data-c="se" aria-pressed="false">Sweden</button></li><li><button type="button" data-c="cn" aria-pressed="false">China</button></li><li><button type="button" data-c="pk" aria-pressed="false">Pakistan</button></li><li><button type="button" data-c="mx" aria-pressed="false">Mexico</button></li><li><button type="button" data-c="qa" aria-pressed="false">Qatar</button></li></ul><p style="margin-top:18px">One team, one machine, one van. That puts us in Scandinavia in two days and overseas within a week, with customs and site safety briefing handled on location.</p><p class="note">Map schematic. Other countries on request. Tap a country to zoom in.</p></div>
@@ -1308,18 +1410,18 @@ p,li{text-wrap:pretty}
 
 <section class="faq-sec" id="faq" aria-labelledby="faq-h">
   <div class="wrap">
-    <div class="reveal"><span class="eyebrow sec-eyebrow">FAQ</span><h2 id="faq-h">What customers ask before the first job.</h2><p class="lead" style="margin-top:18px">Answered briefly. Everything else we settle in a call.</p></div>
+    <div class="reveal"><h2 id="faq-h">What customers ask before the first job.</h2><p class="lead" style="margin-top:18px">Answered briefly. Everything else we settle in a call.</p></div>
     <div class="faq reveal"><details name="faq"><summary>How fast can you be on site?<span class="pm" aria-hidden="true"></span></summary><div class="body">Usually within 14 days. We also work on weekends and during production breaks so your plant is down as briefly as possible.</div></details><details name="faq"><summary>How do I know the rail needs grinding?<span class="pm" aria-hidden="true"></span></summary><div class="body">At the latest when wheels are replaced and when the contact surface extends across the full head width. Other signs are increasing running noise, vibration from joints and visible corrugation on the running surface.</div></details><details name="faq"><summary>Do you also weld rail joints?<span class="pm" aria-hidden="true"></span></summary><div class="body">Yes, where it is needed for a clean grinding result. Settled joints and rail breaks are welded as part of the job and then ground flush to profile. Our core business remains grinding.</div></details><details name="faq" data-cin-faq><summary>Does the warehouse have to be cleared for the job?<span class="pm" aria-hidden="true"></span></summary><div class="body">No. Grinding sparks are cooled and the abrasion is bound. Goods stay in the racks, and we work aisle by aisle while the rest of the system keeps running.</div></details><details name="faq" data-cin-faq><summary>Which rail profiles do you work on?<span class="pm" aria-hidden="true"></span></summary><div class="body">All common profiles from A65 to A150, upper and lower rail, regardless of the stacker crane manufacturer.</div></details><details name="faq" data-cin-faq><summary>How much rail can you grind per day?<span class="pm" aria-hidden="true"></span></summary><div class="body">Up to 120&nbsp;m per day, depending on condition, access and profile. Removal is 0.4 to 0.8&nbsp;mm per grinding pass.</div></details><details name="faq" data-cin-faq><summary>Do you also work on mast rails?<span class="pm" aria-hidden="true"></span></summary><div class="body">Yes. The mast rail on the stacker crane guides the lifting carriage up and down. We work on it on site as well, while the high-bay warehouse keeps running.</div></details></div>
   </div>
 </section>
 
 
-<section class="band-img" aria-label="Grinding"><img src="../img/akzent-schleifen.webp" srcset="../img/akzent-schleifen-s.webp 810w, ../img/akzent-schleifen.webp 1200w" sizes="100vw" width="1200" height="800" alt="Angle grinder throwing sparks while working steel" loading="lazy" decoding="async" data-parallax><div class="wrap"><h2>Grinding is precision work.</h2></div></section>
+<section class="band-img" aria-label="Grinding"><img src="../img/akzent-schleifen.webp" srcset="../img/akzent-schleifen-s.webp 810w, ../img/akzent-schleifen.webp 1200w" sizes="100vw" width="1200" height="800" alt="RackRail Solutions grinding machine at work on the travel rail, sparks flying in the high-bay warehouse" loading="lazy" decoding="async" data-parallax><div class="wrap"><h2>Grinding is precision work.</h2></div></section>
 
 
 <section class="contact-sec" id="kontakt" aria-labelledby="k-h">
   <div class="wrap">
-    <div class="intro reveal"><span class="eyebrow">Contact</span><h2 id="k-h">Let's talk about your rail.</h2><p class="lead" style="margin-top:18px">Briefly describe the system and the problem. We usually get back to you the same working day.</p></div>
+    <div class="intro reveal"><h2 id="k-h">Let's talk about your rail.</h2><p class="lead" style="margin-top:18px">Briefly describe the system and the problem. We usually get back to you the same working day.</p></div>
     <div class="coupon reveal">
       <div class="left">
         <address class="addr">
@@ -1375,7 +1477,7 @@ p,li{text-wrap:pretty}
 <section id="view-richten-schleifen" class="legal-view" hidden data-title="Straightening and grinding">
   <div class="wrap">
     <p class="crumb"><a href="#start">Home</a> / <a href="#leistungen">Services</a> / Straightening and grinding</p>
-    <div class="sec-head"><span class="eyebrow">Services</span><h2>Straight rail, smooth running.</h2><p class="lead" style="margin-top:18px">Straightening puts the rail back on track and relieves the side guide rollers. Grinding brings the force into the centre so the wheel runs freely. Together they give a smooth run.</p></div>
+    <div class="sec-head"><h2>Straight rail, smooth running.</h2><p class="lead" style="margin-top:18px">Straightening puts the rail back on track and relieves the side guide rollers. Grinding brings the force into the centre so the wheel runs freely. Together they give a smooth run.</p></div>
     <div class="rs-block">
       <h3>Straightening to ±0.5&nbsp;mm</h3>
       <p>A rail with bends and changing directions forces the side guide rollers to correct constantly, left, then right. The result is vibration in the stacker crane, high lateral forces on the rollers and thrust forces on the running wheels. We straighten the rail to a lateral deviation of max. ±0.5&nbsp;mm from the target line, max. 1 mm over an 80 m aisle.</p>
@@ -1662,7 +1764,7 @@ p,li{text-wrap:pretty}
     try{
       var lenis=new Lenis({lerp:.11,wheelMultiplier:1,smoothWheel:true,smoothTouch:false});
       function _lraf(t){lenis.raf(t);requestAnimationFrame(_lraf);}requestAnimationFrame(_lraf);
-      document.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest('a[href^="#"]');if(!a)return;var id=a.getAttribute("href");if(id.length<2)return;var el=document.querySelector(id);if(el){e.preventDefault();lenis.scrollTo(el,{offset:-72,duration:1.1});}});
+      document.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest('a[href^="#"]');if(!a)return;var id=a.getAttribute("href");if(!/^#[A-Za-z][\w-]*$/.test(id))return;var el=document.getElementById(id.slice(1));if(!el||el.closest(".legal-view"))return;e.preventDefault();lenis.scrollTo(el,{offset:-72,duration:1.1,onComplete:function(){if(!el.hasAttribute("tabindex"))el.setAttribute("tabindex","-1");el.focus({preventScroll:true});}});try{history.pushState(null,"",id);}catch(x){}});
     }catch(e){}
   }
   if(window.Lenis){initLenis();}else{var _ls=document.querySelector('script[src*="lenis"]');if(_ls){_ls.addEventListener("load",initLenis);setTimeout(initLenis,1600);}}
@@ -1796,16 +1898,6 @@ p,li{text-wrap:pretty}
     /* Foto-Band: sanfter Scroll-Zoom */
     var pbi=document.querySelector(".pb-img"),pbs=document.querySelector(".photo-break");
     if(pbi&&pbs&&M.scroll){M.scroll(M.animate(pbi,{scale:[1.12,1]},{ease:"linear"}),{target:pbs,offset:["start end","end start"]});}
-    /* Geisterworte hinter den Abschnitten, kinetisch mit dem Scroll */
-    if(window.matchMedia("(min-width:701px)").matches&&M.scroll){
-      document.querySelectorAll("#view-home > section").forEach(function(sec,i){
-        var ey=sec.querySelector(".eyebrow");if(!ey||sec.classList.contains("hero")||sec.classList.contains("story"))return;
-        var g=document.createElement("span");g.className="ghost";g.setAttribute("aria-hidden","true");g.setAttribute("data-t",ey.textContent.replace(/\/\s*0\d/,"").trim());
-        sec.insertBefore(g,sec.firstChild);
-        var dir=i%2?1:-1;
-        M.scroll(M.animate(g,{x:[dir*-18+"vw",dir*18+"vw"]},{ease:"linear"}),{target:sec,offset:["start end","end start"]});
-      });
-    }
     /* Druck-Feedback auf Buttons */
     if(M.press){M.press(".btn,.cta a,.mbar a,.sym a,.faq summary",function(el){M.animate(el,{scale:.975},{type:"spring",stiffness:600,damping:30});return function(){M.animate(el,{scale:1},{type:"spring",stiffness:300,damping:18});};});}
     /* Sanftes Anheben der Kacheln */
@@ -1878,7 +1970,7 @@ p,li{text-wrap:pretty}
       show(T.mailto.replace("{a}",fileNote),false);
       try{window.location.href=href;}catch(err){}
     }
-    var onServer=/^https?:$/.test(location.protocol)&&!/claude\.ai|usercontent/.test(location.hostname);
+    var onServer=/^https?:$/.test(location.protocol)&&!/claude\.ai|usercontent|github\.io/.test(location.hostname);
     if(!onServer||!window.fetch||!window.FormData){mailtoFallback();return;}
     btn.disabled=true;btn.textContent=T.sending;
     var fd=new FormData(form);
@@ -2264,6 +2356,6 @@ p,li{text-wrap:pretty}
 </script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How fast can you be on site?", "acceptedAnswer": {"@type": "Answer", "text": "Usually within 14 days. We also work on weekends and during production breaks so your plant is down as briefly as possible."}}, {"@type": "Question", "name": "How do I know the rail needs grinding?", "acceptedAnswer": {"@type": "Answer", "text": "At the latest when wheels are replaced and when the contact surface extends across the full head width. Other signs are increasing running noise, vibration from joints and visible corrugation on the running surface."}}, {"@type": "Question", "name": "Do you also weld rail joints?", "acceptedAnswer": {"@type": "Answer", "text": "Yes, where it is needed for a clean grinding result. Settled joints and rail breaks are welded as part of the job and then ground flush to profile. Our core business remains grinding."}}, {"@type": "Question", "name": "Does the warehouse have to be cleared for the job?", "acceptedAnswer": {"@type": "Answer", "text": "No. Grinding sparks are cooled and the abrasion is bound. Goods stay in the racks, and we work aisle by aisle while the rest of the system keeps running."}}, {"@type": "Question", "name": "Which rail profiles do you work on?", "acceptedAnswer": {"@type": "Answer", "text": "All common profiles from A65 to A150, upper and lower rail, regardless of the stacker crane manufacturer."}}, {"@type": "Question", "name": "How much rail can you grind per day?", "acceptedAnswer": {"@type": "Answer", "text": "Up to 120 m per day, depending on condition, access and profile. Removal is 0.4 to 0.8 mm per grinding pass."}}, {"@type": "Question", "name": "Do you also work on mast rails?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. The mast rail on the stacker crane guides the lifting carriage up and down. We work on it on site as well, while the high-bay warehouse keeps running."}}]}</script>
 <button type="button" id="cin-pause" class="cin-pause" aria-pressed="false" data-l-pause="Pause motion" data-l-play="Resume motion"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="ic-pause" d="M8 5h3v14H8zM13 5h3v14h-3z"/><path class="ic-play" d="M8 5l11 7-11 7z"/></svg><span>Pause motion</span></button>
-<script src="../js/cinematic.js?v=11" defer></script>
+<script src="../js/cinematic.js?v=13" defer></script>
 </body>
 </html>

@@ -9,6 +9,8 @@
  *   ABSENDER    Adresse der eigenen Domain (IONOS verlangt einen Absender der eigenen Domain)
  */
 declare(strict_types=1);
+ini_set('display_errors', '0');
+date_default_timezone_set('Europe/Berlin');
 
 const EMPFAENGER   = 'info@rackrail-solutions.com';
 const ABSENDER     = 'formular@rackrail-solutions.com';
@@ -21,7 +23,7 @@ header('Content-Type: application/json; charset=utf-8');
 header('X-Content-Type-Options: nosniff');
 header('Cache-Control: no-store');
 
-function antwort(bool $ok, int $status = 200, string $text = ''): never {
+function antwort(bool $ok, int $status = 200, string $text = ''): void {
     http_response_code($status);
     $out = ['ok' => $ok];
     if ($text !== '') { $out['text'] = $text; }

@@ -16,3 +16,6 @@
   }
   if(document.readyState==='loading') document.addEventListener('DOMContentLoaded', wire); else wire();
 })();
+
+/* Demo auf github.io nicht in Suchmaschinen aufnehmen. Auf der echten Domain passiert nichts. */
+(function(){ if(/github\.io$/.test(location.hostname)){ var m=document.querySelector('meta[name="robots"]'); if(!m){ m=document.createElement('meta'); m.name='robots'; document.head.appendChild(m);} m.setAttribute('content','noindex, nofollow'); } })();

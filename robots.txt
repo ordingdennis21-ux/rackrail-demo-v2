@@ -2,7 +2,6 @@
 # damit RackRail Solutions in Suchergebnissen und KI-Antworten genannt werden kann.
 User-agent: *
 Allow: /
-Disallow: /bearbeiten.html
 
 User-agent: GPTBot
 Allow: /
