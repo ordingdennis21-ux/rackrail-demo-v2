@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self' 'unsafe-inline'; script-src 'self' 'sha256-3zyq3qkVZBwBw41j/QhwxlYHGPWPhZvKYffeHcnLmNY=' 'sha256-DJIG8QaY1l+YX/nnxJtJxFkU3IhVBwe00ssuDRRYJxM='; img-src 'self' data:; font-src 'self'; manifest-src 'self'; media-src 'self'; connect-src 'self'; form-action 'self' mailto:; base-uri 'none'; object-src 'none'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self' 'unsafe-inline'; script-src 'self' 'sha256-C1bApveiLU4+GIGARfzSSVlUnzS+hY88MbR/Re7hKyo=' 'sha256-DJIG8QaY1l+YX/nnxJtJxFkU3IhVBwe00ssuDRRYJxM='; img-src 'self' data:; font-src 'self'; manifest-src 'self'; media-src 'self'; connect-src 'self'; form-action 'self' mailto:; base-uri 'none'; object-src 'none'; upgrade-insecure-requests">
 <meta name="robots" content="index, follow">
 <meta name="theme-color" content="#06080c">
 <link rel="icon" href="../favicon-32.png" sizes="32x32" type="image/png">
@@ -1256,6 +1256,22 @@ html{scroll-padding-top:calc(var(--hh,64px) + 12px)}
   .svc-card a{display:inline-flex;align-items:center;min-height:44px}
   .map-sec button{min-height:44px}
 }
+
+/* 16. Explorer: ruhiger Wechsel ohne Tippeffekt und ohne Springen */
+.holo-info.swap h3,.holo-info.swap p,.holo-info.swap .holo-tag,.holo-info.swap .val{animation:holo-swap .32s cubic-bezier(.22,1,.36,1) both}
+@keyframes holo-swap{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.holo-info.is-typing h3::after{display:none}
+.holo-info .val div[hidden]{display:block!important;visibility:hidden}
+.holo.flash .holo-stage,.holo.flash{animation:none!important}
+.holo-view{transition:opacity .45s ease}
+.hs,.hs .dot,.hs .ring{transition:transform .2s ease,opacity .2s ease,box-shadow .2s ease}
+.hs .ring{animation-duration:2.6s}
+@media (prefers-reduced-motion:reduce){.holo-info.swap h3,.holo-info.swap p,.holo-info.swap .holo-tag,.holo-info.swap .val{animation:none}}
+
+/* 17. Links zu den Leistungsseiten und Begleittext der Filme */
+.more{margin-top:12px}
+.more a{display:inline-flex;align-items:center;min-height:44px;color:var(--accent);font-weight:600;text-decoration:underline;text-underline-offset:4px}
+.vid-grid figcaption .cap-sub{display:block;font-weight:400;color:var(--ink-2);margin-top:4px;font-size:.92rem;line-height:1.4}
 </style>
 </head>
 <body>
@@ -1487,7 +1503,7 @@ html{scroll-padding-top:calc(var(--hh,64px) + 12px)}
         <div class="hp" aria-hidden="true"><label>Laisser vide<input type="text" id="f-web" name="website" tabindex="-1" autocomplete="off"></label></div>
         <input type="hidden" id="f-t0" name="t0" value="0">
         <input type="hidden" name="lang" value="fr">
-        <label class="consent"><input type="checkbox" id="f-consent" name="einwilligung" required><span>J'ai lu la <a href="#datenschutz">politique de confidentialité</a>. Mes données servent uniquement au traitement de cette demande et ne sont pas transmises à des tiers.</span></label>
+        <label class="consent"><input type="checkbox" id="f-consent" name="einwilligung" required><span>J'ai lu la <a href="datenschutz.html">politique de confidentialité</a>. Mes données servent uniquement au traitement de cette demande et ne sont pas transmises à des tiers.</span></label>
         <div><button class="btn" type="submit" id="f-submit">Envoyer la demande</button></div>
         <div id="f-msg" class="msg" hidden role="status" aria-live="polite"></div>
         <p class="note">Pas de cookies, pas de pistage. Le formulaire ne transmet que ce que vous saisissez.</p>
@@ -1643,8 +1659,8 @@ html{scroll-padding-top:calc(var(--hh,64px) + 12px)}
     <div class="foot-bottom">
       <div>© <span id="year">2026</span> RackRail Solutions · Leverkusen</div>
       <ul>
-        <li><a href="#impressum">Mentions légales</a></li>
-        <li><a href="#datenschutz">Confidentialité</a></li>
+        <li><a href="impressum.html">Mentions légales</a></li>
+        <li><a href="datenschutz.html">Confidentialité</a></li>
         <li><a href="../downloads/AGB-RackRail-Solutions.pdf" target="_blank" rel="noopener">CGV (DE)</a></li>
       </ul>
     </div>
@@ -1723,11 +1739,11 @@ html{scroll-padding-top:calc(var(--hh,64px) + 12px)}
   (function(){
     var root=document.querySelector(".holo");if(!root)return;
     var info=root.querySelector(".holo-info"),h3=info.querySelector("h3"),pEl=info.querySelector("p"),tag=info.querySelector(".holo-tag"),v1=info.querySelector(".v1"),v2=info.querySelector(".v2"),stage=root.querySelector(".holo-stage"),timer=0;
-    function type(el,text){if(reduceM){el.textContent=text;return;}clearInterval(timer);el.textContent="";var i=0;info.classList.add("is-typing");timer=setInterval(function(){i+=2;el.textContent=text.slice(0,i);if(i>=text.length){clearInterval(timer);el.textContent=text;info.classList.remove("is-typing");}},14);}
+    function type(el,text){el.textContent=text;}
     function show(btn){root.querySelectorAll(".hs").forEach(function(b){b.classList.toggle("is-on",b===btn);b.setAttribute("aria-pressed",b===btn?"true":"false");});
       tag.textContent=btn.getAttribute("data-tag")||"";h3.textContent=btn.getAttribute("data-title")||"";type(pEl,btn.getAttribute("data-text")||"");
       if(v1){v1.innerHTML=btn.getAttribute("data-v1")||"";v1.parentElement.hidden=!v1.innerHTML;}if(v2){v2.innerHTML=btn.getAttribute("data-v2")||"";v2.parentElement.hidden=!v2.innerHTML;}
-      if(!reduceM){root.classList.remove("flash");void root.offsetWidth;root.classList.add("flash");}}
+      if(!reduceM){info.classList.remove("swap");void info.offsetWidth;info.classList.add("swap");}}
     root.querySelectorAll(".hs").forEach(function(b){b.addEventListener("click",function(){show(b);});b.addEventListener("focus",function(){show(b);});});
     root.querySelectorAll(".holo-modes button").forEach(function(m){m.addEventListener("click",function(){
       root.querySelectorAll(".holo-modes button").forEach(function(x){x.setAttribute("aria-pressed",x===m?"true":"false");});
@@ -2380,6 +2396,6 @@ html{scroll-padding-top:calc(var(--hh,64px) + 12px)}
 </script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Sous quel délai pouvez-vous intervenir ?","acceptedAnswer":{"@type":"Answer","text":"En général sous 14 jours. Nous travaillons aussi le week-end et pendant les arrêts de production, pour que votre installation soit immobilisée le moins longtemps possible."}},{"@type":"Question","name":"Comment savoir si le rail doit être meulé ?","acceptedAnswer":{"@type":"Answer","text":"Au plus tard lors du remplacement des galets et lorsque la surface de contact s'étend sur toute la largeur du champignon. Autres signes : bruit de roulement croissant, vibrations aux joints et usure ondulatoire visible sur la table de roulement."}},{"@type":"Question","name":"Soudez-vous aussi les joints de rail ?","acceptedAnswer":{"@type":"Answer","text":"Oui, lorsque cela est nécessaire pour un bon résultat de meulage. Les joints affaissés et les ruptures de rail sont soudés dans le cadre de l'intervention, puis meulés au profil. Notre cœur de métier reste le meulage."}},{"@type":"Question","name":"Faut-il vider l’entrepôt pour l’intervention ?","acceptedAnswer":{"@type":"Answer","text":"Non. Les étincelles de meulage sont refroidies et les résidus fixés. La marchandise reste dans les rayonnages et nous travaillons allée par allée pendant que le reste de l’installation continue de tourner."}},{"@type":"Question","name":"Sur quels profils de rail intervenez-vous ?","acceptedAnswer":{"@type":"Answer","text":"Sur tous les profils courants de A65 à A150, rail supérieur et inférieur, quel que soit le fabricant du transstockeur."}},{"@type":"Question","name":"Combien de mètres de rail meulez-vous par jour ?","acceptedAnswer":{"@type":"Answer","text":"Jusqu’à 120 m par jour, selon l’état, l’accès et le profil. L’enlèvement est de 0,4 à 0,8 mm par passe."}},{"@type":"Question","name":"Intervenez-vous aussi sur les rails de levage ?","acceptedAnswer":{"@type":"Answer","text":"Oui. Le rail de levage du mât du transstockeur guide le chariot vers le haut et vers le bas. Nous l’usinons également sur place, entrepôt en service."}}]}</script>
 <button type="button" id="cin-pause" class="cin-pause" aria-pressed="false" data-l-pause="Arrêter les animations" data-l-play="Reprendre les animations"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="ic-pause" d="M8 5h3v14H8zM13 5h3v14h-3z"/><path class="ic-play" d="M8 5l11 7-11 7z"/></svg><span>Arrêter les animations</span></button>
-<script src="../js/cinematic.js?v=14" defer></script>
+<script src="../js/cinematic.js?v=15" defer></script>
 </body>
 </html>

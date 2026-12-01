@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self' 'unsafe-inline'; script-src 'self' 'sha256-3zyq3qkVZBwBw41j/QhwxlYHGPWPhZvKYffeHcnLmNY=' 'sha256-DJIG8QaY1l+YX/nnxJtJxFkU3IhVBwe00ssuDRRYJxM='; img-src 'self' data:; font-src 'self'; manifest-src 'self'; media-src 'self'; connect-src 'self'; form-action 'self' mailto:; base-uri 'none'; object-src 'none'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self' 'unsafe-inline'; script-src 'self' 'sha256-C1bApveiLU4+GIGARfzSSVlUnzS+hY88MbR/Re7hKyo=' 'sha256-DJIG8QaY1l+YX/nnxJtJxFkU3IhVBwe00ssuDRRYJxM='; img-src 'self' data:; font-src 'self'; manifest-src 'self'; media-src 'self'; connect-src 'self'; form-action 'self' mailto:; base-uri 'none'; object-src 'none'; upgrade-insecure-requests">
 <meta name="robots" content="index, follow">
 <meta name="theme-color" content="#06080c">
 <link rel="icon" href="../favicon-32.png" sizes="32x32" type="image/png">
@@ -1256,6 +1256,22 @@ html{scroll-padding-top:calc(var(--hh,64px) + 12px)}
   .svc-card a{display:inline-flex;align-items:center;min-height:44px}
   .map-sec button{min-height:44px}
 }
+
+/* 16. Explorer: ruhiger Wechsel ohne Tippeffekt und ohne Springen */
+.holo-info.swap h3,.holo-info.swap p,.holo-info.swap .holo-tag,.holo-info.swap .val{animation:holo-swap .32s cubic-bezier(.22,1,.36,1) both}
+@keyframes holo-swap{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.holo-info.is-typing h3::after{display:none}
+.holo-info .val div[hidden]{display:block!important;visibility:hidden}
+.holo.flash .holo-stage,.holo.flash{animation:none!important}
+.holo-view{transition:opacity .45s ease}
+.hs,.hs .dot,.hs .ring{transition:transform .2s ease,opacity .2s ease,box-shadow .2s ease}
+.hs .ring{animation-duration:2.6s}
+@media (prefers-reduced-motion:reduce){.holo-info.swap h3,.holo-info.swap p,.holo-info.swap .holo-tag,.holo-info.swap .val{animation:none}}
+
+/* 17. Links zu den Leistungsseiten und Begleittext der Filme */
+.more{margin-top:12px}
+.more a{display:inline-flex;align-items:center;min-height:44px;color:var(--accent);font-weight:600;text-decoration:underline;text-underline-offset:4px}
+.vid-grid figcaption .cap-sub{display:block;font-weight:400;color:var(--ink-2);margin-top:4px;font-size:.92rem;line-height:1.4}
 </style>
 </head>
 <body>
@@ -1487,7 +1503,7 @@ html{scroll-padding-top:calc(var(--hh,64px) + 12px)}
         <div class="hp" aria-hidden="true"><label>Dejar en blanco<input type="text" id="f-web" name="website" tabindex="-1" autocomplete="off"></label></div>
         <input type="hidden" id="f-t0" name="t0" value="0">
         <input type="hidden" name="lang" value="es">
-        <label class="consent"><input type="checkbox" id="f-consent" name="einwilligung" required><span>He leído la <a href="#datenschutz">política de privacidad</a>. Mis datos se utilizan únicamente para tramitar esta consulta y no se ceden a terceros.</span></label>
+        <label class="consent"><input type="checkbox" id="f-consent" name="einwilligung" required><span>He leído la <a href="datenschutz.html">política de privacidad</a>. Mis datos se utilizan únicamente para tramitar esta consulta y no se ceden a terceros.</span></label>
         <div><button class="btn" type="submit" id="f-submit">Enviar consulta</button></div>
         <div id="f-msg" class="msg" hidden role="status" aria-live="polite"></div>
         <p class="note">Sin cookies, sin rastreo. El formulario solo transmite lo que usted introduce.</p>
@@ -1643,8 +1659,8 @@ html{scroll-padding-top:calc(var(--hh,64px) + 12px)}
     <div class="foot-bottom">
       <div>© <span id="year">2026</span> RackRail Solutions · Leverkusen</div>
       <ul>
-        <li><a href="#impressum">Aviso legal</a></li>
-        <li><a href="#datenschutz">Privacidad</a></li>
+        <li><a href="impressum.html">Aviso legal</a></li>
+        <li><a href="datenschutz.html">Privacidad</a></li>
         <li><a href="../downloads/AGB-RackRail-Solutions.pdf" target="_blank" rel="noopener">CGC (DE)</a></li>
       </ul>
     </div>
@@ -1723,11 +1739,11 @@ html{scroll-padding-top:calc(var(--hh,64px) + 12px)}
   (function(){
     var root=document.querySelector(".holo");if(!root)return;
     var info=root.querySelector(".holo-info"),h3=info.querySelector("h3"),pEl=info.querySelector("p"),tag=info.querySelector(".holo-tag"),v1=info.querySelector(".v1"),v2=info.querySelector(".v2"),stage=root.querySelector(".holo-stage"),timer=0;
-    function type(el,text){if(reduceM){el.textContent=text;return;}clearInterval(timer);el.textContent="";var i=0;info.classList.add("is-typing");timer=setInterval(function(){i+=2;el.textContent=text.slice(0,i);if(i>=text.length){clearInterval(timer);el.textContent=text;info.classList.remove("is-typing");}},14);}
+    function type(el,text){el.textContent=text;}
     function show(btn){root.querySelectorAll(".hs").forEach(function(b){b.classList.toggle("is-on",b===btn);b.setAttribute("aria-pressed",b===btn?"true":"false");});
       tag.textContent=btn.getAttribute("data-tag")||"";h3.textContent=btn.getAttribute("data-title")||"";type(pEl,btn.getAttribute("data-text")||"");
       if(v1){v1.innerHTML=btn.getAttribute("data-v1")||"";v1.parentElement.hidden=!v1.innerHTML;}if(v2){v2.innerHTML=btn.getAttribute("data-v2")||"";v2.parentElement.hidden=!v2.innerHTML;}
-      if(!reduceM){root.classList.remove("flash");void root.offsetWidth;root.classList.add("flash");}}
+      if(!reduceM){info.classList.remove("swap");void info.offsetWidth;info.classList.add("swap");}}
     root.querySelectorAll(".hs").forEach(function(b){b.addEventListener("click",function(){show(b);});b.addEventListener("focus",function(){show(b);});});
     root.querySelectorAll(".holo-modes button").forEach(function(m){m.addEventListener("click",function(){
       root.querySelectorAll(".holo-modes button").forEach(function(x){x.setAttribute("aria-pressed",x===m?"true":"false");});
@@ -2380,6 +2396,6 @@ html{scroll-padding-top:calc(var(--hh,64px) + 12px)}
 </script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"¿Con qué rapidez pueden estar en nuestras instalaciones?","acceptedAnswer":{"@type":"Answer","text":"Normalmente en un plazo de 14 días. Trabajamos también en fines de semana y durante paradas de producción para que su instalación esté parada el menor tiempo posible."}},{"@type":"Question","name":"¿Cómo sé que el carril necesita amolado?","acceptedAnswer":{"@type":"Answer","text":"A más tardar cuando se cambian las ruedas y cuando la superficie de contacto se extiende por todo el ancho de la cabeza. Otras señales son el aumento del ruido de marcha, las vibraciones en las juntas y el desgaste ondulatorio visible en la superficie de rodadura."}},{"@type":"Question","name":"¿Sueldan también las juntas?","acceptedAnswer":{"@type":"Answer","text":"Sí, cuando es necesario para un buen resultado del amolado. Las juntas hundidas y las roturas de carril se sueldan dentro de la intervención y después se amolan a ras del perfil. Nuestro negocio principal sigue siendo el amolado."}},{"@type":"Question","name":"¿Hay que vaciar el almacén para la intervención?","acceptedAnswer":{"@type":"Answer","text":"No. Las chispas del rectificado se enfrían y el material abrasivo se fija. La mercancía se queda en las estanterías y trabajamos pasillo a pasillo mientras el resto de la instalación sigue funcionando."}},{"@type":"Question","name":"¿Con qué perfiles de carril trabajan?","acceptedAnswer":{"@type":"Answer","text":"Con todos los perfiles habituales de A65 a A150, carril superior e inferior, independientemente del fabricante del transelevador."}},{"@type":"Question","name":"¿Cuántos metros de carril rectifican al día?","acceptedAnswer":{"@type":"Answer","text":"Hasta 120 m al día, según el estado, el acceso y el perfil. La remoción es de 0,4 a 0,8 mm por pasada."}},{"@type":"Question","name":"¿Trabajan también en carriles de elevación?","acceptedAnswer":{"@type":"Answer","text":"Sí. El carril de elevación del mástil del transelevador guía el carro hacia arriba y hacia abajo. También lo trabajamos in situ, con el almacén en funcionamiento."}}]}</script>
 <button type="button" id="cin-pause" class="cin-pause" aria-pressed="false" data-l-pause="Detener animaciones" data-l-play="Reanudar animaciones"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="ic-pause" d="M8 5h3v14H8zM13 5h3v14h-3z"/><path class="ic-play" d="M8 5l11 7-11 7z"/></svg><span>Detener animaciones</span></button>
-<script src="../js/cinematic.js?v=14" defer></script>
+<script src="../js/cinematic.js?v=15" defer></script>
 </body>
 </html>

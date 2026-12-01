@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self' 'unsafe-inline'; script-src 'self' 'sha256-3zyq3qkVZBwBw41j/QhwxlYHGPWPhZvKYffeHcnLmNY=' 'sha256-DJIG8QaY1l+YX/nnxJtJxFkU3IhVBwe00ssuDRRYJxM='; img-src 'self' data:; font-src 'self'; manifest-src 'self'; media-src 'self'; connect-src 'self'; form-action 'self' mailto:; base-uri 'none'; object-src 'none'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self' 'unsafe-inline'; script-src 'self' 'sha256-C1bApveiLU4+GIGARfzSSVlUnzS+hY88MbR/Re7hKyo=' 'sha256-DJIG8QaY1l+YX/nnxJtJxFkU3IhVBwe00ssuDRRYJxM='; img-src 'self' data:; font-src 'self'; manifest-src 'self'; media-src 'self'; connect-src 'self'; form-action 'self' mailto:; base-uri 'none'; object-src 'none'; upgrade-insecure-requests">
 <meta name="robots" content="index, follow">
 <meta name="theme-color" content="#06080c">
 <link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png">
@@ -1255,6 +1255,22 @@ html{scroll-padding-top:calc(var(--hh,64px) + 12px)}
   .svc-card a{display:inline-flex;align-items:center;min-height:44px}
   .map-sec button{min-height:44px}
 }
+
+/* 16. Explorer: ruhiger Wechsel ohne Tippeffekt und ohne Springen */
+.holo-info.swap h3,.holo-info.swap p,.holo-info.swap .holo-tag,.holo-info.swap .val{animation:holo-swap .32s cubic-bezier(.22,1,.36,1) both}
+@keyframes holo-swap{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.holo-info.is-typing h3::after{display:none}
+.holo-info .val div[hidden]{display:block!important;visibility:hidden}
+.holo.flash .holo-stage,.holo.flash{animation:none!important}
+.holo-view{transition:opacity .45s ease}
+.hs,.hs .dot,.hs .ring{transition:transform .2s ease,opacity .2s ease,box-shadow .2s ease}
+.hs .ring{animation-duration:2.6s}
+@media (prefers-reduced-motion:reduce){.holo-info.swap h3,.holo-info.swap p,.holo-info.swap .holo-tag,.holo-info.swap .val{animation:none}}
+
+/* 17. Links zu den Leistungsseiten und Begleittext der Filme */
+.more{margin-top:12px}
+.more a{display:inline-flex;align-items:center;min-height:44px;color:var(--accent);font-weight:600;text-decoration:underline;text-underline-offset:4px}
+.vid-grid figcaption .cap-sub{display:block;font-weight:400;color:var(--ink-2);margin-top:4px;font-size:.92rem;line-height:1.4}
 </style>
 </head>
 <body>
@@ -1328,13 +1344,13 @@ html{scroll-padding-top:calc(var(--hh,64px) + 12px)}
 
 <section class="svc" id="leistungen" aria-labelledby="l-h">
   <div class="wrap">
-    <div class="sec-head reveal"><h2 id="l-h">Schleifen ist unser Kern.</h2><p class="lead" style="margin-top:18px">Die Lauffläche entscheidet über Laufruhe, Verschleiß und Verfügbarkeit. Wir bringen sie zurück in Form.</p></div>
+    <div class="sec-head reveal"><h2 id="l-h">Schienenschleifen ist unser Kern.</h2><p class="lead" style="margin-top:18px">Die Lauffläche entscheidet über Laufruhe, Verschleiß und Verfügbarkeit. Wir bringen sie zurück in Form.</p></div>
     <div class="svc-core reveal tilt">
-      <div><span class="badge">Kernleistung</span><div class="num">01</div><h3>Schienen schleifen</h3><p>Schleifen ist Sanieren. Reprofilieren ist der Regelfall: Riffel, Überwalzungen und gesetzte Stöße werden abgetragen, bevor sie zu Lärm, Vibrationen und Stillstand führen. Teilautomatische Schleifmaschine aus eigener Konstruktion, Abtrag 0,4 bis 0,8 mm je Schleifvorgang, bis 120 m pro Tag.</p>
+      <div><span class="badge">Kernleistung</span><div class="num">01</div><h3>Schienen schleifen</h3><p>Schleifen ist Sanieren. Reprofilieren ist der Regelfall: Riffel, Überwalzungen und gesetzte Stöße werden abgetragen, bevor sie zu Lärm, Vibrationen und Stillstand führen. Teilautomatische Schleifmaschine aus eigener Konstruktion, Abtrag 0,4 bis 0,8 mm je Schleifvorgang, bis 120 m pro Tag.</p><p class="more"><a href="fahrschienen-schleifen.html">Fahrschienen schleifen im Detail</a></p>
       </div>
       <figure class="shot"><img src="img/svc-schiene-geschliffen.webp?v=3" srcset="img/svc-schiene-geschliffen-s.webp?v=3 600w, img/svc-schiene-geschliffen.webp?v=3 1200w" sizes="(max-width:860px) 92vw, 40vw" width="1200" height="1600" alt="Fertig geschliffene Fahrschiene mit blanker Lauffläche" loading="lazy" decoding="async"></figure>
     </div>
-    <div class="svc-grid"><div class="svc-card reveal tilt"><div class="num">02</div><h3>Vermessen</h3><p>Höhenlage und Richtung der Schiene über die gesamte Gasse. Messbar auf 0,1 mm, auch eine Abweichung von 1 mm auf 80 m wird sichtbar.</p></div><div class="svc-card reveal tilt"><div class="num">03</div><h3>Bauüberwachung</h3><p>Bestandsanalyse, Begleitung vor Ort und Abnahme bei Neubau und Umbau, inklusive Baustellenkoordination.</p></div><div class="svc-card reveal tilt"><div class="num">04</div><h3>Schulung</h3><p>Praxisnahe Schulungen zum Schleifen und Instandhalten von Schienensystemen, Beratung für Hochregallager, Produktion und Krananlagen.</p></div><div class="svc-card reveal tilt"><div class="num">05</div><h3>Richten und Schleifen</h3><p>Schiene gerade richten auf ±0,5&nbsp;mm, Kopf mittig schleifen: ruhiger Lauf, weniger Verschleiß an Laufrad und Führungsrollen.</p><div class="svc-links"><a href="richten-schleifen.html">Im Detail →</a><a href="downloads/RackRail-Solutions-Richten-Schleifen.pdf" target="_blank" rel="noopener" hreflang="de">Kundenblatt (PDF)</a></div></div></div>
+    <div class="svc-grid"><div class="svc-card reveal tilt"><div class="num">02</div><h3>Vermessen</h3><p>Höhenlage und Richtung der Schiene über die gesamte Gasse. Messbar auf 0,1 mm, auch eine Abweichung von 1 mm auf 80 m wird sichtbar.</p><p class="more"><a href="schienen-vermessen.html">Schienen vermessen im Detail</a></p></div><div class="svc-card reveal tilt"><div class="num">03</div><h3>Bauüberwachung</h3><p>Bestandsanalyse, Begleitung vor Ort und Abnahme bei Neubau und Umbau, inklusive Baustellenkoordination.</p></div><div class="svc-card reveal tilt"><div class="num">04</div><h3>Schulung</h3><p>Praxisnahe Schulungen zum Schleifen und Instandhalten von Schienensystemen, Beratung für Hochregallager, Produktion und Krananlagen.</p></div><div class="svc-card reveal tilt"><div class="num">05</div><h3>Richten und Schleifen</h3><p>Schiene gerade richten auf ±0,5&nbsp;mm, Kopf mittig schleifen: ruhiger Lauf, weniger Verschleiß an Laufrad und Führungsrollen.</p><div class="svc-links"><a href="richten-schleifen.html">Im Detail →</a><a href="downloads/RackRail-Solutions-Richten-Schleifen.pdf" target="_blank" rel="noopener" hreflang="de">Kundenblatt (PDF)</a></div></div></div>
     <a class="dl" href="downloads/RackRail-Solutions-Leistungsuebersicht.pdf" download><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0l-4-4m4 4l4-4M4 17v2a2 2 0 002 2h12a2 2 0 002-2v-2"/></svg><span>Leistungsübersicht als PDF<small>1 Seite</small></span></a>
     
   </div>
@@ -1372,7 +1388,7 @@ html{scroll-padding-top:calc(var(--hh,64px) + 12px)}
 
 <section class="holo-sec" id="einsatz" aria-labelledby="holo-h">
   <div class="wrap">
-    <div class="sec-head reveal"><h2 id="holo-h">Schauen Sie uns über die Schulter.</h2><p class="lead">Ansicht wählen, Punkte antippen. So arbeiten wir in Ihrer Gasse.</p></div>
+    <div class="sec-head reveal"><h2 id="holo-h">So schleifen wir Fahrschienen in Ihrer Gasse.</h2><p class="lead">Ansicht wählen, Punkte antippen. So arbeiten wir in Ihrer Gasse.</p></div>
     <div class="holo reveal">
       <div class="holo-modes"><button type="button" data-mode="schleifen" aria-pressed="true">Schleifen</button><button type="button" data-mode="vermessen" aria-pressed="false">Vermessen</button></div>
       <div class="holo-stage"><div class="holo-view is-on" data-view="schleifen"><img src="img/einsatz-hero.webp" alt="Schleifeinsatz im Hochregallager" loading="lazy" decoding="async" width="900" height="600"><button type="button" class="hs" style="--x:50%;--y:55%" aria-label="Schleifmaschine" aria-pressed="false" data-tag="01 / 05 · Schleifmaschine" data-title="Teilautomatische Schleifmaschine aus eigener Konstruktion" data-text="Läuft spurgenau auf der Fahrschiene, der Vorschub ist geregelt. Reprofilieren ist der Regelfall: Abtrag 0,4 bis 0,8 mm je Schleifvorgang, bis 120 m pro Tag." data-v1="0,4 bis 0,8 mm je Schleifvorgang" data-v2="Bis 120 m pro Tag"><span class="ring"></span><span class="ring"></span><span class="orbit"></span><span class="dot"></span><span class="lbl" aria-hidden="true">Schleifmaschine</span></button><button type="button" class="hs" style="--x:40%;--y:90%" aria-label="Funkenflug" aria-pressed="false" data-tag="02 / 05 · Funkenflug" data-title="Schleiffunken unter Kontrolle" data-text="Die Schleiffunken werden heruntergekühlt und der Abrieb wird gebunden. Bestmögliche Staubvermeidung, die eingelagerte Ware bleibt unberührt." data-v1="" data-v2="Ohne Ausräumen"><span class="ring"></span><span class="ring"></span><span class="orbit"></span><span class="dot"></span><span class="lbl" aria-hidden="true">Funkenflug</span></button><button type="button" class="hs" style="--x:46%;--y:22%" aria-label="Kühlung" aria-pressed="false" data-tag="03 / 05 · Kühlung" data-title="Wassertank für Kühlung und Staubbindung" data-text="Die Lauffläche wird beim Schleifen gekühlt, der Abrieb gebunden. Kein Hitzeverzug, kein Staub auf Regalen und Ware." data-v1="20 l" data-v2="Kein Staub"><span class="ring"></span><span class="ring"></span><span class="orbit"></span><span class="dot"></span><span class="lbl" aria-hidden="true">Kühlung</span></button><button type="button" class="hs" style="--x:85%;--y:74%" aria-label="Fahrschiene" aria-pressed="false" data-tag="04 / 05 · Fahrschiene" data-title="Die Lauffläche, auf der alles läuft" data-text="Hier entscheiden sich Laufruhe und Verschleiß des Regalbediengeräts. Nach dem Schleifen: reprofilierte Lauffläche, saubere Stöße, leiser Lauf." data-v1="Profil A65 bis A150" data-v2="Alle Hersteller"><span class="ring"></span><span class="ring"></span><span class="orbit"></span><span class="dot"></span><span class="lbl" aria-hidden="true">Fahrschiene</span></button><button type="button" class="hs" style="--x:68%;--y:13%" aria-label="Team" aria-pressed="false" data-tag="05 / 05 · Team" data-title="Kleines Team, kein Großaufgebot" data-text="Ein eingespieltes kleines Team arbeitet die Gasse ab, während der Rest des Lagers weiterläuft. Abstimmung direkt mit Ihrer Schichtleitung." data-v1="" data-v2="Im laufenden Betrieb"><span class="ring"></span><span class="ring"></span><span class="orbit"></span><span class="dot"></span><span class="lbl" aria-hidden="true">Team</span></button></div><div class="holo-view" data-view="vermessen"><img src="img/gal-schiene.webp" alt="Vermessung der Lauffläche" loading="lazy" decoding="async" width="900" height="600"><button type="button" class="hs" style="--x:50%;--y:50%" aria-label="Lauffläche" aria-pressed="false" data-tag="01 / 03 · Lauffläche" data-title="Höhenlage und Richtung über die ganze Gasse" data-text="Wir messen Höhenlage und Richtung der Schiene über die gesamte Gassenlänge. Das Ergebnis zeigt genau, wo gearbeitet werden muss." data-v1="0,1 mm messbar" data-v2="Gesamte Gasse"><span class="ring"></span><span class="ring"></span><span class="orbit"></span><span class="dot"></span><span class="lbl" aria-hidden="true">Lauffläche</span></button><button type="button" class="hs" style="--x:30%;--y:70%" aria-label="Stoß" aria-pressed="false" data-tag="02 / 03 · Stoß" data-title="Jeder Schienenstoß einzeln" data-text="Gesetzte oder versetzte Stöße sind die häufigste Ursache für Schläge, Vibrationen und Lärm. Jeder Stoß wird einzeln erfasst und bewertet." data-v1="Je Stoß" data-v2="Vibrationen vermeiden"><span class="ring"></span><span class="ring"></span><span class="orbit"></span><span class="dot"></span><span class="lbl" aria-hidden="true">Stoß</span></button><button type="button" class="hs" style="--x:70%;--y:30%" aria-label="Richtung" aria-pressed="false" data-tag="03 / 03 · Richtung" data-title="Richtung messen" data-text="Die seitliche Lage der Schiene wird über die Gassenlänge erfasst. Schon 1 mm Abweichung auf 80 m wird sichtbar." data-v1="1 mm auf 80 m" data-v2="Gesamte Gasse"><span class="ring"></span><span class="ring"></span><span class="orbit"></span><span class="dot"></span><span class="lbl" aria-hidden="true">Richtung</span></button></div></div>
@@ -1384,7 +1400,7 @@ html{scroll-padding-top:calc(var(--hh,64px) + 12px)}
 
 <section class="film-sec" aria-labelledby="film-h">
   <div class="wrap">
-    <div class="vid-head reveal"><h2 id="film-h">Einsatz an der Hubschiene.</h2><p class="lead">Die Hubschiene am Mast des Regalbediengeräts führt den Hubwagen nach oben und unten. Auch sie bearbeiten wir vor Ort, im laufenden Hochregallager.</p></div>
+    <div class="vid-head reveal"><h2 id="film-h">Einsatz an der Hubschiene.</h2><p class="lead">Die Hubschiene am Mast des Regalbediengeräts führt den Hubwagen nach oben und unten. Auch sie bearbeiten wir vor Ort, im laufenden Hochregallager.</p><p class="more"><a href="hubschiene-schleifen.html">Hubschiene schleifen im Detail</a></p></div>
     <figure class="film-stage reveal"><video controls muted playsinline loop preload="none" poster="video/hubschiene-einsatzfilm.webp" width="408" height="720" aria-label="Film: Schienenbearbeitung im Hochregallager"><source src="video/hubschiene-einsatzfilm.mp4" type="video/mp4"></video></figure>
   </div>
 </section>
@@ -1394,10 +1410,10 @@ html{scroll-padding-top:calc(var(--hh,64px) + 12px)}
   <div class="wrap">
     <div class="vid-head reveal"><h2>Echte Aufnahmen von der Schiene.</h2><p class="lead">So sieht unsere Arbeit vor Ort aus. Zum Abspielen antippen.</p></div>
     <div class="vid-grid reveal">
-      <figure><video controls muted playsinline loop preload="none" poster="video/einsatz-schleifen.webp" width="480" height="640" aria-label="Video: Schleifen im Hochregallager"><source src="video/einsatz-schleifen.mp4" type="video/mp4"></video><figcaption>Schleifen im Hochregallager</figcaption></figure>
-      <figure><video controls muted playsinline loop preload="none" poster="video/einsatz-laufflaeche.webp" width="480" height="640" aria-label="Video: Lauffläche nach dem Schleifen"><source src="video/einsatz-laufflaeche.mp4" type="video/mp4"></video><figcaption>Lauffläche nach dem Schleifen</figcaption></figure>
-      <figure><video controls muted playsinline loop preload="none" poster="video/einsatz-obere-schiene.webp" width="480" height="640" aria-label="Video: Hubschiene am Mast, geschliffen"><source src="video/einsatz-obere-schiene.mp4" type="video/mp4"></video><figcaption>Hubschiene am Mast, geschliffen</figcaption></figure>
-      <figure><video controls muted playsinline loop preload="none" poster="video/einsatz-stoss.webp" width="480" height="640" aria-label="Video: Stoß bündig geschliffen"><source src="video/einsatz-stoss.mp4" type="video/mp4"></video><figcaption>Stoß bündig geschliffen</figcaption></figure>
+      <figure><video controls muted playsinline loop preload="none" poster="video/einsatz-schleifen.webp" width="480" height="640" aria-label="Video: Schleifen im Hochregallager"><source src="video/einsatz-schleifen.mp4" type="video/mp4"></video><figcaption>Schleifen im Hochregallager<span class="cap-sub">Die teilautomatische Schleifmaschine arbeitet auf der Fahrschiene in der Gasse. Die Schleiffunken werden gekühlt, der Abrieb wird gebunden.</span></figcaption></figure>
+      <figure><video controls muted playsinline loop preload="none" poster="video/einsatz-laufflaeche.webp" width="480" height="640" aria-label="Video: Lauffläche nach dem Schleifen"><source src="video/einsatz-laufflaeche.mp4" type="video/mp4"></video><figcaption>Lauffläche nach dem Schleifen<span class="cap-sub">Die reprofilierte Lauffläche einer Fahrschiene direkt nach dem Schleifvorgang.</span></figcaption></figure>
+      <figure><video controls muted playsinline loop preload="none" poster="video/einsatz-obere-schiene.webp" width="480" height="640" aria-label="Video: Hubschiene am Mast, geschliffen"><source src="video/einsatz-obere-schiene.mp4" type="video/mp4"></video><figcaption>Hubschiene am Mast, geschliffen<span class="cap-sub">Geschliffene Hubschiene am Mast des Regalbediengeräts. Sie führt den Hubwagen nach oben und unten.</span></figcaption></figure>
+      <figure><video controls muted playsinline loop preload="none" poster="video/einsatz-stoss.webp" width="480" height="640" aria-label="Video: Stoß bündig geschliffen"><source src="video/einsatz-stoss.mp4" type="video/mp4"></video><figcaption>Stoß bündig geschliffen<span class="cap-sub">Schienenstoß nach dem Schleifen: Der Übergang zwischen den beiden Schienenenden ist bündig.</span></figcaption></figure>
     </div>
   </div>
 </section>
@@ -1413,7 +1429,7 @@ html{scroll-padding-top:calc(var(--hh,64px) + 12px)}
 
 <section class="map-sec" id="international" aria-labelledby="map-h">
   <div class="wrap">
-    <div class="sec-head reveal"><h2 id="map-h">Von Leverkusen aus in die Welt.</h2><p class="lead">Hochregallager stehen überall. Wir fahren dorthin, wo die Schiene liegt.</p></div>
+    <div class="sec-head reveal"><h2 id="map-h">Schienenschleifen weltweit, von Leverkusen aus.</h2><p class="lead">Hochregallager stehen überall. Wir fahren dorthin, wo die Schiene liegt.</p></div>
     <div class="map-wrap">
       <div class="map-stage reveal" data-map="img/weltkarte-interaktiv.svg"><img class="map-fallback" src="img/weltkarte.svg" alt="" width="1010" height="440" loading="lazy" decoding="async"><span class="pin home" style="--x:49.9%;--y:53.64%;--d:0.0s"><span>Leverkusen</span></span><span class="pin" style="--x:50.99%;--y:57.27%;--d:0.2s"></span><span class="pin" style="--x:49.31%;--y:57.73%;--d:0.4s"></span><span class="pin" style="--x:47.72%;--y:57.73%;--d:0.6s"></span><span class="pin" style="--x:48.32%;--y:54.09%;--d:0.8s"></span><span class="pin" style="--x:76.14%;--y:65.91%;--d:1.0s"></span><span class="pin" style="--x:66.34%;--y:71.82%;--d:1.2s"></span><span class="pin" style="--x:51.58%;--y:38.41%;--d:1.4s"></span><span class="pin" style="--x:49.6%;--y:48.41%;--d:1.6s"></span><span class="pin" style="--x:18.51%;--y:75.45%;--d:1.8s"></span><span class="pin" style="--x:61.19%;--y:75%;--d:2.0s"></span><div class="map-panel" hidden data-dist="Einsätze an Fahr- und Hubschienen von Regalbediengeräten." data-home="Firmensitz in Leverkusen. Von hier aus fahren wir zu jedem Einsatz."><b class="mp-name"></b><p class="mp-text"></p><button type="button" class="map-back">← Zur Weltkarte</button></div></div>
       <div class="map-side reveal"><h3>Einsätze unter anderem in</h3><ul class="map-list"><li class=home><button type="button" data-c="de" aria-pressed="false">Deutschland</button></li><li><button type="button" data-c="at" aria-pressed="false">Österreich</button></li><li><button type="button" data-c="ch" aria-pressed="false">Schweiz</button></li><li><button type="button" data-c="fr" aria-pressed="false">Frankreich</button></li><li><button type="button" data-c="be" aria-pressed="false">Belgien</button></li><li><button type="button" data-c="dk" aria-pressed="false">Dänemark</button></li><li><button type="button" data-c="se" aria-pressed="false">Schweden</button></li><li><button type="button" data-c="cn" aria-pressed="false">China</button></li><li><button type="button" data-c="pk" aria-pressed="false">Pakistan</button></li><li><button type="button" data-c="mx" aria-pressed="false">Mexiko</button></li><li><button type="button" data-c="qa" aria-pressed="false">Katar</button></li></ul><p style="margin-top:18px">Ein Team, eine Maschine, ein Transporter. So sind wir in zwei Tagen in Skandinavien und in einer Woche in Übersee, mit Zoll- und Sicherheitsunterweisung vor Ort.</p><p class="note">Karte schematisch. Weitere Länder auf Anfrage. Land antippen zum Vergrößern.</p></div>
@@ -1486,7 +1502,7 @@ html{scroll-padding-top:calc(var(--hh,64px) + 12px)}
         <label>Fotos oder Zeichnungen <span class="file-hint">(optional, JPG, PNG oder PDF, bis 10 MB)</span><input type="file" id="f-file" name="anhang[]" accept=".jpg,.jpeg,.png,.pdf" multiple></label>
         <div class="hp" aria-hidden="true"><label>Bitte leer lassen<input type="text" id="f-web" name="website" tabindex="-1" autocomplete="off"></label></div>
         <input type="hidden" id="f-t0" name="t0" value="0">
-        <label class="consent"><input type="checkbox" id="f-consent" name="einwilligung" required><span>Ich habe die <a href="#datenschutz">Datenschutzerklärung</a> gelesen. Meine Angaben werden ausschließlich zur Bearbeitung dieser Anfrage verwendet und nicht an Dritte weitergegeben.</span></label>
+        <label class="consent"><input type="checkbox" id="f-consent" name="einwilligung" required><span>Ich habe die <a href="datenschutz.html">Datenschutzerklärung</a> gelesen. Meine Angaben werden ausschließlich zur Bearbeitung dieser Anfrage verwendet und nicht an Dritte weitergegeben.</span></label>
         <div><button class="btn" type="submit" id="f-submit">Anfrage senden</button></div>
         <div id="f-msg" class="msg" hidden role="status" aria-live="polite"></div>
         <p class="note">Keine Cookies, kein Tracking. Das Formular übermittelt nur das, was Sie eintragen.</p>
@@ -1621,7 +1637,7 @@ html{scroll-padding-top:calc(var(--hh,64px) + 12px)}
         <ul>
           <li><a href="#leistungen">Leistungen</a></li>
           <li><a href="#story">Ablauf</a></li>
-          <li><a href="#branchen">Einsatzbereich</a></li><li><a href="richten-schleifen.html">Richten &amp; Schleifen</a></li>
+          <li><a href="#branchen">Einsatzbereich</a></li><li><a href="richten-schleifen.html">Richten &amp; Schleifen</a></li><li><a href="fahrschienen-schleifen.html">Fahrschienen schleifen</a></li><li><a href="hubschiene-schleifen.html">Hubschiene schleifen</a></li><li><a href="schienen-vermessen.html">Schienen vermessen</a></li>
         </ul>
       </div>
       <div>
@@ -1644,8 +1660,8 @@ html{scroll-padding-top:calc(var(--hh,64px) + 12px)}
     <div class="foot-bottom">
       <div>© <span id="year">2026</span> RackRail Solutions · Leverkusen</div>
       <ul>
-        <li><a href="#impressum">Impressum</a></li>
-        <li><a href="#datenschutz">Datenschutz</a></li>
+        <li><a href="impressum.html">Impressum</a></li>
+        <li><a href="datenschutz.html">Datenschutz</a></li>
         <li><a href="downloads/AGB-RackRail-Solutions.pdf" target="_blank" rel="noopener">AGB</a></li>
       </ul>
     </div>
@@ -1724,11 +1740,11 @@ html{scroll-padding-top:calc(var(--hh,64px) + 12px)}
   (function(){
     var root=document.querySelector(".holo");if(!root)return;
     var info=root.querySelector(".holo-info"),h3=info.querySelector("h3"),pEl=info.querySelector("p"),tag=info.querySelector(".holo-tag"),v1=info.querySelector(".v1"),v2=info.querySelector(".v2"),stage=root.querySelector(".holo-stage"),timer=0;
-    function type(el,text){if(reduceM){el.textContent=text;return;}clearInterval(timer);el.textContent="";var i=0;info.classList.add("is-typing");timer=setInterval(function(){i+=2;el.textContent=text.slice(0,i);if(i>=text.length){clearInterval(timer);el.textContent=text;info.classList.remove("is-typing");}},14);}
+    function type(el,text){el.textContent=text;}
     function show(btn){root.querySelectorAll(".hs").forEach(function(b){b.classList.toggle("is-on",b===btn);b.setAttribute("aria-pressed",b===btn?"true":"false");});
       tag.textContent=btn.getAttribute("data-tag")||"";h3.textContent=btn.getAttribute("data-title")||"";type(pEl,btn.getAttribute("data-text")||"");
       if(v1){v1.innerHTML=btn.getAttribute("data-v1")||"";v1.parentElement.hidden=!v1.innerHTML;}if(v2){v2.innerHTML=btn.getAttribute("data-v2")||"";v2.parentElement.hidden=!v2.innerHTML;}
-      if(!reduceM){root.classList.remove("flash");void root.offsetWidth;root.classList.add("flash");}}
+      if(!reduceM){info.classList.remove("swap");void info.offsetWidth;info.classList.add("swap");}}
     root.querySelectorAll(".hs").forEach(function(b){b.addEventListener("click",function(){show(b);});b.addEventListener("focus",function(){show(b);});});
     root.querySelectorAll(".holo-modes button").forEach(function(m){m.addEventListener("click",function(){
       root.querySelectorAll(".holo-modes button").forEach(function(x){x.setAttribute("aria-pressed",x===m?"true":"false");});
@@ -2382,6 +2398,6 @@ html{scroll-padding-top:calc(var(--hh,64px) + 12px)}
 
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Wie schnell können Sie vor Ort sein?","acceptedAnswer":{"@type":"Answer","text":"In der Regel innerhalb von 14 Tagen. Wir arbeiten auch an Wochenenden und in Betriebspausen, damit Ihre Anlage so kurz wie möglich steht."}},{"@type":"Question","name":"Woran erkenne ich, dass die Schiene geschliffen werden muss?","acceptedAnswer":{"@type":"Answer","text":"Spätestens beim Laufradwechsel und wenn die Kontaktfläche über die gesamte Kopfbreite geht. Weitere Zeichen sind lauter werdende Fahrgeräusche, Vibrationen durch Stöße und sichtbare Riffel auf der Lauffläche."}},{"@type":"Question","name":"Schweißen Sie auch Schienenstöße?","acceptedAnswer":{"@type":"Answer","text":"Ja, sofern es für ein sauberes Schleifergebnis nötig ist. Gesetzte Stöße und Schienenbrüche schweißen wir im Zuge des Einsatzes und schleifen sie anschließend bündig auf Profil. Unser Kerngeschäft bleibt das Schleifen."}},{"@type":"Question","name":"Muss das Lager für den Einsatz geräumt werden?","acceptedAnswer":{"@type":"Answer","text":"Nein. Die Schleiffunken werden gekühlt und der Abrieb gebunden. Die Ware bleibt im Regal, gearbeitet wird gassenweise, während der Rest der Anlage weiterläuft."}},{"@type":"Question","name":"Welche Schienenprofile bearbeiten Sie?","acceptedAnswer":{"@type":"Answer","text":"Alle gängigen Profile von A65 bis A150, obere und untere Schiene, unabhängig vom Hersteller des Regalbediengeräts."}},{"@type":"Question","name":"Wie viel Schiene schaffen Sie pro Tag?","acceptedAnswer":{"@type":"Answer","text":"Bis 120 m pro Tag, je nach Zustand, Zugang und Profil. Der Abtrag liegt bei 0,4 bis 0,8 mm je Schleifvorgang."}},{"@type":"Question","name":"Bearbeiten Sie auch Hubschienen?","acceptedAnswer":{"@type":"Answer","text":"Ja. Die Hubschiene am Mast des Regalbediengeräts führt den Hubwagen nach oben und unten. Auch sie bearbeiten wir vor Ort, im laufenden Hochregallager."}}]}</script>
 <button type="button" id="cin-pause" class="cin-pause" aria-pressed="false" data-l-pause="Bewegung anhalten" data-l-play="Bewegung fortsetzen"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="ic-pause" d="M8 5h3v14H8zM13 5h3v14h-3z"/><path class="ic-play" d="M8 5l11 7-11 7z"/></svg><span>Bewegung anhalten</span></button>
-<script src="js/cinematic.js?v=14" defer></script>
+<script src="js/cinematic.js?v=15" defer></script>
 </body>
 </html>

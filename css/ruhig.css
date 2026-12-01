@@ -121,3 +121,19 @@ html{scroll-padding-top:calc(var(--hh,64px) + 12px)}
   .svc-card a{display:inline-flex;align-items:center;min-height:44px}
   .map-sec button{min-height:44px}
 }
+
+/* 16. Explorer: ruhiger Wechsel ohne Tippeffekt und ohne Springen */
+.holo-info.swap h3,.holo-info.swap p,.holo-info.swap .holo-tag,.holo-info.swap .val{animation:holo-swap .32s cubic-bezier(.22,1,.36,1) both}
+@keyframes holo-swap{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.holo-info.is-typing h3::after{display:none}
+.holo-info .val div[hidden]{display:block!important;visibility:hidden}
+.holo.flash .holo-stage,.holo.flash{animation:none!important}
+.holo-view{transition:opacity .45s ease}
+.hs,.hs .dot,.hs .ring{transition:transform .2s ease,opacity .2s ease,box-shadow .2s ease}
+.hs .ring{animation-duration:2.6s}
+@media (prefers-reduced-motion:reduce){.holo-info.swap h3,.holo-info.swap p,.holo-info.swap .holo-tag,.holo-info.swap .val{animation:none}}
+
+/* 17. Links zu den Leistungsseiten und Begleittext der Filme */
+.more{margin-top:12px}
+.more a{display:inline-flex;align-items:center;min-height:44px;color:var(--accent);font-weight:600;text-decoration:underline;text-underline-offset:4px}
+.vid-grid figcaption .cap-sub{display:block;font-weight:400;color:var(--ink-2);margin-top:4px;font-size:.92rem;line-height:1.4}
