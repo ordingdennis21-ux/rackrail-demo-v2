@@ -297,3 +297,12 @@ p,li{text-wrap:pretty}
 .cin-c-photo{display:block;width:100%;flex:1 1 auto;min-height:160px;max-height:300px;object-fit:cover;margin:24px 0 18px;border-radius:10px;
   filter:saturate(.9) brightness(.85)}
 @media (max-width:860px){.cin-c-photo{display:none}}
+
+/* Weihnachten: dezenter Schneefall über der Seite, aus wenn Bewegung pausiert ist */
+@media (prefers-reduced-motion:no-preference){
+  body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:9999;opacity:.5;
+    background-image:radial-gradient(2px 2px at 20px 30px,#fff,transparent),radial-gradient(1.5px 1.5px at 80px 120px,#fff,transparent),radial-gradient(2.5px 2.5px at 150px 60px,#fff,transparent),radial-gradient(1.5px 1.5px at 220px 190px,#fff,transparent),radial-gradient(2px 2px at 300px 100px,#fff,transparent);
+    background-size:340px 260px;animation:xmas-fall 24s linear infinite}
+  html.cin-paused body::after{display:none}
+}
+@keyframes xmas-fall{from{background-position:0 0}to{background-position:0 260px}}
