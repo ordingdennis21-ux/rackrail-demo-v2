@@ -1241,6 +1241,21 @@ html{scroll-padding-top:calc(var(--hh,64px) + 12px)}
   .hero-bg{background:#06080c}
   .hero-bg::after{background:linear-gradient(90deg,#06080c 0%,#06080c 14%,rgba(6,8,12,.86) 30%,rgba(6,8,12,.25) 52%,rgba(6,8,12,.05) 100%),linear-gradient(180deg,#06080c 0%,rgba(6,8,12,0) 22%),linear-gradient(0deg,rgba(6,8,12,.7) 0%,rgba(6,8,12,0) 18%)}
 }
+
+/* 15. Handy und Tablet: Text oben, darunter das Einsatzfoto in voller Breite; Pause-Knopf in der unteren Leiste; größere Tippflächen */
+@media (max-width:900px){
+  #view-home > .hero{margin-bottom:0;position:relative;top:auto}
+  .hero{min-height:0!important;display:flex;flex-direction:column;background:#06080c}
+  .hero .wrap{order:1;padding-block:36px 28px}
+  .hero-bg{order:2;position:relative!important;inset:auto!important;width:100%;height:auto!important;transform:none!important;animation:none!important;background:#06080c}
+  .cine .hero-bg img,.hero-bg img,.hero-bg img[data-parallax]{position:static!important;display:block;width:100%!important;height:auto!important;aspect-ratio:16/10;object-fit:cover;object-position:62% 60%;transform:none!important;filter:saturate(.98) contrast(1.04) brightness(1)}
+  .hero-bg::after{background:linear-gradient(180deg,#06080c 0%,rgba(6,8,12,0) 22%)}
+  .hero::before{display:none}
+  .mbar{padding-inline-end:calc(var(--gutter-r) + 52px)}
+  .cin-pause{z-index:20;inset-inline-end:var(--gutter-r);bottom:calc(13px + env(safe-area-inset-bottom,0px));width:44px;height:44px;border-radius:8px}
+  .svc-card a{display:inline-flex;align-items:center;min-height:44px}
+  .map-sec button{min-height:44px}
+}
 </style>
 </head>
 <body>
@@ -2365,6 +2380,6 @@ html{scroll-padding-top:calc(var(--hh,64px) + 12px)}
 </script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How fast can you be on site?","acceptedAnswer":{"@type":"Answer","text":"Usually within 14 days. We also work on weekends and during production breaks so your plant is down as briefly as possible."}},{"@type":"Question","name":"How do I know the rail needs grinding?","acceptedAnswer":{"@type":"Answer","text":"At the latest when wheels are replaced and when the contact surface extends across the full head width. Other signs are increasing running noise, vibration from joints and visible corrugation on the running surface."}},{"@type":"Question","name":"Do you also weld rail joints?","acceptedAnswer":{"@type":"Answer","text":"Yes, where it is needed for a clean grinding result. Settled joints and rail breaks are welded as part of the job and then ground flush to profile. Our core business remains grinding."}},{"@type":"Question","name":"Does the warehouse have to be cleared for the job?","acceptedAnswer":{"@type":"Answer","text":"No. Grinding sparks are cooled and the abrasion is bound. Goods stay in the racks, and we work aisle by aisle while the rest of the system keeps running."}},{"@type":"Question","name":"Which rail profiles do you work on?","acceptedAnswer":{"@type":"Answer","text":"All common profiles from A65 to A150, upper and lower rail, regardless of the stacker crane manufacturer."}},{"@type":"Question","name":"How much rail can you grind per day?","acceptedAnswer":{"@type":"Answer","text":"Up to 120 m per day, depending on condition, access and profile. Removal is 0.4 to 0.8 mm per grinding pass."}},{"@type":"Question","name":"Do you also work on mast rails?","acceptedAnswer":{"@type":"Answer","text":"Yes. The mast rail on the stacker crane guides the lifting carriage up and down. We work on it on site as well, while the high-bay warehouse keeps running."}}]}</script>
 <button type="button" id="cin-pause" class="cin-pause" aria-pressed="false" data-l-pause="Pause motion" data-l-play="Resume motion"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="ic-pause" d="M8 5h3v14H8zM13 5h3v14h-3z"/><path class="ic-play" d="M8 5l11 7-11 7z"/></svg><span>Pause motion</span></button>
-<script src="../js/cinematic.js?v=13" defer></script>
+<script src="../js/cinematic.js?v=14" defer></script>
 </body>
 </html>

@@ -1241,6 +1241,21 @@ html{scroll-padding-top:calc(var(--hh,64px) + 12px)}
   .hero-bg{background:#06080c}
   .hero-bg::after{background:linear-gradient(90deg,#06080c 0%,#06080c 14%,rgba(6,8,12,.86) 30%,rgba(6,8,12,.25) 52%,rgba(6,8,12,.05) 100%),linear-gradient(180deg,#06080c 0%,rgba(6,8,12,0) 22%),linear-gradient(0deg,rgba(6,8,12,.7) 0%,rgba(6,8,12,0) 18%)}
 }
+
+/* 15. Handy und Tablet: Text oben, darunter das Einsatzfoto in voller Breite; Pause-Knopf in der unteren Leiste; größere Tippflächen */
+@media (max-width:900px){
+  #view-home > .hero{margin-bottom:0;position:relative;top:auto}
+  .hero{min-height:0!important;display:flex;flex-direction:column;background:#06080c}
+  .hero .wrap{order:1;padding-block:36px 28px}
+  .hero-bg{order:2;position:relative!important;inset:auto!important;width:100%;height:auto!important;transform:none!important;animation:none!important;background:#06080c}
+  .cine .hero-bg img,.hero-bg img,.hero-bg img[data-parallax]{position:static!important;display:block;width:100%!important;height:auto!important;aspect-ratio:16/10;object-fit:cover;object-position:62% 60%;transform:none!important;filter:saturate(.98) contrast(1.04) brightness(1)}
+  .hero-bg::after{background:linear-gradient(180deg,#06080c 0%,rgba(6,8,12,0) 22%)}
+  .hero::before{display:none}
+  .mbar{padding-inline-end:calc(var(--gutter-r) + 52px)}
+  .cin-pause{z-index:20;inset-inline-end:var(--gutter-r);bottom:calc(13px + env(safe-area-inset-bottom,0px));width:44px;height:44px;border-radius:8px}
+  .svc-card a{display:inline-flex;align-items:center;min-height:44px}
+  .map-sec button{min-height:44px}
+}
 </style>
 </head>
 <body>
@@ -2365,6 +2380,6 @@ html{scroll-padding-top:calc(var(--hh,64px) + 12px)}
 </script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"In quanto tempo potete essere sul posto?","acceptedAnswer":{"@type":"Answer","text":"Di norma entro 14 giorni. Lavoriamo anche nei weekend e durante le pause di produzione, così il vostro impianto resta fermo il meno possibile."}},{"@type":"Question","name":"Come capisco che la rotaia va molata?","acceptedAnswer":{"@type":"Answer","text":"Al più tardi quando si sostituiscono le ruote e quando la superficie di contatto si estende su tutta la larghezza del fungo. Altri segnali sono il rumore di marcia crescente, le vibrazioni ai giunti e le ondulazioni visibili sulla superficie di rotolamento."}},{"@type":"Question","name":"Saldate anche i giunti?","acceptedAnswer":{"@type":"Answer","text":"Sì, quando serve per un buon risultato di molatura. Giunti abbassati e rotture della rotaia vengono saldati nell'ambito dell'intervento e poi molati a filo del profilo. Il nostro core business resta la molatura."}},{"@type":"Question","name":"Il magazzino deve essere svuotato per l’intervento?","acceptedAnswer":{"@type":"Answer","text":"No. Le scintille di rettifica vengono raffreddate e il materiale asportato viene legato. La merce resta a scaffale e lavoriamo corsia per corsia, mentre il resto dell’impianto continua a funzionare."}},{"@type":"Question","name":"Su quali profili di rotaia lavorate?","acceptedAnswer":{"@type":"Answer","text":"Su tutti i profili comuni da A65 ad A150, rotaia superiore e inferiore, indipendentemente dal costruttore del trasloelevatore."}},{"@type":"Question","name":"Quanti metri di rotaia rettificate al giorno?","acceptedAnswer":{"@type":"Answer","text":"Fino a 120 m al giorno, a seconda di stato, accesso e profilo. L’asportazione è di 0,4–0,8 mm per passata."}},{"@type":"Question","name":"Lavorate anche sulle rotaie di sollevamento?","acceptedAnswer":{"@type":"Answer","text":"Sì. La rotaia di sollevamento sul montante del trasloelevatore guida il carrello su e giù. Interveniamo anche su di essa in loco, con il magazzino in funzione."}}]}</script>
 <button type="button" id="cin-pause" class="cin-pause" aria-pressed="false" data-l-pause="Ferma animazioni" data-l-play="Riprendi animazioni"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="ic-pause" d="M8 5h3v14H8zM13 5h3v14h-3z"/><path class="ic-play" d="M8 5l11 7-11 7z"/></svg><span>Ferma animazioni</span></button>
-<script src="../js/cinematic.js?v=13" defer></script>
+<script src="../js/cinematic.js?v=14" defer></script>
 </body>
 </html>

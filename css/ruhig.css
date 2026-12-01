@@ -106,3 +106,18 @@ html{scroll-padding-top:calc(var(--hh,64px) + 12px)}
   .hero-bg{background:#06080c}
   .hero-bg::after{background:linear-gradient(90deg,#06080c 0%,#06080c 14%,rgba(6,8,12,.86) 30%,rgba(6,8,12,.25) 52%,rgba(6,8,12,.05) 100%),linear-gradient(180deg,#06080c 0%,rgba(6,8,12,0) 22%),linear-gradient(0deg,rgba(6,8,12,.7) 0%,rgba(6,8,12,0) 18%)}
 }
+
+/* 15. Handy und Tablet: Text oben, darunter das Einsatzfoto in voller Breite; Pause-Knopf in der unteren Leiste; größere Tippflächen */
+@media (max-width:900px){
+  #view-home > .hero{margin-bottom:0;position:relative;top:auto}
+  .hero{min-height:0!important;display:flex;flex-direction:column;background:#06080c}
+  .hero .wrap{order:1;padding-block:36px 28px}
+  .hero-bg{order:2;position:relative!important;inset:auto!important;width:100%;height:auto!important;transform:none!important;animation:none!important;background:#06080c}
+  .cine .hero-bg img,.hero-bg img,.hero-bg img[data-parallax]{position:static!important;display:block;width:100%!important;height:auto!important;aspect-ratio:16/10;object-fit:cover;object-position:62% 60%;transform:none!important;filter:saturate(.98) contrast(1.04) brightness(1)}
+  .hero-bg::after{background:linear-gradient(180deg,#06080c 0%,rgba(6,8,12,0) 22%)}
+  .hero::before{display:none}
+  .mbar{padding-inline-end:calc(var(--gutter-r) + 52px)}
+  .cin-pause{z-index:20;inset-inline-end:var(--gutter-r);bottom:calc(13px + env(safe-area-inset-bottom,0px));width:44px;height:44px;border-radius:8px}
+  .svc-card a{display:inline-flex;align-items:center;min-height:44px}
+  .map-sec button{min-height:44px}
+}

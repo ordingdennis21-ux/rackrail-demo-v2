@@ -1241,6 +1241,21 @@ html{scroll-padding-top:calc(var(--hh,64px) + 12px)}
   .hero-bg{background:#06080c}
   .hero-bg::after{background:linear-gradient(90deg,#06080c 0%,#06080c 14%,rgba(6,8,12,.86) 30%,rgba(6,8,12,.25) 52%,rgba(6,8,12,.05) 100%),linear-gradient(180deg,#06080c 0%,rgba(6,8,12,0) 22%),linear-gradient(0deg,rgba(6,8,12,.7) 0%,rgba(6,8,12,0) 18%)}
 }
+
+/* 15. Handy und Tablet: Text oben, darunter das Einsatzfoto in voller Breite; Pause-Knopf in der unteren Leiste; größere Tippflächen */
+@media (max-width:900px){
+  #view-home > .hero{margin-bottom:0;position:relative;top:auto}
+  .hero{min-height:0!important;display:flex;flex-direction:column;background:#06080c}
+  .hero .wrap{order:1;padding-block:36px 28px}
+  .hero-bg{order:2;position:relative!important;inset:auto!important;width:100%;height:auto!important;transform:none!important;animation:none!important;background:#06080c}
+  .cine .hero-bg img,.hero-bg img,.hero-bg img[data-parallax]{position:static!important;display:block;width:100%!important;height:auto!important;aspect-ratio:16/10;object-fit:cover;object-position:62% 60%;transform:none!important;filter:saturate(.98) contrast(1.04) brightness(1)}
+  .hero-bg::after{background:linear-gradient(180deg,#06080c 0%,rgba(6,8,12,0) 22%)}
+  .hero::before{display:none}
+  .mbar{padding-inline-end:calc(var(--gutter-r) + 52px)}
+  .cin-pause{z-index:20;inset-inline-end:var(--gutter-r);bottom:calc(13px + env(safe-area-inset-bottom,0px));width:44px;height:44px;border-radius:8px}
+  .svc-card a{display:inline-flex;align-items:center;min-height:44px}
+  .map-sec button{min-height:44px}
+}
 </style>
 </head>
 <body>
@@ -2365,6 +2380,6 @@ html{scroll-padding-top:calc(var(--hh,64px) + 12px)}
 </script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"ما مدى سرعة وصولكم إلى الموقع؟","acceptedAnswer":{"@type":"Answer","text":"عادةً خلال 14 يومًا. نعمل أيضًا في عطلات نهاية الأسبوع وفترات توقف الإنتاج ليكون التوقف أقصر ما يمكن."}},{"@type":"Question","name":"كيف أعرف أن القضيب يحتاج إلى جلخ؟","acceptedAnswer":{"@type":"Answer","text":"على أبعد تقدير عند تبديل العجلات وعندما يمتد سطح التلامس على كامل عرض رأس القضيب. ومن العلامات الأخرى: ازدياد ضجيج السير، والاهتزاز بسبب الوصلات، والتموّج المرئي على سطح السير."}},{"@type":"Question","name":"هل تلحمون وصلات القضبان أيضًا؟","acceptedAnswer":{"@type":"Answer","text":"نعم، عند الحاجة للحصول على نتيجة جلخ نظيفة. نلحم الوصلات الهابطة وكسور القضبان ضمن العملية ثم نجلخها لتستوي مع المقطع. يبقى عملنا الأساسي هو الجلخ."}},{"@type":"Question","name":"هل يجب إخلاء المستودع أثناء العمل؟","acceptedAnswer":{"@type":"Answer","text":"لا. يتم تبريد شرر الجلخ وتثبيت الغبار الناتج. تبقى البضائع على الرفوف، ونعمل ممرًا تلو الآخر بينما يستمر باقي المنشأة في العمل."}},{"@type":"Question","name":"ما مقاطع القضبان التي تعملون عليها؟","acceptedAnswer":{"@type":"Answer","text":"جميع المقاطع الشائعة من A65 إلى A150، القضيب العلوي والسفلي، بغض النظر عن الشركة المصنعة لرافعة التخزين."}},{"@type":"Question","name":"كم مترًا من القضبان تجلخون في اليوم؟","acceptedAnswer":{"@type":"Answer","text":"حتى 120 م في اليوم حسب الحالة وإمكانية الوصول والمقطع. تبلغ كمية الإزالة من 0.4 إلى 0.8 مم في كل مرة جلخ."}},{"@type":"Question","name":"هل تعملون أيضًا على قضبان الرفع في الصاري؟","acceptedAnswer":{"@type":"Answer","text":"نعم. يوجّه قضيب الرفع في صاري رافعة التخزين عربة الرفع صعودًا وهبوطًا. نعالجه أيضًا في الموقع أثناء تشغيل المستودع."}}]}</script>
 <button type="button" id="cin-pause" class="cin-pause" aria-pressed="false" data-l-pause="إيقاف الحركة" data-l-play="استئناف الحركة"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="ic-pause" d="M8 5h3v14H8zM13 5h3v14h-3z"/><path class="ic-play" d="M8 5l11 7-11 7z"/></svg><span>إيقاف الحركة</span></button>
-<script src="../js/cinematic.js?v=13" defer></script>
+<script src="../js/cinematic.js?v=14" defer></script>
 </body>
 </html>

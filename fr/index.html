@@ -1241,6 +1241,21 @@ html{scroll-padding-top:calc(var(--hh,64px) + 12px)}
   .hero-bg{background:#06080c}
   .hero-bg::after{background:linear-gradient(90deg,#06080c 0%,#06080c 14%,rgba(6,8,12,.86) 30%,rgba(6,8,12,.25) 52%,rgba(6,8,12,.05) 100%),linear-gradient(180deg,#06080c 0%,rgba(6,8,12,0) 22%),linear-gradient(0deg,rgba(6,8,12,.7) 0%,rgba(6,8,12,0) 18%)}
 }
+
+/* 15. Handy und Tablet: Text oben, darunter das Einsatzfoto in voller Breite; Pause-Knopf in der unteren Leiste; größere Tippflächen */
+@media (max-width:900px){
+  #view-home > .hero{margin-bottom:0;position:relative;top:auto}
+  .hero{min-height:0!important;display:flex;flex-direction:column;background:#06080c}
+  .hero .wrap{order:1;padding-block:36px 28px}
+  .hero-bg{order:2;position:relative!important;inset:auto!important;width:100%;height:auto!important;transform:none!important;animation:none!important;background:#06080c}
+  .cine .hero-bg img,.hero-bg img,.hero-bg img[data-parallax]{position:static!important;display:block;width:100%!important;height:auto!important;aspect-ratio:16/10;object-fit:cover;object-position:62% 60%;transform:none!important;filter:saturate(.98) contrast(1.04) brightness(1)}
+  .hero-bg::after{background:linear-gradient(180deg,#06080c 0%,rgba(6,8,12,0) 22%)}
+  .hero::before{display:none}
+  .mbar{padding-inline-end:calc(var(--gutter-r) + 52px)}
+  .cin-pause{z-index:20;inset-inline-end:var(--gutter-r);bottom:calc(13px + env(safe-area-inset-bottom,0px));width:44px;height:44px;border-radius:8px}
+  .svc-card a{display:inline-flex;align-items:center;min-height:44px}
+  .map-sec button{min-height:44px}
+}
 </style>
 </head>
 <body>
@@ -2365,6 +2380,6 @@ html{scroll-padding-top:calc(var(--hh,64px) + 12px)}
 </script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Sous quel délai pouvez-vous intervenir ?","acceptedAnswer":{"@type":"Answer","text":"En général sous 14 jours. Nous travaillons aussi le week-end et pendant les arrêts de production, pour que votre installation soit immobilisée le moins longtemps possible."}},{"@type":"Question","name":"Comment savoir si le rail doit être meulé ?","acceptedAnswer":{"@type":"Answer","text":"Au plus tard lors du remplacement des galets et lorsque la surface de contact s'étend sur toute la largeur du champignon. Autres signes : bruit de roulement croissant, vibrations aux joints et usure ondulatoire visible sur la table de roulement."}},{"@type":"Question","name":"Soudez-vous aussi les joints de rail ?","acceptedAnswer":{"@type":"Answer","text":"Oui, lorsque cela est nécessaire pour un bon résultat de meulage. Les joints affaissés et les ruptures de rail sont soudés dans le cadre de l'intervention, puis meulés au profil. Notre cœur de métier reste le meulage."}},{"@type":"Question","name":"Faut-il vider l’entrepôt pour l’intervention ?","acceptedAnswer":{"@type":"Answer","text":"Non. Les étincelles de meulage sont refroidies et les résidus fixés. La marchandise reste dans les rayonnages et nous travaillons allée par allée pendant que le reste de l’installation continue de tourner."}},{"@type":"Question","name":"Sur quels profils de rail intervenez-vous ?","acceptedAnswer":{"@type":"Answer","text":"Sur tous les profils courants de A65 à A150, rail supérieur et inférieur, quel que soit le fabricant du transstockeur."}},{"@type":"Question","name":"Combien de mètres de rail meulez-vous par jour ?","acceptedAnswer":{"@type":"Answer","text":"Jusqu’à 120 m par jour, selon l’état, l’accès et le profil. L’enlèvement est de 0,4 à 0,8 mm par passe."}},{"@type":"Question","name":"Intervenez-vous aussi sur les rails de levage ?","acceptedAnswer":{"@type":"Answer","text":"Oui. Le rail de levage du mât du transstockeur guide le chariot vers le haut et vers le bas. Nous l’usinons également sur place, entrepôt en service."}}]}</script>
 <button type="button" id="cin-pause" class="cin-pause" aria-pressed="false" data-l-pause="Arrêter les animations" data-l-play="Reprendre les animations"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="ic-pause" d="M8 5h3v14H8zM13 5h3v14h-3z"/><path class="ic-play" d="M8 5l11 7-11 7z"/></svg><span>Arrêter les animations</span></button>
-<script src="../js/cinematic.js?v=13" defer></script>
+<script src="../js/cinematic.js?v=14" defer></script>
 </body>
 </html>

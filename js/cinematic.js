@@ -93,10 +93,10 @@
 /* 0. Pause für alle Bewegung (WCAG 2.2.2) */
 window.cinPaused=function(){return document.documentElement.classList.contains("cin-paused");};
 (function(){var b=document.getElementById("cin-pause");if(!b)return;var KEY="rrMotion";
-  function set(p){document.documentElement.classList.toggle("cin-paused",p);b.setAttribute("aria-pressed",p?"true":"false");b.querySelector("span").textContent=p?b.dataset.lPlay:b.dataset.lPause;b.setAttribute("aria-label",p?b.dataset.lPlay:b.dataset.lPause);
-    document.querySelectorAll("video").forEach(function(v){if(p){v.pause();}else if(v.autoplay||v.closest(".film-stage")){var r=v.getBoundingClientRect();if(r.bottom>0&&r.top<innerHeight)v.play().catch(function(){});}});try{localStorage.setItem(KEY,p?"off":"on");}catch(e){}}
+  function set(p,save){document.documentElement.classList.toggle("cin-paused",p);b.setAttribute("aria-pressed",p?"true":"false");b.querySelector("span").textContent=p?b.dataset.lPlay:b.dataset.lPause;b.setAttribute("aria-label",p?b.dataset.lPlay:b.dataset.lPause);
+    document.querySelectorAll("video").forEach(function(v){if(p){v.pause();}else if(v.autoplay||v.closest(".film-stage")){var r=v.getBoundingClientRect();if(r.bottom>0&&r.top<innerHeight)v.play().catch(function(){});}});if(save){try{localStorage.setItem(KEY,p?"off":"on");}catch(e){}}}
   var init=false;try{init=localStorage.getItem(KEY)==="off";}catch(e){}set(init);
-  b.addEventListener("click",function(){set(!window.cinPaused());});})();
+  b.addEventListener("click",function(){set(!window.cinPaused(),true);});})();
 
 /* 0b. Hell/Dunkel mit Kreis-Übergang */
 (function(){var b=document.getElementById("theme-toggle");if(!b||!document.startViewTransition)return;
