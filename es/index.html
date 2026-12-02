@@ -1285,6 +1285,18 @@ html{scroll-padding-top:calc(var(--hh,64px) + 12px)}
 .more{margin-top:12px}
 .more a{display:inline-flex;align-items:center;min-height:44px;color:var(--accent);font-weight:600;text-decoration:underline;text-underline-offset:4px}
 .vid-grid figcaption .cap-sub{display:block;font-weight:400;color:var(--ink-2);margin-top:4px;font-size:.92rem;line-height:1.4}
+
+/* 16. Weniger Vorlagen-Look (02.12.2026): keine Nummern auf Karten, schlichte Kennzahlen, kein Vorhang und keine Kamerafahrt im Start */
+.svc-core .num,.svc-card .num,.steps .num{display:none}
+.kpi b{color:var(--ink);font-size:clamp(1.25rem,1.8vw,1.55rem);letter-spacing:-.01em}
+.kpi li{padding-block:22px}
+.kpi span{font-size:.9rem}
+#view-home > .hero{position:relative!important;top:auto!important;margin-bottom:0!important}
+.kpi{border-radius:0!important;box-shadow:none!important;margin-top:0!important}
+.cin-title,.cin-bars,.cin-sweep,.cin-grain{display:none!important}
+.cine .hero-bg{transform:none!important}
+.cine .hero .hero-copy{opacity:1!important;transform:none!important}
+.cine .hero::before{opacity:1!important}
 </style>
 </head>
 <body>
@@ -1330,7 +1342,7 @@ html{scroll-padding-top:calc(var(--hh,64px) + 12px)}
   </div>
   <div class="wrap">
     <div class="hero-copy">
-      <h1 id="hero-h" data-rotate="Amolado de carriles en almacenes de gran altura.|Carriles de rodadura de nuevo a perfil.|Marcha suave para su almacén de gran altura.|Reperfilar en lugar de sustituir.">Amolado de carriles en almacenes de gran altura.</h1>
+      <h1 id="hero-h" data-rotate="Amolado de carriles en almacenes de gran altura|Carriles de rodadura de nuevo a perfil|Marcha suave para su almacén de gran altura|Reperfilar en lugar de sustituir">Amolado de carriles en almacenes de gran altura</h1>
       <p class="lede">Amolamos y medimos los carriles de rodadura de los transelevadores. Durante el funcionamiento, en la ventana de tiempo que permita su almacén.</p>
       <div class="cta">
         <a class="btn acc mag" href="#kontakt">Enviar una consulta <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
@@ -1346,7 +1358,7 @@ html{scroll-padding-top:calc(var(--hh,64px) + 12px)}
 
 <section class="schaden-sec" aria-labelledby="schaden-h">
   <div class="wrap">
-    <div class="sec-head reveal"><h2 id="schaden-h">Lo que provoca un carril de rodadura irregular.</h2><p class="lead" style="margin-top:18px">Al principio, una junta desalineada solo se nota por un chasquido al pasar. Si no se corrige, va dañando las ruedas y tarde o temprano el pasillo se queda parado.</p></div>
+    <div class="sec-head reveal"><h2 id="schaden-h">Lo que provoca un carril de rodadura irregular</h2><p class="lead" style="margin-top:18px">Al principio, una junta desalineada solo se nota por un chasquido al pasar. Si no se corrige, va dañando las ruedas y tarde o temprano el pasillo se queda parado.</p></div>
     <div class="schaden-grid reveal">
       <figure><img src="../img/schaden-stoss.webp" srcset="../img/schaden-stoss-s.webp 330w, ../img/schaden-stoss.webp 600w" sizes="(max-width:760px) 92vw, 31vw" width="600" height="800" alt="Junta de carril desnivelada con desconchados en la superficie de rodadura" loading="lazy" decoding="async"><figcaption>Junta de carril desnivelada<span class="cap-sub">Golpes y vibraciones en cada paso.</span></figcaption></figure>
       <figure><img src="../img/schaden-lauffl.webp" srcset="../img/schaden-lauffl-s.webp 330w, ../img/schaden-lauffl.webp 600w" sizes="(max-width:760px) 92vw, 31vw" width="600" height="800" alt="Superficie de rodadura desgastada y desconchada de un carril" loading="lazy" decoding="async"><figcaption>Superficie de rodadura desgastada<span class="cap-sub">La superficie de contacto pierde su forma y la marcha se vuelve irregular.</span></figcaption></figure>
@@ -1373,7 +1385,7 @@ html{scroll-padding-top:calc(var(--hh,64px) + 12px)}
 
 <section class="industries" id="branchen" aria-labelledby="b-h">
   <div class="wrap">
-    <div class="sec-head reveal"><h2 id="b-h">Carriles de rodadura de transelevadores.</h2><p class="lead" style="margin-top:18px">Nuestra especialidad es el almacén de gran altura, donde en pasillos largos cada hora de parada cuenta.</p></div>
+    <div class="sec-head reveal"><h2 id="b-h">Carriles de rodadura de transelevadores</h2><p class="lead" style="margin-top:18px">Nuestra especialidad es el almacén de gran altura, donde en pasillos largos cada hora de parada cuenta.</p></div>
     <div class="hrl reveal">
       <div class="ph"><img src="../img/branche-hochregal.webp" srcset="../img/branche-hochregal-s.webp 587w, ../img/branche-hochregal.webp 1067w" sizes="(max-width:860px) 92vw, 48vw" width="1067" height="800" alt="Carril de rodadura de un transelevador en un pasillo de almacén de gran altura" loading="lazy" decoding="async" data-parallax></div>
       <div class="hrl-points"><div class="p"><b>Transelevadores</b><span>Carriles de rodadura de transelevadores, carril superior e inferior, además de los carriles de elevación en el mástil.</span></div><div class="p"><b>Todos los perfiles</b><span>Perfiles de carril de A65 a A150, sea cual sea el fabricante.</span></div><div class="p"><b>Otras instalaciones</b><span>Además, también amolamos carriles de rodadura en producción, instalaciones de grúas e ingeniería de plantas.</span></div>
@@ -1402,7 +1414,7 @@ html{scroll-padding-top:calc(var(--hh,64px) + 12px)}
 
 <section class="holo-sec" id="einsatz" aria-labelledby="holo-h">
   <div class="wrap">
-    <div class="sec-head reveal"><h2 id="holo-h">Así amolamos los carriles de rodadura en su pasillo.</h2><p class="lead">Las explicaciones cambian solas. Si toca un punto, la vista se queda en él.</p></div>
+    <div class="sec-head reveal"><h2 id="holo-h">Así amolamos los carriles de rodadura en su pasillo</h2><p class="lead">Las explicaciones cambian solas. Si toca un punto, la vista se queda en él.</p></div>
     <div class="holo reveal">
       <div class="holo-modes"><button type="button" data-mode="schleifen" aria-pressed="true">Amolado</button><button type="button" data-mode="vermessen" aria-pressed="false">Medición</button></div>
       <div class="holo-stage"><div class="holo-view is-on" data-view="schleifen"><img src="../img/einsatz-hero.webp" alt="Trabajo de amolado en un almacén de gran altura" loading="lazy" decoding="async" width="900" height="600"><button type="button" class="hs" style="--x:50%;--y:55%" aria-label="Amoladora" aria-pressed="false" data-tag="01 / 05 · Amoladora" data-title="Amoladora semiautomática de diseño propio" data-text="Avanza guiada sobre el carril con avance controlado. Así el arranque es uniforme en toda la longitud del pasillo." data-v1="Diseño propio" data-v2="Semiautomática"><span class="ring"></span><span class="ring"></span><span class="orbit"></span><span class="dot"></span><span class="lbl" aria-hidden="true">Amoladora</span></button><button type="button" class="hs" style="--x:40%;--y:90%" aria-label="Chispas" aria-pressed="false" data-tag="02 / 05 · Chispas" data-title="Las chispas se quedan en el carril" data-text="Las chispas caen junto al carril y se enfrían allí mismo. No llegan a la mercancía almacenada." data-v1="" data-v2="Sin desalojar"><span class="ring"></span><span class="ring"></span><span class="orbit"></span><span class="dot"></span><span class="lbl" aria-hidden="true">Chispas</span></button><button type="button" class="hs" style="--x:46%;--y:22%" aria-label="Refrigeración" aria-pressed="false" data-tag="03 / 05 · Refrigeración" data-title="Depósito de agua para refrigeración y fijación del polvo" data-text="Con el agua del depósito se refrigera la superficie de rodadura durante el amolado. Así se evita la deformación térmica y el polvo de amolado queda ligado antes de caer sobre las estanterías y la mercancía." data-v1="20 l" data-v2="Sin polvo"><span class="ring"></span><span class="ring"></span><span class="orbit"></span><span class="dot"></span><span class="lbl" aria-hidden="true">Refrigeración</span></button><button type="button" class="hs" style="--x:85%;--y:74%" aria-label="Carril" aria-pressed="false" data-tag="04 / 05 · Carril" data-title="La superficie de rodadura" data-text="De ella depende la suavidad con la que circula el transelevador y cuánto duran las ruedas. Tras el amolado recupera su perfil y las juntas quedan enrasadas." data-v1="Carril superior e inferior" data-v2="Todos los fabricantes"><span class="ring"></span><span class="ring"></span><span class="orbit"></span><span class="dot"></span><span class="lbl" aria-hidden="true">Carril</span></button><button type="button" class="hs" style="--x:68%;--y:13%" aria-label="Equipo" aria-pressed="false" data-tag="05 / 05 · Equipo" data-title="Equipo reducido, sin grandes cuadrillas" data-text="Un equipo pequeño y bien coordinado recorre el pasillo y se pone de acuerdo directamente con su jefe de turno." data-v1="" data-v2="Trato directo"><span class="ring"></span><span class="ring"></span><span class="orbit"></span><span class="dot"></span><span class="lbl" aria-hidden="true">Equipo</span></button></div><div class="holo-view" data-view="vermessen"><img src="../img/gal-schiene.webp" alt="Medición de la superficie de rodadura" loading="lazy" decoding="async" width="900" height="600"><button type="button" class="hs" style="--x:50%;--y:50%" aria-label="Superficie de rodadura" aria-pressed="false" data-tag="01 / 03 · Superficie de rodadura" data-title="Altura y alineación a lo largo de todo el pasillo" data-text="Medimos en toda la longitud del pasillo, no solo en puntos aislados. Así ve exactamente en qué tramos hay que actuar." data-v1="Medible a 0,1 mm" data-v2="Todo el pasillo"><span class="ring"></span><span class="ring"></span><span class="orbit"></span><span class="dot"></span><span class="lbl" aria-hidden="true">Superficie de rodadura</span></button><button type="button" class="hs" style="--x:30%;--y:70%" aria-label="Junta" aria-pressed="false" data-tag="02 / 03 · Junta" data-title="Cada junta individualmente" data-text="Las juntas hundidas o desalineadas son la causa más frecuente de los golpes al pasar. Registramos y evaluamos cada junta por separado." data-v1="Por junta" data-v2="Encontrar la causa"><span class="ring"></span><span class="ring"></span><span class="orbit"></span><span class="dot"></span><span class="lbl" aria-hidden="true">Junta</span></button><button type="button" class="hs" style="--x:70%;--y:30%" aria-label="Alineación" aria-pressed="false" data-tag="03 / 03 · Alineación" data-title="Medir la alineación" data-text="La posición lateral del carril se registra a lo largo del pasillo. Incluso una desviación de 1 mm en 80 m se hace visible." data-v1="1 mm en 80 m" data-v2="Todo el pasillo"><span class="ring"></span><span class="ring"></span><span class="orbit"></span><span class="dot"></span><span class="lbl" aria-hidden="true">Alineación</span></button></div></div>
@@ -1414,7 +1426,7 @@ html{scroll-padding-top:calc(var(--hh,64px) + 12px)}
 
 <section class="film-sec" aria-labelledby="film-h">
   <div class="wrap">
-    <div class="vid-head reveal"><h2 id="film-h">Trabajo en el carril de elevación.</h2><p class="lead">El carril de elevación va en vertical en el mástil del transelevador y guía el carro de elevación. También lo amolamos in situ.</p><p class="more"><a href="hubschiene-schleifen.html">Amolado del carril de elevación en el mástil</a></p></div>
+    <div class="vid-head reveal"><h2 id="film-h">Trabajo en el carril de elevación</h2><p class="lead">El carril de elevación va en vertical en el mástil del transelevador y guía el carro de elevación. También lo amolamos in situ.</p><p class="more"><a href="hubschiene-schleifen.html">Amolado del carril de elevación en el mástil</a></p></div>
     <figure class="film-stage reveal"><video controls muted playsinline loop preload="none" poster="../video/hubschiene-einsatzfilm.webp" width="408" height="720" aria-label="Vídeo: mecanizado del carril en el almacén de gran altura"><source src="../video/hubschiene-einsatzfilm.mp4" type="video/mp4"></video></figure>
   </div>
 </section>
@@ -1422,7 +1434,7 @@ html{scroll-padding-top:calc(var(--hh,64px) + 12px)}
 
 <section class="gal-sec" aria-label="Imágenes">
   <div class="wrap">
-    <div class="vid-head reveal"><h2>Imágenes reales del carril.</h2><p class="lead">Así es nuestro trabajo in situ. Toque para reproducir.</p></div>
+    <div class="vid-head reveal"><h2>Imágenes reales del carril</h2><p class="lead">Así es nuestro trabajo in situ. Toque para reproducir.</p></div>
     <div class="vid-grid reveal">
       <figure><video controls muted playsinline loop preload="none" poster="../video/einsatz-schleifen.webp" width="480" height="640" aria-label="Vídeo: Amolado en un almacén de gran altura"><source src="../video/einsatz-schleifen.mp4" type="video/mp4"></video><figcaption>Amolado en un almacén de gran altura<span class="cap-sub">Un montador repasa a mano una junta de carril en el pasillo. Las chispas se ven directamente en el carril.</span></figcaption></figure>
       <figure><video controls muted playsinline loop preload="none" poster="../video/einsatz-laufflaeche.webp" width="480" height="640" aria-label="Vídeo: Superficie de rodadura tras el amolado"><source src="../video/einsatz-laufflaeche.mp4" type="video/mp4"></video><figcaption>Superficie de rodadura tras el amolado<span class="cap-sub">Primer plano de la superficie de rodadura brillante tras el amolado y, después, la vista a lo largo del pasillo.</span></figcaption></figure>
@@ -1435,7 +1447,7 @@ html{scroll-padding-top:calc(var(--hh,64px) + 12px)}
 
 <section class="process" id="story" aria-labelledby="p-h">
   <div class="wrap">
-    <div class="sec-head reveal"><h2 id="p-h">Cómo se desarrolla una intervención.</h2></div>
+    <div class="sec-head reveal"><h2 id="p-h">Cómo se desarrolla una intervención</h2></div>
     <ol class="steps"><li class="reveal"><span class="num">01</span><h3>Consulta y conversación</h3><p>Usted nos describe la instalación y el problema. Aclaramos el perfil del carril, el acceso al pasillo y la ventana de tiempo más adecuada.</p></li><li class="reveal"><span class="num">02</span><h3>Análisis in situ</h3><p>Revisamos el transelevador, las ruedas, las juntas y la huella de contacto en el carril. Eso determina qué se amola.</p></li><li class="reveal"><span class="num">03</span><h3>Trabajo durante el funcionamiento</h3><p>Solo cerramos el pasillo en el que estamos amolando. Los demás pasillos siguen en servicio.</p></li><li class="reveal"><span class="num">04</span><h3>Recepción y recomendación</h3><p>Recepción conjunta en el pasillo y una recomendación sobre cuándo tiene sentido la próxima intervención.</p></li></ol>
   </div>
 </section>
@@ -1443,7 +1455,7 @@ html{scroll-padding-top:calc(var(--hh,64px) + 12px)}
 
 <section class="map-sec" id="international" aria-labelledby="map-h">
   <div class="wrap">
-    <div class="sec-head reveal"><h2 id="map-h">Amolado de carriles en todo el mundo, desde Leverkusen.</h2><p class="lead">Los almacenes de gran altura están en todas partes. Vamos donde está el carril.</p></div>
+    <div class="sec-head reveal"><h2 id="map-h">Amolado de carriles en todo el mundo, desde Leverkusen</h2><p class="lead">Los almacenes de gran altura están en todas partes. Vamos donde está el carril.</p></div>
     <div class="map-wrap">
       <div class="map-stage reveal" data-map="../img/weltkarte-interaktiv.svg"><img class="map-fallback" src="../img/weltkarte.svg" alt="" width="1010" height="440" loading="lazy" decoding="async"><span class="pin home" style="--x:49.9%;--y:53.64%;--d:0.0s"><span>Leverkusen</span></span><span class="pin" style="--x:50.99%;--y:57.27%;--d:0.2s"></span><span class="pin" style="--x:49.31%;--y:57.73%;--d:0.4s"></span><span class="pin" style="--x:47.72%;--y:57.73%;--d:0.6s"></span><span class="pin" style="--x:48.32%;--y:54.09%;--d:0.8s"></span><span class="pin" style="--x:76.14%;--y:65.91%;--d:1.0s"></span><span class="pin" style="--x:66.34%;--y:71.82%;--d:1.2s"></span><span class="pin" style="--x:51.58%;--y:38.41%;--d:1.4s"></span><span class="pin" style="--x:49.6%;--y:48.41%;--d:1.6s"></span><span class="pin" style="--x:18.51%;--y:75.45%;--d:1.8s"></span><span class="pin" style="--x:61.19%;--y:75%;--d:2.0s"></span><div class="map-panel" hidden data-dist="Trabajos en carriles de rodadura y de elevación de transelevadores." data-home="Sede en Leverkusen. Desde aquí salimos a cada trabajo."><b class="mp-name"></b><p class="mp-text"></p><button type="button" class="map-back">← Volver al mapa</button></div></div>
       <div class="map-side reveal"><h3>Trabajos realizados, entre otros, en</h3><ul class="map-list"><li class=home><button type="button" data-c="de" aria-pressed="false">Alemania</button></li><li><button type="button" data-c="at" aria-pressed="false">Austria</button></li><li><button type="button" data-c="ch" aria-pressed="false">Suiza</button></li><li><button type="button" data-c="fr" aria-pressed="false">Francia</button></li><li><button type="button" data-c="be" aria-pressed="false">Bélgica</button></li><li><button type="button" data-c="dk" aria-pressed="false">Dinamarca</button></li><li><button type="button" data-c="se" aria-pressed="false">Suecia</button></li><li><button type="button" data-c="cn" aria-pressed="false">China</button></li><li><button type="button" data-c="pk" aria-pressed="false">Pakistán</button></li><li><button type="button" data-c="mx" aria-pressed="false">México</button></li><li><button type="button" data-c="qa" aria-pressed="false">Catar</button></li></ul><p style="margin-top:18px">Viajamos con nuestra propia máquina y nuestra propia furgoneta. También nos encargamos de la documentación aduanera y de la instrucción de seguridad in situ.</p><p class="note">Mapa esquemático. Otros países bajo petición. Toque un país para ampliarlo.</p></div>
@@ -1455,7 +1467,7 @@ html{scroll-padding-top:calc(var(--hh,64px) + 12px)}
 <section class="check-sec" aria-labelledby="check-h">
   <div class="wrap">
     <div class="check reveal">
-      <div><h2 id="check-h">Diagnóstico gratuito.</h2><p>¿No sabe si su carril necesita amolado? Envíenos una foto o un vídeo corto hecho con el móvil de la superficie de rodadura y la longitud del pasillo. En un día laborable le decimos qué hay que hacer y cuánto cuesta aproximadamente.</p></div>
+      <div><h2 id="check-h">Diagnóstico gratuito</h2><p>¿No sabe si su carril necesita amolado? Envíenos una foto o un vídeo corto hecho con el móvil de la superficie de rodadura y la longitud del pasillo. En un día laborable le decimos qué hay que hacer y cuánto cuesta aproximadamente.</p></div>
       <a class="btn acc mag" href="#kontakt">Enviar una foto</a>
     </div>
   </div>
@@ -1464,7 +1476,7 @@ html{scroll-padding-top:calc(var(--hh,64px) + 12px)}
 
 <section class="faq-sec" id="faq" aria-labelledby="faq-h">
   <div class="wrap">
-    <div class="reveal"><h2 id="faq-h">Lo que preguntan los clientes antes de la primera intervención.</h2><p class="lead" style="margin-top:18px">Respuestas breves. Todo lo demás lo aclaramos en una conversación.</p></div>
+    <div class="reveal"><h2 id="faq-h">Lo que preguntan los clientes antes de la primera intervención</h2></div>
     <div class="faq reveal"><details name="faq"><summary>¿Con qué rapidez pueden estar en nuestras instalaciones?<span class="pm" aria-hidden="true"></span></summary><div class="body">Normalmente en un plazo de 14 días. Si lo desea, venimos en fin de semana o durante una pausa operativa.</div></details><details name="faq"><summary>¿Cómo sé que el carril necesita amolado?<span class="pm" aria-hidden="true"></span></summary><div class="body">A más tardar cuando se cambian las ruedas y cuando la superficie de contacto se extiende por todo el ancho de la cabeza. También conviene prestar atención si el transelevador hace más ruido o da golpes en las juntas.</div></details><details name="faq"><summary>¿Sueldan también las juntas?<span class="pm" aria-hidden="true"></span></summary><div class="body">Sí, cuando es necesario para un buen resultado del amolado. Las juntas hundidas y las roturas de carril se sueldan dentro de la intervención y después se amolan a ras del perfil. Nuestro negocio principal sigue siendo el amolado.</div></details><details name="faq" data-cin-faq><summary>¿Hay que vaciar el almacén para la intervención?<span class="pm" aria-hidden="true"></span></summary><div class="body">No. La mercancía se queda en las estanterías y solo se cierra el pasillo en el que trabajamos.</div></details><details name="faq" data-cin-faq><summary>¿Cuántos metros de carril amolan al día?<span class="pm" aria-hidden="true"></span></summary><div class="body">Hasta 120&nbsp;m. La cifra final depende sobre todo del estado del carril.</div></details></div>
   </div>
 </section>
@@ -1475,7 +1487,7 @@ html{scroll-padding-top:calc(var(--hh,64px) + 12px)}
 
 <section class="contact-sec" id="kontakt" aria-labelledby="k-h">
   <div class="wrap">
-    <div class="intro reveal"><h2 id="k-h">Hablemos de su carril.</h2><p class="lead" style="margin-top:18px">Describa brevemente la instalación y el problema. Normalmente respondemos en el plazo de un día laborable.</p></div>
+    <div class="intro reveal"><h2 id="k-h">Hablemos de su carril</h2><p class="lead" style="margin-top:18px">Describa brevemente la instalación y el problema. Normalmente respondemos en el plazo de un día laborable.</p></div>
     <div class="coupon reveal">
       <div class="left">
         <address class="addr">

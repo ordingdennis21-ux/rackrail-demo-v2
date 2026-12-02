@@ -138,3 +138,15 @@ html{scroll-padding-top:calc(var(--hh,64px) + 12px)}
 .more{margin-top:12px}
 .more a{display:inline-flex;align-items:center;min-height:44px;color:var(--accent);font-weight:600;text-decoration:underline;text-underline-offset:4px}
 .vid-grid figcaption .cap-sub{display:block;font-weight:400;color:var(--ink-2);margin-top:4px;font-size:.92rem;line-height:1.4}
+
+/* 16. Weniger Vorlagen-Look (02.12.2026): keine Nummern auf Karten, schlichte Kennzahlen, kein Vorhang und keine Kamerafahrt im Start */
+.svc-core .num,.svc-card .num,.steps .num{display:none}
+.kpi b{color:var(--ink);font-size:clamp(1.25rem,1.8vw,1.55rem);letter-spacing:-.01em}
+.kpi li{padding-block:22px}
+.kpi span{font-size:.9rem}
+#view-home > .hero{position:relative!important;top:auto!important;margin-bottom:0!important}
+.kpi{border-radius:0!important;box-shadow:none!important;margin-top:0!important}
+.cin-title,.cin-bars,.cin-sweep,.cin-grain{display:none!important}
+.cine .hero-bg{transform:none!important}
+.cine .hero .hero-copy{opacity:1!important;transform:none!important}
+.cine .hero::before{opacity:1!important}

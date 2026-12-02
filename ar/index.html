@@ -1285,6 +1285,18 @@ html{scroll-padding-top:calc(var(--hh,64px) + 12px)}
 .more{margin-top:12px}
 .more a{display:inline-flex;align-items:center;min-height:44px;color:var(--accent);font-weight:600;text-decoration:underline;text-underline-offset:4px}
 .vid-grid figcaption .cap-sub{display:block;font-weight:400;color:var(--ink-2);margin-top:4px;font-size:.92rem;line-height:1.4}
+
+/* 16. Weniger Vorlagen-Look (02.12.2026): keine Nummern auf Karten, schlichte Kennzahlen, kein Vorhang und keine Kamerafahrt im Start */
+.svc-core .num,.svc-card .num,.steps .num{display:none}
+.kpi b{color:var(--ink);font-size:clamp(1.25rem,1.8vw,1.55rem);letter-spacing:-.01em}
+.kpi li{padding-block:22px}
+.kpi span{font-size:.9rem}
+#view-home > .hero{position:relative!important;top:auto!important;margin-bottom:0!important}
+.kpi{border-radius:0!important;box-shadow:none!important;margin-top:0!important}
+.cin-title,.cin-bars,.cin-sweep,.cin-grain{display:none!important}
+.cine .hero-bg{transform:none!important}
+.cine .hero .hero-copy{opacity:1!important;transform:none!important}
+.cine .hero::before{opacity:1!important}
 </style>
 </head>
 <body>
@@ -1330,7 +1342,7 @@ html{scroll-padding-top:calc(var(--hh,64px) + 12px)}
   </div>
   <div class="wrap">
     <div class="hero-copy">
-      <h1 id="hero-h" data-rotate="جلخ القضبان في المستودعات عالية الرفوف.|قضبان السير تعود إلى مقطعها.|حركة سلسة لمستودعك عالي الرفوف.|إعادة التشكيل بدلًا من الاستبدال.">جلخ القضبان في المستودعات عالية الرفوف.</h1>
+      <h1 id="hero-h" data-rotate="جلخ القضبان في المستودعات عالية الرفوف|قضبان السير تعود إلى مقطعها|حركة سلسة لمستودعك عالي الرفوف|إعادة التشكيل بدلًا من الاستبدال">جلخ القضبان في المستودعات عالية الرفوف</h1>
       <p class="lede">نقوم بجلخ وقياس قضبان سير رافعات التخزين. أثناء التشغيل، وضمن النافذة الزمنية التي يسمح بها مستودعكم.</p>
       <div class="cta">
         <a class="btn acc mag" href="#kontakt">إرسال طلب <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></a>
@@ -1346,7 +1358,7 @@ html{scroll-padding-top:calc(var(--hh,64px) + 12px)}
 
 <section class="schaden-sec" aria-labelledby="schaden-h">
   <div class="wrap">
-    <div class="sec-head reveal"><h2 id="schaden-h">ما الذي يسببه قضيب سير غير مستوٍ.</h2><p class="lead" style="margin-top:18px">لا تكشف الوصلة المزاحة عن نفسها في البداية إلا بطقطقة عند مرور الرافعة فوقها. وإذا تُركت دون معالجة بدأت تُتلف عجلات السير، إلى أن يتوقف الممر في النهاية.</p></div>
+    <div class="sec-head reveal"><h2 id="schaden-h">ما الذي يسببه قضيب سير غير مستوٍ</h2><p class="lead" style="margin-top:18px">لا تكشف الوصلة المزاحة عن نفسها في البداية إلا بطقطقة عند مرور الرافعة فوقها. وإذا تُركت دون معالجة بدأت تُتلف عجلات السير، إلى أن يتوقف الممر في النهاية.</p></div>
     <div class="schaden-grid reveal">
       <figure><img src="../img/schaden-stoss.webp" srcset="../img/schaden-stoss-s.webp 330w, ../img/schaden-stoss.webp 600w" sizes="(max-width:760px) 92vw, 31vw" width="600" height="800" alt="وصلة قضبان غير مستوية مع تشظٍّ على سطح السير" loading="lazy" decoding="async"><figcaption>وصلة قضبان غير مستوية<span class="cap-sub">صدمات واهتزازات مع كل مرور.</span></figcaption></figure>
       <figure><img src="../img/schaden-lauffl.webp" srcset="../img/schaden-lauffl-s.webp 330w, ../img/schaden-lauffl.webp 600w" sizes="(max-width:760px) 92vw, 31vw" width="600" height="800" alt="سطح سير متآكل ومتشظٍّ لقضيب سير" loading="lazy" decoding="async"><figcaption>سطح سير متآكل<span class="cap-sub">يفقد سطح التلامس شكله وتصبح الحركة غير منتظمة.</span></figcaption></figure>
@@ -1373,7 +1385,7 @@ html{scroll-padding-top:calc(var(--hh,64px) + 12px)}
 
 <section class="industries" id="branchen" aria-labelledby="b-h">
   <div class="wrap">
-    <div class="sec-head reveal"><h2 id="b-h">قضبان سير رافعات التخزين.</h2><p class="lead" style="margin-top:18px">تخصّصنا هو المستودع عالي الرفوف، حيث تُحسب كل ساعة توقف في الممرات الطويلة.</p></div>
+    <div class="sec-head reveal"><h2 id="b-h">قضبان سير رافعات التخزين</h2><p class="lead" style="margin-top:18px">تخصّصنا هو المستودع عالي الرفوف، حيث تُحسب كل ساعة توقف في الممرات الطويلة.</p></div>
     <div class="hrl reveal">
       <div class="ph"><img src="../img/branche-hochregal.webp" srcset="../img/branche-hochregal-s.webp 587w, ../img/branche-hochregal.webp 1067w" sizes="(max-width:860px) 92vw, 48vw" width="1067" height="800" alt="قضيب سير رافعة تخزين في ممر مستودع عالي الرفوف" loading="lazy" decoding="async" data-parallax></div>
       <div class="hrl-points"><div class="p"><b>رافعات التخزين</b><span>قضبان سير رافعات التخزين، القضيب العلوي والسفلي، إضافةً إلى قضبان الرفع في الصاري.</span></div><div class="p"><b>جميع المقاطع</b><span>مقاطع القضبان من A65 إلى A150، بغض النظر عن الشركة المصنّعة.</span></div><div class="p"><b>منشآت أخرى</b><span>إضافةً إلى ذلك، نجلخ أيضًا قضبان السير في الإنتاج وأنظمة الرافعات وهندسة المنشآت.</span></div>
@@ -1402,7 +1414,7 @@ html{scroll-padding-top:calc(var(--hh,64px) + 12px)}
 
 <section class="holo-sec" id="einsatz" aria-labelledby="holo-h">
   <div class="wrap">
-    <div class="sec-head reveal"><h2 id="holo-h">هكذا نجلخ قضبان السير في ممركم.</h2><p class="lead">تتبدّل الشروح تلقائيًا. وإذا ضغطتم على نقطة، يتوقف العرض عندها.</p></div>
+    <div class="sec-head reveal"><h2 id="holo-h">هكذا نجلخ قضبان السير في ممركم</h2><p class="lead">تتبدّل الشروح تلقائيًا. وإذا ضغطتم على نقطة، يتوقف العرض عندها.</p></div>
     <div class="holo reveal">
       <div class="holo-modes"><button type="button" data-mode="schleifen" aria-pressed="true">الجلخ</button><button type="button" data-mode="vermessen" aria-pressed="false">القياس</button></div>
       <div class="holo-stage"><div class="holo-view is-on" data-view="schleifen"><img src="../img/einsatz-hero.webp" alt="عملية جلخ في مستودع عالي الرفوف" loading="lazy" decoding="async" width="900" height="600"><button type="button" class="hs" style="--x:50%;--y:55%" aria-label="آلة الجلخ" aria-pressed="false" data-tag="01 / 05 · آلة الجلخ" data-title="آلة جلخ شبه آلية من تصميمنا" data-text="تسير على قضيب السير ملتزمةً بمساره مع تغذية منظّمة، فتبقى الإزالة متساوية على طول الممر كله." data-v1="من تصميمنا" data-v2="شبه آلية"><span class="ring"></span><span class="ring"></span><span class="orbit"></span><span class="dot"></span><span class="lbl" aria-hidden="true">آلة الجلخ</span></button><button type="button" class="hs" style="--x:40%;--y:90%" aria-label="الشرر" aria-pressed="false" data-tag="02 / 05 · الشرر" data-title="الشرر يبقى عند القضيب" data-text="يتساقط الشرر مباشرةً عند القضيب ويبرد هناك، ولا يصل إلى البضائع المخزنة." data-v1="" data-v2="بدون إخلاء"><span class="ring"></span><span class="ring"></span><span class="orbit"></span><span class="dot"></span><span class="lbl" aria-hidden="true">الشرر</span></button><button type="button" class="hs" style="--x:46%;--y:22%" aria-label="التبريد" aria-pressed="false" data-tag="03 / 05 · التبريد" data-title="خزان ماء للتبريد وتثبيت الغبار" data-text="يُبرَّد سطح السير أثناء الجلخ بماء من الخزان. وهذا يمنع التشوه الحراري ويثبّت غبار الجلخ قبل أن يتساقط على الرفوف والبضائع." data-v1="20 لترًا" data-v2="بدون غبار"><span class="ring"></span><span class="ring"></span><span class="orbit"></span><span class="dot"></span><span class="lbl" aria-hidden="true">التبريد</span></button><button type="button" class="hs" style="--x:85%;--y:74%" aria-label="قضيب السير" aria-pressed="false" data-tag="04 / 05 · قضيب السير" data-title="سطح السير" data-text="هنا يتحدد مدى هدوء سير رافعة التخزين وطول عمر عجلاتها. بعد الجلخ يعود السطح إلى مقطعه وتصبح الوصلات مستوية." data-v1="القضيب العلوي والسفلي" data-v2="جميع المصنّعين"><span class="ring"></span><span class="ring"></span><span class="orbit"></span><span class="dot"></span><span class="lbl" aria-hidden="true">قضيب السير</span></button><button type="button" class="hs" style="--x:68%;--y:13%" aria-label="الفريق" aria-pressed="false" data-tag="05 / 05 · الفريق" data-title="فريق صغير بلا طاقم كبير" data-text="فريق صغير متناغم ينجز الممر وينسّق مباشرةً مع مسؤول الوردية لديكم." data-v1="" data-v2="تواصل مباشر"><span class="ring"></span><span class="ring"></span><span class="orbit"></span><span class="dot"></span><span class="lbl" aria-hidden="true">الفريق</span></button></div><div class="holo-view" data-view="vermessen"><img src="../img/gal-schiene.webp" alt="قياس سطح السير" loading="lazy" decoding="async" width="900" height="600"><button type="button" class="hs" style="--x:50%;--y:50%" aria-label="سطح السير" aria-pressed="false" data-tag="01 / 03 · سطح السير" data-title="الارتفاع والاستقامة على طول الممر" data-text="نقيس على طول الممر كاملًا وليس على عينات متفرقة، فترون بدقة المواضع التي تحتاج إلى عمل." data-v1="قابل للقياس حتى 0.1 مم" data-v2="الممر كاملًا"><span class="ring"></span><span class="ring"></span><span class="orbit"></span><span class="dot"></span><span class="lbl" aria-hidden="true">سطح السير</span></button><button type="button" class="hs" style="--x:30%;--y:70%" aria-label="الوصلة" aria-pressed="false" data-tag="02 / 03 · الوصلة" data-title="كل وصلة على حدة" data-text="الوصلات الهابطة أو المزاحة هي السبب الأكثر شيوعًا للصدمات عند المرور فوقها. نسجّل كل وصلة ونقيّمها على حدة." data-v1="لكل وصلة" data-v2="تحديد السبب"><span class="ring"></span><span class="ring"></span><span class="orbit"></span><span class="dot"></span><span class="lbl" aria-hidden="true">الوصلة</span></button><button type="button" class="hs" style="--x:70%;--y:30%" aria-label="الاستقامة" aria-pressed="false" data-tag="03 / 03 · الاستقامة" data-title="قياس الاستقامة" data-text="يُسجَّل الموضع الجانبي للقضيب على طول الممر. يظهر حتى انحراف 1 مم على 80 م." data-v1="1 مم على 80 م" data-v2="الممر كاملًا"><span class="ring"></span><span class="ring"></span><span class="orbit"></span><span class="dot"></span><span class="lbl" aria-hidden="true">الاستقامة</span></button></div></div>
@@ -1414,7 +1426,7 @@ html{scroll-padding-top:calc(var(--hh,64px) + 12px)}
 
 <section class="film-sec" aria-labelledby="film-h">
   <div class="wrap">
-    <div class="vid-head reveal"><h2 id="film-h">العمل على قضيب الرفع في الصاري.</h2><p class="lead">يُثبَّت قضيب الرفع عموديًا على صاري رافعة التخزين ويوجّه عربة الرفع. ونجلخه أيضًا في الموقع.</p><p class="more"><a href="hubschiene-schleifen.html">جلخ قضيب الرفع في الصاري</a></p></div>
+    <div class="vid-head reveal"><h2 id="film-h">العمل على قضيب الرفع في الصاري</h2><p class="lead">يُثبَّت قضيب الرفع عموديًا على صاري رافعة التخزين ويوجّه عربة الرفع. ونجلخه أيضًا في الموقع.</p><p class="more"><a href="hubschiene-schleifen.html">جلخ قضيب الرفع في الصاري</a></p></div>
     <figure class="film-stage reveal"><video controls muted playsinline loop preload="none" poster="../video/hubschiene-einsatzfilm.webp" width="408" height="720" aria-label="فيديو: معالجة القضبان في المستودع عالي الرفوف"><source src="../video/hubschiene-einsatzfilm.mp4" type="video/mp4"></video></figure>
   </div>
 </section>
@@ -1422,7 +1434,7 @@ html{scroll-padding-top:calc(var(--hh,64px) + 12px)}
 
 <section class="gal-sec" aria-label="لقطات">
   <div class="wrap">
-    <div class="vid-head reveal"><h2>لقطات حقيقية من القضبان.</h2><p class="lead">هكذا يبدو عملنا في الموقع. اضغطوا للتشغيل.</p></div>
+    <div class="vid-head reveal"><h2>لقطات حقيقية من القضبان</h2><p class="lead">هكذا يبدو عملنا في الموقع. اضغطوا للتشغيل.</p></div>
     <div class="vid-grid reveal">
       <figure><video controls muted playsinline loop preload="none" poster="../video/einsatz-schleifen.webp" width="480" height="640" aria-label="فيديو: الجلخ في مستودع عالي الرفوف"><source src="../video/einsatz-schleifen.mp4" type="video/mp4"></video><figcaption>الجلخ في مستودع عالي الرفوف<span class="cap-sub">فنّي يعالج وصلة قضبان يدويًا في الممر. يظهر الشرر مباشرة عند القضيب.</span></figcaption></figure>
       <figure><video controls muted playsinline loop preload="none" poster="../video/einsatz-laufflaeche.webp" width="480" height="640" aria-label="فيديو: سطح السير بعد الجلخ"><source src="../video/einsatz-laufflaeche.mp4" type="video/mp4"></video><figcaption>سطح السير بعد الجلخ<span class="cap-sub">لقطة قريبة لسطح السير اللامع بعد الجلخ، ثم مشهد على طول الممر.</span></figcaption></figure>
@@ -1435,7 +1447,7 @@ html{scroll-padding-top:calc(var(--hh,64px) + 12px)}
 
 <section class="process" id="story" aria-labelledby="p-h">
   <div class="wrap">
-    <div class="sec-head reveal"><h2 id="p-h">كيف يسير العمل.</h2></div>
+    <div class="sec-head reveal"><h2 id="p-h">كيف يسير العمل</h2></div>
     <ol class="steps"><li class="reveal"><span class="num">01</span><h3>الطلب والمكالمة</h3><p>تصفون المنشأة والمشكلة. نتفق على مقطع القضيب وطريقة الوصول إلى الممر والموعد المناسب.</p></li><li class="reveal"><span class="num">02</span><h3>تحليل في الموقع</h3><p>نفحص رافعة التخزين والعجلات والوصلات وأثر التلامس على القضيب. ومن ذلك يتضح ما يُجلخ.</p></li><li class="reveal"><span class="num">03</span><h3>العمل أثناء التشغيل</h3><p>لا نغلق إلا الممر الذي نجلخ فيه، وتبقى بقية الممرات في التشغيل.</p></li><li class="reveal"><span class="num">04</span><h3>الاستلام والتوصية</h3><p>استلام مشترك في الممر وتوصية بموعد العملية التالية المناسبة.</p></li></ol>
   </div>
 </section>
@@ -1443,7 +1455,7 @@ html{scroll-padding-top:calc(var(--hh,64px) + 12px)}
 
 <section class="map-sec" id="international" aria-labelledby="map-h">
   <div class="wrap">
-    <div class="sec-head reveal"><h2 id="map-h">جلخ القضبان حول العالم، انطلاقًا من ليفركوزن.</h2><p class="lead">المستودعات عالية الرفوف في كل مكان. نذهب حيث يوجد القضيب.</p></div>
+    <div class="sec-head reveal"><h2 id="map-h">جلخ القضبان حول العالم، انطلاقًا من ليفركوزن</h2><p class="lead">المستودعات عالية الرفوف في كل مكان. نذهب حيث يوجد القضيب.</p></div>
     <div class="map-wrap">
       <div class="map-stage reveal" data-map="../img/weltkarte-interaktiv.svg"><img class="map-fallback" src="../img/weltkarte.svg" alt="" width="1010" height="440" loading="lazy" decoding="async"><span class="pin home" style="--x:49.9%;--y:53.64%;--d:0.0s"><span>ليفركوزن</span></span><span class="pin" style="--x:50.99%;--y:57.27%;--d:0.2s"></span><span class="pin" style="--x:49.31%;--y:57.73%;--d:0.4s"></span><span class="pin" style="--x:47.72%;--y:57.73%;--d:0.6s"></span><span class="pin" style="--x:48.32%;--y:54.09%;--d:0.8s"></span><span class="pin" style="--x:76.14%;--y:65.91%;--d:1.0s"></span><span class="pin" style="--x:66.34%;--y:71.82%;--d:1.2s"></span><span class="pin" style="--x:51.58%;--y:38.41%;--d:1.4s"></span><span class="pin" style="--x:49.6%;--y:48.41%;--d:1.6s"></span><span class="pin" style="--x:18.51%;--y:75.45%;--d:1.8s"></span><span class="pin" style="--x:61.19%;--y:75%;--d:2.0s"></span><div class="map-panel" hidden data-dist="أعمال على قضبان السير والرفع لرافعات التخزين." data-home="المقر الرئيسي في ليفركوزن. من هنا ننطلق إلى كل مهمة."><b class="mp-name"></b><p class="mp-text"></p><button type="button" class="map-back">→ العودة إلى خريطة العالم</button></div></div>
       <div class="map-side reveal"><h3>نفّذنا أعمالًا في دول منها</h3><ul class="map-list"><li class=home><button type="button" data-c="de" aria-pressed="false">ألمانيا</button></li><li><button type="button" data-c="at" aria-pressed="false">النمسا</button></li><li><button type="button" data-c="ch" aria-pressed="false">سويسرا</button></li><li><button type="button" data-c="fr" aria-pressed="false">فرنسا</button></li><li><button type="button" data-c="be" aria-pressed="false">بلجيكا</button></li><li><button type="button" data-c="dk" aria-pressed="false">الدنمارك</button></li><li><button type="button" data-c="se" aria-pressed="false">السويد</button></li><li><button type="button" data-c="cn" aria-pressed="false">الصين</button></li><li><button type="button" data-c="pk" aria-pressed="false">باكستان</button></li><li><button type="button" data-c="mx" aria-pressed="false">المكسيك</button></li><li><button type="button" data-c="qa" aria-pressed="false">قطر</button></li></ul><p style="margin-top:18px">نصل بآلتنا وشاحنتنا الخاصة، ونتولى معكم أوراق الجمارك وتعليمات السلامة في الموقع.</p><p class="note">الخريطة تخطيطية. دول أخرى عند الطلب. اضغطوا على دولة للتكبير.</p></div>
@@ -1455,7 +1467,7 @@ html{scroll-padding-top:calc(var(--hh,64px) + 12px)}
 <section class="check-sec" aria-labelledby="check-h">
   <div class="wrap">
     <div class="check reveal">
-      <div><h2 id="check-h">فحص مجاني.</h2><p>لستم متأكدين إن كان القضيب يحتاج إلى جلخ؟ أرسلوا لنا صورة أو فيديو قصيرًا بالهاتف لسطح السير وطول الممر. خلال يوم عمل واحد نخبركم بما يلزم وبالتكلفة التقريبية.</p></div>
+      <div><h2 id="check-h">فحص مجاني</h2><p>لستم متأكدين إن كان القضيب يحتاج إلى جلخ؟ أرسلوا لنا صورة أو فيديو قصيرًا بالهاتف لسطح السير وطول الممر. خلال يوم عمل واحد نخبركم بما يلزم وبالتكلفة التقريبية.</p></div>
       <a class="btn acc mag" href="#kontakt">إرسال صورة</a>
     </div>
   </div>
@@ -1464,7 +1476,7 @@ html{scroll-padding-top:calc(var(--hh,64px) + 12px)}
 
 <section class="faq-sec" id="faq" aria-labelledby="faq-h">
   <div class="wrap">
-    <div class="reveal"><h2 id="faq-h">ما يسأل عنه العملاء قبل أول عملية.</h2><p class="lead" style="margin-top:18px">إجابات مختصرة. وما تبقى نوضحه في مكالمة.</p></div>
+    <div class="reveal"><h2 id="faq-h">ما يسأل عنه العملاء قبل أول عملية</h2></div>
     <div class="faq reveal"><details name="faq"><summary>ما مدى سرعة وصولكم إلى الموقع؟<span class="pm" aria-hidden="true"></span></summary><div class="body">عادةً خلال 14 يومًا. ويمكننا الحضور في عطلة نهاية الأسبوع أو أثناء توقف التشغيل إذا رغبتم.</div></details><details name="faq"><summary>كيف أعرف أن القضيب يحتاج إلى جلخ؟<span class="pm" aria-hidden="true"></span></summary><div class="body">على أبعد تقدير عند تبديل العجلات وعندما يمتد سطح التلامس على كامل عرض رأس القضيب. وينبغي الانتباه أيضًا إذا ارتفع صوت الرافعة أو صارت تصطدم عند الوصلات.</div></details><details name="faq"><summary>هل تلحمون وصلات القضبان أيضًا؟<span class="pm" aria-hidden="true"></span></summary><div class="body">نعم، عند الحاجة للحصول على نتيجة جلخ نظيفة. نلحم الوصلات الهابطة وكسور القضبان ضمن العملية ثم نجلخها لتستوي مع المقطع. يبقى عملنا الأساسي هو الجلخ.</div></details><details name="faq" data-cin-faq><summary>هل يجب إخلاء المستودع أثناء العمل؟<span class="pm" aria-hidden="true"></span></summary><div class="body">لا. تبقى البضائع على الرفوف، ولا نغلق إلا الممر الذي نعمل فيه.</div></details><details name="faq" data-cin-faq><summary>كم مترًا من القضبان تجلخون في اليوم؟<span class="pm" aria-hidden="true"></span></summary><div class="body">حتى 120&nbsp;م. ويتوقف الطول الفعلي قبل كل شيء على حالة القضيب.</div></details></div>
   </div>
 </section>
@@ -1475,7 +1487,7 @@ html{scroll-padding-top:calc(var(--hh,64px) + 12px)}
 
 <section class="contact-sec" id="kontakt" aria-labelledby="k-h">
   <div class="wrap">
-    <div class="intro reveal"><h2 id="k-h">لنتحدث عن قضبان السير لديكم.</h2><p class="lead" style="margin-top:18px">صفوا المنشأة والمشكلة باختصار. نردّ عادةً خلال يوم عمل واحد.</p></div>
+    <div class="intro reveal"><h2 id="k-h">لنتحدث عن قضبان السير لديكم</h2><p class="lead" style="margin-top:18px">صفوا المنشأة والمشكلة باختصار. نردّ عادةً خلال يوم عمل واحد.</p></div>
     <div class="coupon reveal">
       <div class="left">
         <address class="addr">

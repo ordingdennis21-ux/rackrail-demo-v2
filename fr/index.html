@@ -1285,6 +1285,18 @@ html{scroll-padding-top:calc(var(--hh,64px) + 12px)}
 .more{margin-top:12px}
 .more a{display:inline-flex;align-items:center;min-height:44px;color:var(--accent);font-weight:600;text-decoration:underline;text-underline-offset:4px}
 .vid-grid figcaption .cap-sub{display:block;font-weight:400;color:var(--ink-2);margin-top:4px;font-size:.92rem;line-height:1.4}
+
+/* 16. Weniger Vorlagen-Look (02.12.2026): keine Nummern auf Karten, schlichte Kennzahlen, kein Vorhang und keine Kamerafahrt im Start */
+.svc-core .num,.svc-card .num,.steps .num{display:none}
+.kpi b{color:var(--ink);font-size:clamp(1.25rem,1.8vw,1.55rem);letter-spacing:-.01em}
+.kpi li{padding-block:22px}
+.kpi span{font-size:.9rem}
+#view-home > .hero{position:relative!important;top:auto!important;margin-bottom:0!important}
+.kpi{border-radius:0!important;box-shadow:none!important;margin-top:0!important}
+.cin-title,.cin-bars,.cin-sweep,.cin-grain{display:none!important}
+.cine .hero-bg{transform:none!important}
+.cine .hero .hero-copy{opacity:1!important;transform:none!important}
+.cine .hero::before{opacity:1!important}
 </style>
 </head>
 <body>
@@ -1330,7 +1342,7 @@ html{scroll-padding-top:calc(var(--hh,64px) + 12px)}
   </div>
   <div class="wrap">
     <div class="hero-copy">
-      <h1 id="hero-h" data-rotate="Meulage de rails en entrepôts grande hauteur.|Rails de roulement remis au profil.|Douceur de roulement pour votre entrepôt grande hauteur.|Reprofiler plutôt que remplacer.">Meulage de rails en entrepôts grande hauteur.</h1>
+      <h1 id="hero-h" data-rotate="Meulage de rails en entrepôts grande hauteur|Rails de roulement remis au profil|Douceur de roulement pour votre entrepôt grande hauteur|Reprofiler plutôt que remplacer">Meulage de rails en entrepôts grande hauteur</h1>
       <p class="lede">Nous meulons et mesurons les rails de roulement des transstockeurs. En cours d’exploitation, dans le créneau que votre entrepôt autorise.</p>
       <div class="cta">
         <a class="btn acc mag" href="#kontakt">Faire une demande <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
@@ -1346,7 +1358,7 @@ html{scroll-padding-top:calc(var(--hh,64px) + 12px)}
 
 <section class="schaden-sec" aria-labelledby="schaden-h">
   <div class="wrap">
-    <div class="sec-head reveal"><h2 id="schaden-h">Ce que provoque un rail de roulement irrégulier.</h2><p class="lead" style="margin-top:18px">Au début, un joint décalé ne se signale que par un claquement au passage. Si rien n'est fait, il attaque les roues, et un jour l'allée est à l'arrêt.</p></div>
+    <div class="sec-head reveal"><h2 id="schaden-h">Ce que provoque un rail de roulement irrégulier</h2><p class="lead" style="margin-top:18px">Au début, un joint décalé ne se signale que par un claquement au passage. Si rien n'est fait, il attaque les roues, et un jour l'allée est à l'arrêt.</p></div>
     <div class="schaden-grid reveal">
       <figure><img src="../img/schaden-stoss.webp" srcset="../img/schaden-stoss-s.webp 330w, ../img/schaden-stoss.webp 600w" sizes="(max-width:760px) 92vw, 31vw" width="600" height="800" alt="Joint de rail décalé avec écaillages sur la table de roulement" loading="lazy" decoding="async"><figcaption>Joint de rail décalé<span class="cap-sub">Chocs et vibrations à chaque passage.</span></figcaption></figure>
       <figure><img src="../img/schaden-lauffl.webp" srcset="../img/schaden-lauffl-s.webp 330w, ../img/schaden-lauffl.webp 600w" sizes="(max-width:760px) 92vw, 31vw" width="600" height="800" alt="Table de roulement usée et écaillée d'un rail" loading="lazy" decoding="async"><figcaption>Table de roulement usée<span class="cap-sub">La surface de contact perd sa forme et le roulement devient irrégulier.</span></figcaption></figure>
@@ -1373,7 +1385,7 @@ html{scroll-padding-top:calc(var(--hh,64px) + 12px)}
 
 <section class="industries" id="branchen" aria-labelledby="b-h">
   <div class="wrap">
-    <div class="sec-head reveal"><h2 id="b-h">Rails de roulement des transstockeurs.</h2><p class="lead" style="margin-top:18px">Notre spécialité est l'entrepôt grande hauteur&nbsp;: dans ses longues allées, chaque heure d'arrêt compte.</p></div>
+    <div class="sec-head reveal"><h2 id="b-h">Rails de roulement des transstockeurs</h2><p class="lead" style="margin-top:18px">Notre spécialité est l'entrepôt grande hauteur&nbsp;: dans ses longues allées, chaque heure d'arrêt compte.</p></div>
     <div class="hrl reveal">
       <div class="ph"><img src="../img/branche-hochregal.webp" srcset="../img/branche-hochregal-s.webp 587w, ../img/branche-hochregal.webp 1067w" sizes="(max-width:860px) 92vw, 48vw" width="1067" height="800" alt="Rail de roulement d'un transstockeur dans une allée d'entrepôt grande hauteur" loading="lazy" decoding="async" data-parallax></div>
       <div class="hrl-points"><div class="p"><b>Transstockeurs</b><span>Rails de roulement des transstockeurs, rail supérieur et inférieur, ainsi que les rails de levage sur le mât.</span></div><div class="p"><b>Tous les profils</b><span>Profils de rail A65 à A150, quel que soit le fabricant.</span></div><div class="p"><b>Autres installations</b><span>Au-delà, nous meulons aussi les rails de roulement en production, sur les installations de levage et en ingénierie industrielle.</span></div>
@@ -1402,7 +1414,7 @@ html{scroll-padding-top:calc(var(--hh,64px) + 12px)}
 
 <section class="holo-sec" id="einsatz" aria-labelledby="holo-h">
   <div class="wrap">
-    <div class="sec-head reveal"><h2 id="holo-h">Voici comment nous meulons les rails de roulement dans votre allée.</h2><p class="lead">Les explications défilent d'elles-mêmes. Si vous touchez un point, l'affichage s'y arrête.</p></div>
+    <div class="sec-head reveal"><h2 id="holo-h">Voici comment nous meulons les rails de roulement dans votre allée</h2><p class="lead">Les explications défilent d'elles-mêmes. Si vous touchez un point, l'affichage s'y arrête.</p></div>
     <div class="holo reveal">
       <div class="holo-modes"><button type="button" data-mode="schleifen" aria-pressed="true">Meulage</button><button type="button" data-mode="vermessen" aria-pressed="false">Mesure</button></div>
       <div class="holo-stage"><div class="holo-view is-on" data-view="schleifen"><img src="../img/einsatz-hero.webp" alt="Intervention de meulage dans un entrepôt grande hauteur" loading="lazy" decoding="async" width="900" height="600"><button type="button" class="hs" style="--x:50%;--y:55%" aria-label="Meuleuse" aria-pressed="false" data-tag="01 / 05 · Meuleuse" data-title="Meuleuse semi-automatique de notre conception" data-text="Guidée sur le rail de roulement avec une avance contrôlée. L'enlèvement reste ainsi régulier sur toute la longueur de l'allée." data-v1="Conception maison" data-v2="Semi-automatique"><span class="ring"></span><span class="ring"></span><span class="orbit"></span><span class="dot"></span><span class="lbl" aria-hidden="true">Meuleuse</span></button><button type="button" class="hs" style="--x:40%;--y:90%" aria-label="Étincelles" aria-pressed="false" data-tag="02 / 05 · Étincelles" data-title="Les étincelles restent sur le rail" data-text="Les étincelles retombent directement sur le rail et y refroidissent. Elles n'atteignent pas les marchandises stockées." data-v1="" data-v2="Pas de déstockage"><span class="ring"></span><span class="ring"></span><span class="orbit"></span><span class="dot"></span><span class="lbl" aria-hidden="true">Étincelles</span></button><button type="button" class="hs" style="--x:46%;--y:22%" aria-label="Refroidissement" aria-pressed="false" data-tag="03 / 05 · Refroidissement" data-title="Réservoir d'eau pour le refroidissement et la fixation des poussières" data-text="Pendant le meulage, l'eau du réservoir refroidit la table de roulement. Elle évite ainsi toute déformation thermique et fixe la poussière de meulage avant qu'elle ne retombe sur les rayonnages et la marchandise." data-v1="20 l" data-v2="Sans poussière"><span class="ring"></span><span class="ring"></span><span class="orbit"></span><span class="dot"></span><span class="lbl" aria-hidden="true">Refroidissement</span></button><button type="button" class="hs" style="--x:85%;--y:74%" aria-label="Rail de roulement" aria-pressed="false" data-tag="04 / 05 · Rail de roulement" data-title="La table de roulement" data-text="C'est ici que se jouent la douceur de roulement du transstockeur et la durée de vie de ses roues. Après le meulage, elle retrouve son profil et les joints sont affleurants." data-v1="Rail supérieur et inférieur" data-v2="Tous les fabricants"><span class="ring"></span><span class="ring"></span><span class="orbit"></span><span class="dot"></span><span class="lbl" aria-hidden="true">Rail de roulement</span></button><button type="button" class="hs" style="--x:68%;--y:13%" aria-label="Équipe" aria-pressed="false" data-tag="05 / 05 · Équipe" data-title="Petite équipe, pas de gros effectif" data-text="Une petite équipe rodée traite l'allée et se coordonne directement avec votre responsable de poste." data-v1="" data-v2="Contact direct"><span class="ring"></span><span class="ring"></span><span class="orbit"></span><span class="dot"></span><span class="lbl" aria-hidden="true">Équipe</span></button></div><div class="holo-view" data-view="vermessen"><img src="../img/gal-schiene.webp" alt="Mesure de la table de roulement" loading="lazy" decoding="async" width="900" height="600"><button type="button" class="hs" style="--x:50%;--y:50%" aria-label="Table de roulement" aria-pressed="false" data-tag="01 / 03 · Table de roulement" data-title="Hauteur et alignement sur toute l'allée" data-text="La mesure couvre toute la longueur de l'allée, pas seulement quelques points de contrôle. Vous voyez ainsi exactement à quels endroits il faut intervenir." data-v1="Mesurable à 0,1 mm" data-v2="Toute l'allée"><span class="ring"></span><span class="ring"></span><span class="orbit"></span><span class="dot"></span><span class="lbl" aria-hidden="true">Table de roulement</span></button><button type="button" class="hs" style="--x:30%;--y:70%" aria-label="Joint" aria-pressed="false" data-tag="02 / 03 · Joint" data-title="Chaque joint individuellement" data-text="Les joints affaissés ou décalés sont la cause la plus fréquente des chocs au passage. Nous relevons et évaluons chaque joint individuellement." data-v1="Par joint" data-v2="Trouver la cause"><span class="ring"></span><span class="ring"></span><span class="orbit"></span><span class="dot"></span><span class="lbl" aria-hidden="true">Joint</span></button><button type="button" class="hs" style="--x:70%;--y:30%" aria-label="Alignement" aria-pressed="false" data-tag="03 / 03 · Alignement" data-title="Mesurer l'alignement" data-text="La position latérale du rail est relevée le long de l'allée. Même un écart de 1 mm sur 80 m devient visible." data-v1="1 mm sur 80 m" data-v2="Toute l'allée"><span class="ring"></span><span class="ring"></span><span class="orbit"></span><span class="dot"></span><span class="lbl" aria-hidden="true">Alignement</span></button></div></div>
@@ -1414,7 +1426,7 @@ html{scroll-padding-top:calc(var(--hh,64px) + 12px)}
 
 <section class="film-sec" aria-labelledby="film-h">
   <div class="wrap">
-    <div class="vid-head reveal"><h2 id="film-h">Intervention sur le rail de levage.</h2><p class="lead">Le rail de levage est fixé verticalement sur le mât du transstockeur et guide le chariot de levage. Nous le meulons lui aussi sur site.</p><p class="more"><a href="hubschiene-schleifen.html">Meulage du rail de levage sur le mât</a></p></div>
+    <div class="vid-head reveal"><h2 id="film-h">Intervention sur le rail de levage</h2><p class="lead">Le rail de levage est fixé verticalement sur le mât du transstockeur et guide le chariot de levage. Nous le meulons lui aussi sur site.</p><p class="more"><a href="hubschiene-schleifen.html">Meulage du rail de levage sur le mât</a></p></div>
     <figure class="film-stage reveal"><video controls muted playsinline loop preload="none" poster="../video/hubschiene-einsatzfilm.webp" width="408" height="720" aria-label="Film&nbsp;: usinage du rail dans l'entrepôt grande hauteur"><source src="../video/hubschiene-einsatzfilm.mp4" type="video/mp4"></video></figure>
   </div>
 </section>
@@ -1422,7 +1434,7 @@ html{scroll-padding-top:calc(var(--hh,64px) + 12px)}
 
 <section class="gal-sec" aria-label="Aperçus">
   <div class="wrap">
-    <div class="vid-head reveal"><h2>Images réelles du rail.</h2><p class="lead">Voilà notre travail sur site. Touchez pour lire.</p></div>
+    <div class="vid-head reveal"><h2>Images réelles du rail</h2><p class="lead">Voilà notre travail sur site. Touchez pour lire.</p></div>
     <div class="vid-grid reveal">
       <figure><video controls muted playsinline loop preload="none" poster="../video/einsatz-schleifen.webp" width="480" height="640" aria-label="Vidéo&nbsp;: Meulage dans un entrepôt grande hauteur"><source src="../video/einsatz-schleifen.mp4" type="video/mp4"></video><figcaption>Meulage dans un entrepôt grande hauteur<span class="cap-sub">Un monteur reprend un joint de rail à la main dans l'allée. Les étincelles sont visibles directement au niveau du rail.</span></figcaption></figure>
       <figure><video controls muted playsinline loop preload="none" poster="../video/einsatz-laufflaeche.webp" width="480" height="640" aria-label="Vidéo&nbsp;: Table de roulement après meulage"><source src="../video/einsatz-laufflaeche.mp4" type="video/mp4"></video><figcaption>Table de roulement après meulage<span class="cap-sub">Gros plan sur la table de roulement brillante après meulage, puis vue le long de l'allée.</span></figcaption></figure>
@@ -1435,7 +1447,7 @@ html{scroll-padding-top:calc(var(--hh,64px) + 12px)}
 
 <section class="process" id="story" aria-labelledby="p-h">
   <div class="wrap">
-    <div class="sec-head reveal"><h2 id="p-h">Comment se déroule une intervention.</h2></div>
+    <div class="sec-head reveal"><h2 id="p-h">Comment se déroule une intervention</h2></div>
     <ol class="steps"><li class="reveal"><span class="num">01</span><h3>Demande et échange</h3><p>Vous décrivez l'installation et le problème. Nous précisons le profil de rail, l'accès à l'allée et le créneau qui vous convient.</p></li><li class="reveal"><span class="num">02</span><h3>Analyse sur site</h3><p>Nous examinons le transstockeur, les roues, les joints et la trace de contact des roues sur le rail. C'est ce qui détermine ce qui sera meulé.</p></li><li class="reveal"><span class="num">03</span><h3>Travaux en cours d'exploitation</h3><p>Nous ne bloquons que l'allée dans laquelle nous meulons. Les autres allées restent en service.</p></li><li class="reveal"><span class="num">04</span><h3>Réception et recommandation</h3><p>Réception commune dans l'allée et recommandation sur le moment opportun de la prochaine intervention.</p></li></ol>
   </div>
 </section>
@@ -1443,7 +1455,7 @@ html{scroll-padding-top:calc(var(--hh,64px) + 12px)}
 
 <section class="map-sec" id="international" aria-labelledby="map-h">
   <div class="wrap">
-    <div class="sec-head reveal"><h2 id="map-h">Le meulage de rails dans le monde entier, depuis Leverkusen.</h2><p class="lead">Les entrepôts grande hauteur sont partout. Nous allons là où se trouve le rail.</p></div>
+    <div class="sec-head reveal"><h2 id="map-h">Le meulage de rails dans le monde entier, depuis Leverkusen</h2><p class="lead">Les entrepôts grande hauteur sont partout. Nous allons là où se trouve le rail.</p></div>
     <div class="map-wrap">
       <div class="map-stage reveal" data-map="../img/weltkarte-interaktiv.svg"><img class="map-fallback" src="../img/weltkarte.svg" alt="" width="1010" height="440" loading="lazy" decoding="async"><span class="pin home" style="--x:49.9%;--y:53.64%;--d:0.0s"><span>Leverkusen</span></span><span class="pin" style="--x:50.99%;--y:57.27%;--d:0.2s"></span><span class="pin" style="--x:49.31%;--y:57.73%;--d:0.4s"></span><span class="pin" style="--x:47.72%;--y:57.73%;--d:0.6s"></span><span class="pin" style="--x:48.32%;--y:54.09%;--d:0.8s"></span><span class="pin" style="--x:76.14%;--y:65.91%;--d:1.0s"></span><span class="pin" style="--x:66.34%;--y:71.82%;--d:1.2s"></span><span class="pin" style="--x:51.58%;--y:38.41%;--d:1.4s"></span><span class="pin" style="--x:49.6%;--y:48.41%;--d:1.6s"></span><span class="pin" style="--x:18.51%;--y:75.45%;--d:1.8s"></span><span class="pin" style="--x:61.19%;--y:75%;--d:2.0s"></span><div class="map-panel" hidden data-dist="Interventions sur les rails de roulement et de levage des transstockeurs." data-home="Siège à Leverkusen. Chaque intervention part d'ici."><b class="mp-name"></b><p class="mp-text"></p><button type="button" class="map-back">← Retour à la carte</button></div></div>
       <div class="map-side reveal"><h3>Interventions réalisées, entre autres, en</h3><ul class="map-list"><li class=home><button type="button" data-c="de" aria-pressed="false">Allemagne</button></li><li><button type="button" data-c="at" aria-pressed="false">Autriche</button></li><li><button type="button" data-c="ch" aria-pressed="false">Suisse</button></li><li><button type="button" data-c="fr" aria-pressed="false">France</button></li><li><button type="button" data-c="be" aria-pressed="false">Belgique</button></li><li><button type="button" data-c="dk" aria-pressed="false">Danemark</button></li><li><button type="button" data-c="se" aria-pressed="false">Suède</button></li><li><button type="button" data-c="cn" aria-pressed="false">Chine</button></li><li><button type="button" data-c="pk" aria-pressed="false">Pakistan</button></li><li><button type="button" data-c="mx" aria-pressed="false">Mexique</button></li><li><button type="button" data-c="qa" aria-pressed="false">Qatar</button></li></ul><p style="margin-top:18px">Nous venons avec notre propre machine et notre propre fourgon. Nous aidons aussi à organiser les documents de douane et le briefing sécurité sur place.</p><p class="note">Carte schématique. Autres pays sur demande. Touchez un pays pour zoomer.</p></div>
@@ -1455,7 +1467,7 @@ html{scroll-padding-top:calc(var(--hh,64px) + 12px)}
 <section class="check-sec" aria-labelledby="check-h">
   <div class="wrap">
     <div class="check reveal">
-      <div><h2 id="check-h">Diagnostic gratuit.</h2><p>Vous ne savez pas si votre rail doit être meulé&nbsp;? Envoyez-nous une photo ou une courte vidéo de la table de roulement prise au téléphone, avec la longueur de l'allée. Sous un jour ouvré, nous vous disons ce qu'il faut faire et à quel coût approximatif.</p></div>
+      <div><h2 id="check-h">Diagnostic gratuit</h2><p>Vous ne savez pas si votre rail doit être meulé&nbsp;? Envoyez-nous une photo ou une courte vidéo de la table de roulement prise au téléphone, avec la longueur de l'allée. Sous un jour ouvré, nous vous disons ce qu'il faut faire et à quel coût approximatif.</p></div>
       <a class="btn acc mag" href="#kontakt">Envoyer une photo</a>
     </div>
   </div>
@@ -1464,7 +1476,7 @@ html{scroll-padding-top:calc(var(--hh,64px) + 12px)}
 
 <section class="faq-sec" id="faq" aria-labelledby="faq-h">
   <div class="wrap">
-    <div class="reveal"><h2 id="faq-h">Ce que demandent les clients avant la première intervention.</h2><p class="lead" style="margin-top:18px">En bref. Le reste se règle de vive voix.</p></div>
+    <div class="reveal"><h2 id="faq-h">Ce que demandent les clients avant la première intervention</h2></div>
     <div class="faq reveal"><details name="faq"><summary>Sous quel délai pouvez-vous intervenir&nbsp;?<span class="pm" aria-hidden="true"></span></summary><div class="body">En général sous 14 jours. Sur demande, nous intervenons le week-end ou pendant un arrêt de production.</div></details><details name="faq"><summary>Comment savoir si le rail doit être meulé&nbsp;?<span class="pm" aria-hidden="true"></span></summary><div class="body">Au plus tard lors du remplacement des roues et lorsque la surface de contact s'étend sur toute la largeur du champignon. Soyez également attentif si le transstockeur devient plus bruyant ou cogne aux joints.</div></details><details name="faq"><summary>Soudez-vous aussi les joints de rail&nbsp;?<span class="pm" aria-hidden="true"></span></summary><div class="body">Oui, lorsque cela est nécessaire pour un bon résultat de meulage. Les joints affaissés et les ruptures de rail sont soudés dans le cadre de l'intervention, puis meulés au profil. Notre cœur de métier reste le meulage.</div></details><details name="faq" data-cin-faq><summary>Faut-il vider l’entrepôt pour l’intervention&nbsp;?<span class="pm" aria-hidden="true"></span></summary><div class="body">Non. La marchandise reste dans les rayonnages, seule l’allée dans laquelle nous travaillons est bloquée.</div></details><details name="faq" data-cin-faq><summary>Combien de mètres de rail meulez-vous par jour&nbsp;?<span class="pm" aria-hidden="true"></span></summary><div class="body">Jusqu’à 120&nbsp;m. Le métrage réel dépend surtout de l’état du rail.</div></details></div>
   </div>
 </section>
@@ -1475,7 +1487,7 @@ html{scroll-padding-top:calc(var(--hh,64px) + 12px)}
 
 <section class="contact-sec" id="kontakt" aria-labelledby="k-h">
   <div class="wrap">
-    <div class="intro reveal"><h2 id="k-h">Parlons de votre rail.</h2><p class="lead" style="margin-top:18px">Décrivez brièvement l'installation et le problème. Nous répondons en général sous un jour ouvré.</p></div>
+    <div class="intro reveal"><h2 id="k-h">Parlons de votre rail</h2><p class="lead" style="margin-top:18px">Décrivez brièvement l'installation et le problème. Nous répondons en général sous un jour ouvré.</p></div>
     <div class="coupon reveal">
       <div class="left">
         <address class="addr">

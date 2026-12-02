@@ -1285,6 +1285,18 @@ html{scroll-padding-top:calc(var(--hh,64px) + 12px)}
 .more{margin-top:12px}
 .more a{display:inline-flex;align-items:center;min-height:44px;color:var(--accent);font-weight:600;text-decoration:underline;text-underline-offset:4px}
 .vid-grid figcaption .cap-sub{display:block;font-weight:400;color:var(--ink-2);margin-top:4px;font-size:.92rem;line-height:1.4}
+
+/* 16. Weniger Vorlagen-Look (02.12.2026): keine Nummern auf Karten, schlichte Kennzahlen, kein Vorhang und keine Kamerafahrt im Start */
+.svc-core .num,.svc-card .num,.steps .num{display:none}
+.kpi b{color:var(--ink);font-size:clamp(1.25rem,1.8vw,1.55rem);letter-spacing:-.01em}
+.kpi li{padding-block:22px}
+.kpi span{font-size:.9rem}
+#view-home > .hero{position:relative!important;top:auto!important;margin-bottom:0!important}
+.kpi{border-radius:0!important;box-shadow:none!important;margin-top:0!important}
+.cin-title,.cin-bars,.cin-sweep,.cin-grain{display:none!important}
+.cine .hero-bg{transform:none!important}
+.cine .hero .hero-copy{opacity:1!important;transform:none!important}
+.cine .hero::before{opacity:1!important}
 </style>
 </head>
 <body>
@@ -1330,7 +1342,7 @@ html{scroll-padding-top:calc(var(--hh,64px) + 12px)}
   </div>
   <div class="wrap">
     <div class="hero-copy">
-      <h1 id="hero-h" data-rotate="Шлифовка рельсов на высотных складах.|Ходовые рельсы снова в профиль.|Плавный ход для вашего высотного склада.|Репрофилирование вместо замены.">Шлифовка рельсов на высотных складах.</h1>
+      <h1 id="hero-h" data-rotate="Шлифовка рельсов на высотных складах|Ходовые рельсы снова в профиль|Плавный ход для вашего высотного склада|Репрофилирование вместо замены">Шлифовка рельсов на высотных складах</h1>
       <p class="lede">Мы шлифуем и измеряем ходовые рельсы кранов-штабелёров. Без остановки склада, в то временное окно, которое позволяет работа вашего склада.</p>
       <div class="cta">
         <a class="btn acc mag" href="#kontakt">Отправить запрос <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
@@ -1346,7 +1358,7 @@ html{scroll-padding-top:calc(var(--hh,64px) + 12px)}
 
 <section class="schaden-sec" aria-labelledby="schaden-h">
   <div class="wrap">
-    <div class="sec-head reveal"><h2 id="schaden-h">К чему приводит неровный ходовой рельс.</h2><p class="lead" style="margin-top:18px">Смещённый стык поначалу выдаёт себя только щелчком при проезде. Если его не устранить, он разбивает ходовые колёса, и однажды проход встаёт.</p></div>
+    <div class="sec-head reveal"><h2 id="schaden-h">К чему приводит неровный ходовой рельс</h2><p class="lead" style="margin-top:18px">Смещённый стык поначалу выдаёт себя только щелчком при проезде. Если его не устранить, он разбивает ходовые колёса, и однажды проход встаёт.</p></div>
     <div class="schaden-grid reveal">
       <figure><img src="../img/schaden-stoss.webp" srcset="../img/schaden-stoss-s.webp 330w, ../img/schaden-stoss.webp 600w" sizes="(max-width:760px) 92vw, 31vw" width="600" height="800" alt="Смещённый стык рельса с выкрашиванием на поверхности катания" loading="lazy" decoding="async"><figcaption>Смещённый стык рельса<span class="cap-sub">Удары и вибрация при каждом проезде.</span></figcaption></figure>
       <figure><img src="../img/schaden-lauffl.webp" srcset="../img/schaden-lauffl-s.webp 330w, ../img/schaden-lauffl.webp 600w" sizes="(max-width:760px) 92vw, 31vw" width="600" height="800" alt="Изношенная и выкрошенная поверхность катания рельса" loading="lazy" decoding="async"><figcaption>Изношенная поверхность катания<span class="cap-sub">Контактная поверхность теряет форму, ход становится неровным.</span></figcaption></figure>
@@ -1373,7 +1385,7 @@ html{scroll-padding-top:calc(var(--hh,64px) + 12px)}
 
 <section class="industries" id="branchen" aria-labelledby="b-h">
   <div class="wrap">
-    <div class="sec-head reveal"><h2 id="b-h">Ходовые рельсы кранов-штабелёров.</h2><p class="lead" style="margin-top:18px">Мы специализируемся на высотных складах, где в длинных проходах на счету каждый час простоя.</p></div>
+    <div class="sec-head reveal"><h2 id="b-h">Ходовые рельсы кранов-штабелёров</h2><p class="lead" style="margin-top:18px">Мы специализируемся на высотных складах, где в длинных проходах на счету каждый час простоя.</p></div>
     <div class="hrl reveal">
       <div class="ph"><img src="../img/branche-hochregal.webp" srcset="../img/branche-hochregal-s.webp 587w, ../img/branche-hochregal.webp 1067w" sizes="(max-width:860px) 92vw, 48vw" width="1067" height="800" alt="Ходовой рельс крана-штабелёра в проходе высотного склада" loading="lazy" decoding="async" data-parallax></div>
       <div class="hrl-points"><div class="p"><b>Краны-штабелёры</b><span>Ходовые рельсы кранов-штабелёров, верхняя и нижняя нитка, а также подъёмные рельсы мачты.</span></div><div class="p"><b>Все профили</b><span>Профили рельсов от A65 до A150, независимо от производителя.</span></div><div class="p"><b>Другие установки</b><span>Кроме того, мы шлифуем ходовые рельсы на производстве, на крановых установках и в промышленных установках.</span></div>
@@ -1402,7 +1414,7 @@ html{scroll-padding-top:calc(var(--hh,64px) + 12px)}
 
 <section class="holo-sec" id="einsatz" aria-labelledby="holo-h">
   <div class="wrap">
-    <div class="sec-head reveal"><h2 id="holo-h">Так мы шлифуем ходовые рельсы в вашем проходе.</h2><p class="lead">Пояснения сменяются сами. Если нажать на точку, вид остановится на ней.</p></div>
+    <div class="sec-head reveal"><h2 id="holo-h">Так мы шлифуем ходовые рельсы в вашем проходе</h2><p class="lead">Пояснения сменяются сами. Если нажать на точку, вид остановится на ней.</p></div>
     <div class="holo reveal">
       <div class="holo-modes"><button type="button" data-mode="schleifen" aria-pressed="true">Шлифовка</button><button type="button" data-mode="vermessen" aria-pressed="false">Измерение</button></div>
       <div class="holo-stage"><div class="holo-view is-on" data-view="schleifen"><img src="../img/einsatz-hero.webp" alt="Шлифовка на высотном складе" loading="lazy" decoding="async" width="900" height="600"><button type="button" class="hs" style="--x:50%;--y:55%" aria-label="Шлифмашина" aria-pressed="false" data-tag="01 / 05 · Шлифмашина" data-title="Полуавтоматическая шлифмашина собственной конструкции" data-text="Идёт точно по рельсу, подача регулируется. Поэтому съём остаётся равномерным по всей длине прохода." data-v1="Собственная конструкция" data-v2="Полуавтоматическая"><span class="ring"></span><span class="ring"></span><span class="orbit"></span><span class="dot"></span><span class="lbl" aria-hidden="true">Шлифмашина</span></button><button type="button" class="hs" style="--x:40%;--y:90%" aria-label="Искры" aria-pressed="false" data-tag="02 / 05 · Искры" data-title="Искры остаются у рельса" data-text="Искры падают прямо у рельса и там же остывают. До товара на стеллажах они не долетают." data-v1="" data-v2="Без выгрузки"><span class="ring"></span><span class="ring"></span><span class="orbit"></span><span class="dot"></span><span class="lbl" aria-hidden="true">Искры</span></button><button type="button" class="hs" style="--x:46%;--y:22%" aria-label="Охлаждение" aria-pressed="false" data-tag="03 / 05 · Охлаждение" data-title="Бак с водой для охлаждения и связывания пыли" data-text="Вода из бака охлаждает поверхность катания при шлифовке. Это предотвращает температурное коробление и связывает абразивную пыль, прежде чем она осядет на стеллажах и товаре." data-v1="20 л" data-v2="Без пыли"><span class="ring"></span><span class="ring"></span><span class="orbit"></span><span class="dot"></span><span class="lbl" aria-hidden="true">Охлаждение</span></button><button type="button" class="hs" style="--x:85%;--y:74%" aria-label="Рельс" aria-pressed="false" data-tag="04 / 05 · Рельс" data-title="Поверхность катания" data-text="От неё зависит, насколько плавно идёт кран-штабелёр и как долго служат ходовые колёса. После шлифовки поверхность снова в профиле, стыки заподлицо." data-v1="Верхняя и нижняя нитка" data-v2="Все производители"><span class="ring"></span><span class="ring"></span><span class="orbit"></span><span class="dot"></span><span class="lbl" aria-hidden="true">Рельс</span></button><button type="button" class="hs" style="--x:68%;--y:13%" aria-label="Команда" aria-pressed="false" data-tag="05 / 05 · Команда" data-title="Небольшая команда, без большой бригады" data-text="Слаженная небольшая команда обрабатывает проход и согласует всё напрямую с вашим начальником смены." data-v1="" data-v2="Прямая связь"><span class="ring"></span><span class="ring"></span><span class="orbit"></span><span class="dot"></span><span class="lbl" aria-hidden="true">Команда</span></button></div><div class="holo-view" data-view="vermessen"><img src="../img/gal-schiene.webp" alt="Измерение поверхности катания" loading="lazy" decoding="async" width="900" height="600"><button type="button" class="hs" style="--x:50%;--y:50%" aria-label="Поверхность" aria-pressed="false" data-tag="01 / 03 · Поверхность" data-title="Высота и направление по всему проходу" data-text="Измеряем по всей длине прохода, а не выборочно. Так вы точно видите, в каких местах нужна работа." data-v1="Измеряется до 0,1 мм" data-v2="Весь проход"><span class="ring"></span><span class="ring"></span><span class="orbit"></span><span class="dot"></span><span class="lbl" aria-hidden="true">Поверхность</span></button><button type="button" class="hs" style="--x:30%;--y:70%" aria-label="Стык" aria-pressed="false" data-tag="02 / 03 · Стык" data-title="Каждый стык отдельно" data-text="Просевшие или смещённые стыки чаще всего вызывают удары при проезде. Мы фиксируем и оцениваем каждый стык отдельно." data-v1="Каждый стык" data-v2="Найти причину"><span class="ring"></span><span class="ring"></span><span class="orbit"></span><span class="dot"></span><span class="lbl" aria-hidden="true">Стык</span></button><button type="button" class="hs" style="--x:70%;--y:30%" aria-label="Направление" aria-pressed="false" data-tag="03 / 03 · Направление" data-title="Измерение направления" data-text="Боковое положение рельса фиксируется по длине прохода. Видно уже отклонение 1 мм на 80 м." data-v1="1 мм на 80 м" data-v2="Весь проход"><span class="ring"></span><span class="ring"></span><span class="orbit"></span><span class="dot"></span><span class="lbl" aria-hidden="true">Направление</span></button></div></div>
@@ -1414,7 +1426,7 @@ html{scroll-padding-top:calc(var(--hh,64px) + 12px)}
 
 <section class="film-sec" aria-labelledby="film-h">
   <div class="wrap">
-    <div class="vid-head reveal"><h2 id="film-h">Работа на подъёмном рельсе мачты.</h2><p class="lead">Подъёмный рельс установлен вертикально на мачте крана-штабелёра и направляет грузовую каретку. Его мы тоже шлифуем на месте.</p><p class="more"><a href="hubschiene-schleifen.html">Шлифовка подъёмного рельса на мачте</a></p></div>
+    <div class="vid-head reveal"><h2 id="film-h">Работа на подъёмном рельсе мачты</h2><p class="lead">Подъёмный рельс установлен вертикально на мачте крана-штабелёра и направляет грузовую каретку. Его мы тоже шлифуем на месте.</p><p class="more"><a href="hubschiene-schleifen.html">Шлифовка подъёмного рельса на мачте</a></p></div>
     <figure class="film-stage reveal"><video controls muted playsinline loop preload="none" poster="../video/hubschiene-einsatzfilm.webp" width="408" height="720" aria-label="Видео: обработка рельса на высотном складе"><source src="../video/hubschiene-einsatzfilm.mp4" type="video/mp4"></video></figure>
   </div>
 </section>
@@ -1422,7 +1434,7 @@ html{scroll-padding-top:calc(var(--hh,64px) + 12px)}
 
 <section class="gal-sec" aria-label="Кадры">
   <div class="wrap">
-    <div class="vid-head reveal"><h2>Реальные кадры с рельса.</h2><p class="lead">Так выглядит наша работа на объекте. Нажмите для просмотра.</p></div>
+    <div class="vid-head reveal"><h2>Реальные кадры с рельса</h2><p class="lead">Так выглядит наша работа на объекте. Нажмите для просмотра.</p></div>
     <div class="vid-grid reveal">
       <figure><video controls muted playsinline loop preload="none" poster="../video/einsatz-schleifen.webp" width="480" height="640" aria-label="Видео: Шлифовка на высотном складе"><source src="../video/einsatz-schleifen.mp4" type="video/mp4"></video><figcaption>Шлифовка на высотном складе<span class="cap-sub">Монтажник вручную дорабатывает рельсовый стык в проходе. Искры видны прямо у рельса.</span></figcaption></figure>
       <figure><video controls muted playsinline loop preload="none" poster="../video/einsatz-laufflaeche.webp" width="480" height="640" aria-label="Видео: Поверхность катания после шлифовки"><source src="../video/einsatz-laufflaeche.mp4" type="video/mp4"></video><figcaption>Поверхность катания после шлифовки<span class="cap-sub">Блестящая поверхность катания после шлифовки крупным планом, затем вид вдоль прохода.</span></figcaption></figure>
@@ -1435,7 +1447,7 @@ html{scroll-padding-top:calc(var(--hh,64px) + 12px)}
 
 <section class="process" id="story" aria-labelledby="p-h">
   <div class="wrap">
-    <div class="sec-head reveal"><h2 id="p-h">Как проходит работа.</h2></div>
+    <div class="sec-head reveal"><h2 id="p-h">Как проходит работа</h2></div>
     <ol class="steps"><li class="reveal"><span class="num">01</span><h3>Запрос и разговор</h3><p>Вы описываете установку и проблему. Мы уточняем профиль рельса, доступ к проходу и подходящее временное окно.</p></li><li class="reveal"><span class="num">02</span><h3>Анализ на месте</h3><p>Мы осматриваем кран-штабелёр, ходовые колёса, стыки и пятно контакта на рельсе. Отсюда ясно, что именно нужно шлифовать.</p></li><li class="reveal"><span class="num">03</span><h3>Работа без остановки склада</h3><p>Мы закрываем только тот проход, в котором сейчас шлифуем. Остальные проходы продолжают работать.</p></li><li class="reveal"><span class="num">04</span><h3>Приёмка и рекомендация</h3><p>Совместная приёмка в проходе и рекомендация, когда имеет смысл следующий выезд.</p></li></ol>
   </div>
 </section>
@@ -1443,7 +1455,7 @@ html{scroll-padding-top:calc(var(--hh,64px) + 12px)}
 
 <section class="map-sec" id="international" aria-labelledby="map-h">
   <div class="wrap">
-    <div class="sec-head reveal"><h2 id="map-h">Шлифовка рельсов по всему миру, из Леверкузена.</h2><p class="lead">Высотные склады есть везде. Мы едем туда, где лежит рельс.</p></div>
+    <div class="sec-head reveal"><h2 id="map-h">Шлифовка рельсов по всему миру, из Леверкузена</h2><p class="lead">Высотные склады есть везде. Мы едем туда, где лежит рельс.</p></div>
     <div class="map-wrap">
       <div class="map-stage reveal" data-map="../img/weltkarte-interaktiv.svg"><img class="map-fallback" src="../img/weltkarte.svg" alt="" width="1010" height="440" loading="lazy" decoding="async"><span class="pin home" style="--x:49.9%;--y:53.64%;--d:0.0s"><span>Леверкузен</span></span><span class="pin" style="--x:50.99%;--y:57.27%;--d:0.2s"></span><span class="pin" style="--x:49.31%;--y:57.73%;--d:0.4s"></span><span class="pin" style="--x:47.72%;--y:57.73%;--d:0.6s"></span><span class="pin" style="--x:48.32%;--y:54.09%;--d:0.8s"></span><span class="pin" style="--x:76.14%;--y:65.91%;--d:1.0s"></span><span class="pin" style="--x:66.34%;--y:71.82%;--d:1.2s"></span><span class="pin" style="--x:51.58%;--y:38.41%;--d:1.4s"></span><span class="pin" style="--x:49.6%;--y:48.41%;--d:1.6s"></span><span class="pin" style="--x:18.51%;--y:75.45%;--d:1.8s"></span><span class="pin" style="--x:61.19%;--y:75%;--d:2.0s"></span><div class="map-panel" hidden data-dist="Работы на ходовых и подъёмных рельсах кранов-штабелёров." data-home="Головной офис в Леверкузене. Отсюда мы выезжаем на каждый объект."><b class="mp-name"></b><p class="mp-text"></p><button type="button" class="map-back">← К карте мира</button></div></div>
       <div class="map-side reveal"><h3>Работали, в частности, в</h3><ul class="map-list"><li class=home><button type="button" data-c="de" aria-pressed="false">Германия</button></li><li><button type="button" data-c="at" aria-pressed="false">Австрия</button></li><li><button type="button" data-c="ch" aria-pressed="false">Швейцария</button></li><li><button type="button" data-c="fr" aria-pressed="false">Франция</button></li><li><button type="button" data-c="be" aria-pressed="false">Бельгия</button></li><li><button type="button" data-c="dk" aria-pressed="false">Дания</button></li><li><button type="button" data-c="se" aria-pressed="false">Швеция</button></li><li><button type="button" data-c="cn" aria-pressed="false">Китай</button></li><li><button type="button" data-c="pk" aria-pressed="false">Пакистан</button></li><li><button type="button" data-c="mx" aria-pressed="false">Мексика</button></li><li><button type="button" data-c="qa" aria-pressed="false">Катар</button></li></ul><p style="margin-top:18px">Мы приезжаем со своей шлифмашиной на собственном фургоне. С таможенными документами и инструктажем по безопасности на объекте мы тоже помогаем.</p><p class="note">Карта схематичная. Другие страны по запросу. Нажмите на страну, чтобы приблизить.</p></div>
@@ -1455,7 +1467,7 @@ html{scroll-padding-top:calc(var(--hh,64px) + 12px)}
 <section class="check-sec" aria-labelledby="check-h">
   <div class="wrap">
     <div class="check reveal">
-      <div><h2 id="check-h">Бесплатная диагностика.</h2><p>Не уверены, нужно ли шлифовать рельс? Пришлите фото или короткое видео поверхности катания и длину прохода. В течение рабочего дня мы скажем, что делать и сколько это примерно стоит.</p></div>
+      <div><h2 id="check-h">Бесплатная диагностика</h2><p>Не уверены, нужно ли шлифовать рельс? Пришлите фото или короткое видео поверхности катания и длину прохода. В течение рабочего дня мы скажем, что делать и сколько это примерно стоит.</p></div>
       <a class="btn acc mag" href="#kontakt">Отправить фото</a>
     </div>
   </div>
@@ -1464,7 +1476,7 @@ html{scroll-padding-top:calc(var(--hh,64px) + 12px)}
 
 <section class="faq-sec" id="faq" aria-labelledby="faq-h">
   <div class="wrap">
-    <div class="reveal"><h2 id="faq-h">Что спрашивают заказчики перед первым выездом.</h2><p class="lead" style="margin-top:18px">Коротко отвечаем. Остальное обсудим лично.</p></div>
+    <div class="reveal"><h2 id="faq-h">Что спрашивают заказчики перед первым выездом</h2></div>
     <div class="faq reveal"><details name="faq"><summary>Как быстро вы можете приехать?<span class="pm" aria-hidden="true"></span></summary><div class="body">Как правило, в течение 14 дней. По желанию приедем в выходные или во время технологической паузы.</div></details><details name="faq"><summary>Как понять, что рельс пора шлифовать?<span class="pm" aria-hidden="true"></span></summary><div class="body">Не позднее замены ходовых колёс и когда контактная поверхность занимает всю ширину головки. Насторожиться стоит и тогда, когда кран-штабелёр стал шуметь громче или бьёт на стыках.</div></details><details name="faq"><summary>Вы также свариваете стыки рельсов?<span class="pm" aria-hidden="true"></span></summary><div class="body">Да, если это нужно для чистого результата шлифовки. Просевшие стыки и изломы рельсов свариваем в ходе работ и затем шлифуем заподлицо по профилю. Нашим основным направлением остаётся шлифовка.</div></details><details name="faq" data-cin-faq><summary>Нужно ли освобождать склад на время работ?<span class="pm" aria-hidden="true"></span></summary><div class="body">Нет. Товар остаётся на стеллажах, закрывается только тот проход, в котором мы работаем.</div></details><details name="faq" data-cin-faq><summary>Сколько метров рельса вы шлифуете за день?<span class="pm" aria-hidden="true"></span></summary><div class="body">До 120&nbsp;м. Сколько получится в итоге, зависит прежде всего от состояния рельса.</div></details></div>
   </div>
 </section>
@@ -1475,7 +1487,7 @@ html{scroll-padding-top:calc(var(--hh,64px) + 12px)}
 
 <section class="contact-sec" id="kontakt" aria-labelledby="k-h">
   <div class="wrap">
-    <div class="intro reveal"><h2 id="k-h">Поговорим о вашем рельсе.</h2><p class="lead" style="margin-top:18px">Коротко опишите установку и проблему. Обычно мы отвечаем в течение одного рабочего дня.</p></div>
+    <div class="intro reveal"><h2 id="k-h">Поговорим о вашем рельсе</h2><p class="lead" style="margin-top:18px">Коротко опишите установку и проблему. Обычно мы отвечаем в течение одного рабочего дня.</p></div>
     <div class="coupon reveal">
       <div class="left">
         <address class="addr">
