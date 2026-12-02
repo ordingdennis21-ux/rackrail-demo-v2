@@ -53,7 +53,7 @@
     var els=document.querySelectorAll(".svc-card,.svc-core,.cin-mask");
     if(!("IntersectionObserver" in window)||reduce){els.forEach(function(el){el.classList.add("cin-on");});return;}
     var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){var el=e.target,i=[].indexOf.call(el.parentNode.children,el);
-      setTimeout(function(){el.classList.add("cin-on");},el.classList.contains("svc-card")?i*180:0);io.unobserve(el);}});},{threshold:.35,rootMargin:"0px 0px -8% 0px"});
+      setTimeout(function(){el.classList.add("cin-on");},el.classList.contains("svc-card")?Math.min(i,6)*60:0);io.unobserve(el);}});},{threshold:.35,rootMargin:"0px 0px -8% 0px"});
     els.forEach(function(el){io.observe(el);});
   })();
 
@@ -130,8 +130,8 @@ window.cinPaused=function(){return document.documentElement.classList.contains("
         setTimeout(function(){
           i=(i+1)%ph.length;h.innerHTML=wordsHTML(ph[i]);h.setAttribute("aria-label",ph[i]);
           h.classList.add("cw-in");h.classList.remove("cw-out");
-          setTimeout(function(){h.classList.remove("cw-in");},1600);
-        },420);
+          setTimeout(function(){h.classList.remove("cw-in");},1100);
+        },260);
       },5200);
     }
     (document.fonts&&document.fonts.ready?document.fonts.ready:Promise.resolve()).then(start);
@@ -147,7 +147,6 @@ window.cinPaused=function(){return document.documentElement.classList.contains("
         var cur=hs.findIndex(function(b){return b.getAttribute("aria-pressed")==="true";});
         if(cur>=hs.length-1&&hs.length){var modes=[].slice.call(holo.querySelectorAll(".holo-modes button"));var mi=modes.findIndex(function(b){return b.getAttribute("aria-pressed")==="true";});
           if(modes.length){modes[(mi+1)%modes.length].click();}
-          setTimeout(function(){var v=holo.querySelector(".holo-view.is-on"),f=v&&v.querySelector(".hs");if(f)f.click();},400);
         }else if(hs.length){hs[cur+1].click();}
       }
       t=setTimeout(step,7000);
@@ -183,7 +182,7 @@ window.cinPaused=function(){return document.documentElement.classList.contains("
   function upd(){ticking=false;
     var vh=innerHeight,span=desk?(hero.offsetHeight*.15+vh*.9):hero.offsetHeight*.9;
     var y=scrollY-hero.parentNode.offsetTop+(parseFloat(getComputedStyle(hero).top)||0);
-    var p=Math.max(0,Math.min(1,y/span));p=p<.5?2*p*p:1-Math.pow(-2*p+2,2)/2;
+    var p=Math.max(0,Math.min(1,y/span));p=1-Math.pow(1-p,2);
     if(Math.abs(p-last)>.001){last=p;hero.style.setProperty("--cp",p.toFixed(4));}
   }
   addEventListener("scroll",function(){if(!ticking){ticking=true;requestAnimationFrame(upd);}},{passive:true});
@@ -222,3 +221,6 @@ window.cinPaused=function(){return document.documentElement.classList.contains("
   (document.fonts&&document.fonts.ready?document.fonts.ready:Promise.resolve()).then(fit);
   addEventListener("resize",later,{passive:true});
 })();
+
+/* Live-Wechsel auf reduzierte Bewegung */
+(function(){if(!window.matchMedia)return;var m=matchMedia("(prefers-reduced-motion: reduce)");var f=function(e){if(e.matches){var r=document.documentElement;r.classList.remove("cine");r.classList.add("cin-paused");}};if(m.addEventListener)m.addEventListener("change",f);})();

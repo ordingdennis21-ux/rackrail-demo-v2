@@ -3,6 +3,7 @@
   var KEY='rrTheme', root=document.documentElement;
   function cur(){ try{return localStorage.getItem(KEY);}catch(e){return null;} }
   function apply(t){ if(t==='dark'||t==='light'){ root.setAttribute('data-theme',t);} else { root.removeAttribute('data-theme'); } }
+  var _apply=apply; apply=function(t){ _apply(t); try{ var m=document.querySelector('meta[name=theme-color]'); if(m){ m.setAttribute('content', t==='light'?'#ffffff':'#06080c'); } }catch(e){} };
   apply(cur()||'dark'); /* sofort, vor dem Rendern */
   function sysDark(){ return window.matchMedia && matchMedia('(prefers-color-scheme: dark)').matches; }
   function effective(){ var t=cur(); return t ? t : 'dark'; }
