@@ -1,0 +1,67 @@
+/* Vorschau "Industrie-Look" (aktiv mit ?look=neu). Nur gestalterisch, Inhalte und Effekte bleiben gleich. */
+@font-face{font-family:'Barlow C';font-style:normal;font-weight:600;font-display:swap;src:url(../fonts/barlow-condensed-latin-600-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+2000-206F,U+20AC,U+2122}
+@font-face{font-family:'Barlow C';font-style:normal;font-weight:700;font-display:swap;src:url(../fonts/barlow-condensed-latin-700-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+2000-206F,U+20AC,U+2122}
+@font-face{font-family:'Barlow C';font-style:normal;font-weight:700;font-display:swap;src:url(../fonts/barlow-condensed-latin-ext-700-normal.woff2) format('woff2');unicode-range:U+0100-02AF,U+1E00-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0}
+
+/* 1. Schrift: schmale Industrie-Grotesk in Versalien */
+html.look-neu{--font-display:'Barlow C','Inter v',-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+html.look-neu .hero h1,html.look-neu .sec-head h2,html.look-neu .vid-head h2,html.look-neu .cin-copy h2,html.look-neu .band-img h2,html.look-neu .svc-core h3,html.look-neu .check h2{font-family:var(--font-display);font-weight:700;text-transform:uppercase;letter-spacing:.005em!important;line-height:.95}
+html.look-neu .hero h1{font-size:clamp(3.2rem,6.2vw,6rem);max-width:15ch;hyphens:manual;overflow-wrap:normal}
+html.look-neu .sec-head h2,html.look-neu .vid-head h2{font-size:clamp(2.5rem,5.4vw,4.8rem)}
+html.look-neu .svc-card h3,html.look-neu .steps h3,html.look-neu .faq summary{font-family:var(--font-display);font-weight:600;letter-spacing:.01em}
+html.look-neu .svc-card h3,html.look-neu .steps h3{font-size:1.6rem;text-transform:uppercase}
+html.look-neu .faq summary{font-size:1.45rem}
+
+/* 8. Eine Form: eckig, 2px Radius */
+html.look-neu{--m:2px}
+html.look-neu .btn,html.look-neu header.top .btn,html.look-neu #f-submit,html.look-neu .holo-modes button,html.look-neu .cin-pause,html.look-neu .schaden-grid img,html.look-neu .vid-grid video,html.look-neu .svc-core .shot,html.look-neu .svc-card,html.look-neu .film-stage,html.look-neu .holo-stage,html.look-neu .check,html.look-neu .kpi,html.look-neu input,html.look-neu select,html.look-neu textarea,html.look-neu .lang-btn,html.look-neu .theme-btn{border-radius:2px!important}
+html.look-neu .cin-pause{backdrop-filter:none;-webkit-backdrop-filter:none;background:var(--ground-2)}
+
+/* 4. Kennzahlen wie gestanzte Datenblatt-Werte, ohne Trennlinien */
+html.look-neu .kpi{box-shadow:none;border-bottom:0}
+html.look-neu .kpi li{border:0!important}
+html.look-neu .kpi b{font-family:var(--font-display);font-size:clamp(2.6rem,5vw,4.4rem);letter-spacing:0;line-height:.9}
+html.look-neu .kpi span{text-transform:uppercase;letter-spacing:.08em;font-size:.78rem}
+
+/* 2. Raster auflockern: ein großes Bild links, die anderen kleiner rechts */
+@media (min-width:901px){
+  html.look-neu .schaden-grid{grid-template-columns:1.5fr 1fr;align-items:stretch}
+  html.look-neu .schaden-grid figure:first-child{grid-row:1 / span 2;display:flex;flex-direction:column}
+  html.look-neu .schaden-grid figure:first-child img{flex:1 1 0;min-height:0;height:0;object-fit:cover}
+  html.look-neu .schaden-grid figure:not(:first-child) img{aspect-ratio:16/9;object-fit:cover}
+  html.look-neu .vid-grid{grid-template-columns:1.5fr 1fr!important;align-items:stretch}
+  html.look-neu .vid-grid figure:first-child{grid-row:1 / span 3;display:flex;flex-direction:column}
+  html.look-neu .vid-grid figure:first-child video{flex:1 1 0;min-height:0;height:0;aspect-ratio:auto}
+  html.look-neu .vid-grid figure:not(:first-child){grid-template-columns:42% 1fr;align-items:center;column-gap:18px}
+  html.look-neu .vid-grid figure:not(:first-child) video{aspect-ratio:4/3}
+}
+@media (max-width:900px){
+  html.look-neu .hero h1{font-size:min(11vw,3.4rem);hyphens:manual}
+}
+
+/* 5. Leistungen: kein Rahmen um die Kernleistung, Rest als ruhige Liste */
+html.look-neu .svc-core{border:0!important;background:transparent;padding-inline:0}
+html.look-neu .svc-card{background:transparent!important;border:0!important;border-top:1px solid var(--ground-3)!important;box-shadow:none!important;padding-inline:0}
+
+/* 3. Anfrage-Box: flache Bernsteinfläche, dunkle Schrift */
+html.look-neu .check{background:var(--accent)!important;border:0!important;color:#0b0d10}
+html.look-neu .check *{color:#0b0d10!important}
+html.look-neu .check .btn,html.look-neu .check a.btn{background:#0b0d10!important;color:#fff!important;border-color:#0b0d10!important}
+html.look-neu .check .btn *{color:#fff!important}
+
+/* 6. Länder als schlichte Textliste */
+html.look-neu .map-list{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px 24px}
+html.look-neu .map-list button{border:0!important;background:none!important;padding:6px 0!important;border-radius:0!important;font-size:1rem;color:inherit}
+html.look-neu .map-list button::before{display:none!important}
+html.look-neu .map-list button:hover,html.look-neu .map-list button[aria-pressed="true"]{color:var(--accent);background:none!important}
+html.look-neu .map-sec{background-image:none!important}
+
+/* 7. FAQ als offene Zeilen, Kontakt ohne Rahmen */
+html.look-neu .faq details{background:transparent!important;border:0!important;border-bottom:1px solid var(--ground-3)!important;border-radius:0!important;padding-inline:0;color:var(--ink)!important}
+html.look-neu .faq details[open]{background:transparent!important;color:var(--ink)!important}
+html.look-neu .faq details[open] .body{color:var(--ink-2)!important}
+html.look-neu .faq details[open] summary{color:var(--accent)!important}
+html.look-neu .contact-sec{box-shadow:none}
+/* Eyebrow-Glühen und Index-Text im Explorer weg */
+html.look-neu .eyebrow::before{display:none}
+html.look-neu .holo-tag{text-transform:none;letter-spacing:.02em}
