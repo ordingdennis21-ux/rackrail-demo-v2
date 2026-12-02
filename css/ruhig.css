@@ -139,8 +139,5 @@ html{scroll-padding-top:calc(var(--hh,64px) + 12px)}
 .more a{display:inline-flex;align-items:center;min-height:44px;color:var(--accent);font-weight:600;text-decoration:underline;text-underline-offset:4px}
 .vid-grid figcaption .cap-sub{display:block;font-weight:400;color:var(--ink-2);margin-top:4px;font-size:.92rem;line-height:1.4}
 
-/* 16. Weniger Vorlagen-Look (02.12.2026): keine Nummern auf Karten, schlichte Kennzahlen (Vorhang und Kamerafahrt bleiben aktiv) */
+/* 16. Weniger Vorlagen-Look (02.12.2026): keine Nummern auf Karten (Kennzahlen, Vorhang und Kamerafahrt wie zuvor) */
 .svc-core .num,.svc-card .num,.steps .num{display:none}
-.kpi b{color:var(--ink);font-size:clamp(1.25rem,1.8vw,1.55rem);letter-spacing:-.01em}
-.kpi li{padding-block:22px}
-.kpi span{font-size:.9rem}
