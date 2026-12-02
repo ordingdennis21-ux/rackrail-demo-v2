@@ -101,10 +101,10 @@ html{scroll-padding-top:calc(var(--hh,64px) + 12px)}
 
 /* 14. Startfoto: füllt die rechte Seite in voller Höhe, weicher Übergang zum Text, keine harten Bildkanten */
 @media (min-width:901px){
-  .hero-bg img[data-parallax],.hero-bg img{position:absolute;left:auto;right:0;top:0;bottom:0;width:72%;height:100%;min-height:0;object-fit:cover;object-position:58% 60%;transform:none!important;filter:saturate(.95) contrast(1.06) brightness(.9)}
-  .cine .hero-bg img{filter:saturate(.95) contrast(1.06) brightness(.9)}
+  .hero-bg img[data-parallax],.hero-bg img{position:absolute;left:auto;right:0;top:0;bottom:0;width:72%;height:100%;min-height:0;object-fit:cover;object-position:30% 70%;transform:none!important;filter:saturate(1) contrast(1.08) brightness(1.12)}
+  .cine .hero-bg img{filter:saturate(1) contrast(1.08) brightness(1.12)}
   .hero-bg{background:#06080c}
-  .hero-bg::after{background:linear-gradient(90deg,#06080c 0%,#06080c 26%,rgba(6,8,12,.82) 38%,rgba(6,8,12,.3) 56%,rgba(6,8,12,.05) 100%),linear-gradient(180deg,rgba(6,8,12,.55) 0%,rgba(6,8,12,0) 18%),linear-gradient(0deg,rgba(6,8,12,.75) 0%,rgba(6,8,12,0) 22%)}
+  .hero-bg::after{background:linear-gradient(90deg,#06080c 0%,#06080c 26%,rgba(6,8,12,.82) 38%,rgba(6,8,12,.3) 56%,rgba(6,8,12,.05) 100%),linear-gradient(180deg,rgba(6,8,12,.55) 0%,rgba(6,8,12,0) 18%),linear-gradient(0deg,rgba(6,8,12,.5) 0%,rgba(6,8,12,0) 14%)}
   [dir="rtl"] .hero-bg img[data-parallax],[dir="rtl"] .hero-bg img{right:auto;left:0;transform:scaleX(-1)!important}
   [dir="rtl"] .hero-bg::after{background:linear-gradient(270deg,#06080c 0%,#06080c 26%,rgba(6,8,12,.82) 38%,rgba(6,8,12,.3) 56%,rgba(6,8,12,.05) 100%),linear-gradient(180deg,rgba(6,8,12,.55) 0%,rgba(6,8,12,0) 18%),linear-gradient(0deg,rgba(6,8,12,.75) 0%,rgba(6,8,12,0) 22%)}
 }

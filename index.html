@@ -21,8 +21,8 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="canonical" href="https://www.rackrail-solutions.com/">
 <link rel="preload" as="font" type="font/woff2" href="fonts/space-grotesk.woff2" crossorigin>
-<link rel="preload" as="image" href="img/einsatz-hero-s.webp" media="(max-width: 900px)">
-<link rel="preload" as="image" href="img/einsatz-hero.webp" media="(min-width: 901px)">
+<link rel="preload" as="image" href="img/akzent-schleifen-s.webp" media="(max-width: 900px)">
+<link rel="preload" as="image" href="img/akzent-schleifen.webp" media="(min-width: 901px)">
 <link rel="alternate" hreflang="de" href="https://www.rackrail-solutions.com/">
 <link rel="alternate" hreflang="en" href="https://www.rackrail-solutions.com/en/">
 <link rel="alternate" hreflang="ru" href="https://www.rackrail-solutions.com/ru/">
@@ -1248,10 +1248,10 @@ html{scroll-padding-top:calc(var(--hh,64px) + 12px)}
 
 /* 14. Startfoto: füllt die rechte Seite in voller Höhe, weicher Übergang zum Text, keine harten Bildkanten */
 @media (min-width:901px){
-  .hero-bg img[data-parallax],.hero-bg img{position:absolute;left:auto;right:0;top:0;bottom:0;width:72%;height:100%;min-height:0;object-fit:cover;object-position:58% 60%;transform:none!important;filter:saturate(.95) contrast(1.06) brightness(.9)}
-  .cine .hero-bg img{filter:saturate(.95) contrast(1.06) brightness(.9)}
+  .hero-bg img[data-parallax],.hero-bg img{position:absolute;left:auto;right:0;top:0;bottom:0;width:72%;height:100%;min-height:0;object-fit:cover;object-position:30% 70%;transform:none!important;filter:saturate(1) contrast(1.08) brightness(1.12)}
+  .cine .hero-bg img{filter:saturate(1) contrast(1.08) brightness(1.12)}
   .hero-bg{background:#06080c}
-  .hero-bg::after{background:linear-gradient(90deg,#06080c 0%,#06080c 26%,rgba(6,8,12,.82) 38%,rgba(6,8,12,.3) 56%,rgba(6,8,12,.05) 100%),linear-gradient(180deg,rgba(6,8,12,.55) 0%,rgba(6,8,12,0) 18%),linear-gradient(0deg,rgba(6,8,12,.75) 0%,rgba(6,8,12,0) 22%)}
+  .hero-bg::after{background:linear-gradient(90deg,#06080c 0%,#06080c 26%,rgba(6,8,12,.82) 38%,rgba(6,8,12,.3) 56%,rgba(6,8,12,.05) 100%),linear-gradient(180deg,rgba(6,8,12,.55) 0%,rgba(6,8,12,0) 18%),linear-gradient(0deg,rgba(6,8,12,.5) 0%,rgba(6,8,12,0) 14%)}
   [dir="rtl"] .hero-bg img[data-parallax],[dir="rtl"] .hero-bg img{right:auto;left:0;transform:scaleX(-1)!important}
   [dir="rtl"] .hero-bg::after{background:linear-gradient(270deg,#06080c 0%,#06080c 26%,rgba(6,8,12,.82) 38%,rgba(6,8,12,.3) 56%,rgba(6,8,12,.05) 100%),linear-gradient(180deg,rgba(6,8,12,.55) 0%,rgba(6,8,12,0) 18%),linear-gradient(0deg,rgba(6,8,12,.75) 0%,rgba(6,8,12,0) 22%)}
 }
@@ -1315,7 +1315,7 @@ html{scroll-padding-top:calc(var(--hh,64px) + 12px)}
         <li><a href="#leistungen" data-nav>Leistungen</a></li>
         <li><a href="#story" data-nav>Ablauf</a></li>
         <li><a href="#branchen" data-nav>Einsatzbereich</a></li>
-        <li class="nav-dd"><details><summary>Detailseiten<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary>
+        <li class="nav-dd"><details><summary>Leistungen im Detail<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary>
           <ul>
             <li><a href="richten-schleifen.html">Richten &amp; Schleifen</a></li>
             <li><a href="fahrschienen-schleifen.html">Fahrschienen schleifen</a></li>
@@ -1341,7 +1341,7 @@ html{scroll-padding-top:calc(var(--hh,64px) + 12px)}
 <div id="view-home">
 
 <section class="hero" id="start" aria-labelledby="hero-h">
-  <picture class="hero-bg" aria-hidden="true"><source media="(max-width:900px)" srcset="img/einsatz-hero-s.webp"><img src="img/einsatz-hero.webp" srcset="img/einsatz-hero-s.webp 960w, img/einsatz-hero.webp 1536w" sizes="100vw" alt="" width="1536" height="864" fetchpriority="high" decoding="async" data-parallax></picture>
+  <picture class="hero-bg" aria-hidden="true"><source media="(max-width:900px)" srcset="img/akzent-schleifen-s.webp"><img src="img/akzent-schleifen.webp" srcset="img/akzent-schleifen-s.webp 810w, img/akzent-schleifen.webp 1200w" sizes="100vw" alt="" width="1200" height="800" fetchpriority="high" decoding="async" data-parallax></picture>
   <canvas class="sparks" aria-hidden="true"></canvas>
   <div class="shape" aria-hidden="true">
     <svg viewBox="0 0 100 100" preserveAspectRatio="xMidYMid meet"><path fill="currentColor" d="M8 100H92V94L60 86V32H75A6 6 0 0 0 81 26V10A10 10 0 0 0 71 0H29A10 10 0 0 0 19 10V26A6 6 0 0 0 25 32H40V86L8 94Z"/></svg>
@@ -1488,7 +1488,6 @@ html{scroll-padding-top:calc(var(--hh,64px) + 12px)}
 </section>
 
 
-<section class="band-img" aria-label="Schleifen"><img src="img/akzent-schleifen.webp" srcset="img/akzent-schleifen-s.webp 810w, img/akzent-schleifen.webp 1200w" sizes="100vw" width="1200" height="800" alt="Schleifmaschine von RackRail Solutions im Einsatz auf der Fahrschiene, mit Funkenflug im Hochregallager" loading="lazy" decoding="async" data-parallax><div class="wrap"><h2>Unsere Schleifmaschine im Einsatz</h2></div></section>
 
 
 <section class="contact-sec" id="kontakt" aria-labelledby="k-h">
@@ -1501,7 +1500,6 @@ html{scroll-padding-top:calc(var(--hh,64px) + 12px)}
           <div class="row"><div><span class="k">Anschrift</span><span class="v">Heinrichstraße 9-23, 51373 Leverkusen</span></div></div>
           <div class="row"><div><span class="k">E-Mail</span><span class="v" id="c-mail">info@rackrail-solutions.com</span></div><button class="copy" type="button" data-copy="c-mail">Kopieren</button></div>
         </address>
-        <img class="cin-c-photo" src="img/akzent-schleifen-s.webp" width="810" height="540" alt="" loading="lazy" decoding="async">
         <p class="note">Erreichbar Montag bis Freitag, in laufenden Projekten auch am Wochenende.</p>
         <div class="social-row"><span class="k">Folgen Sie uns</span>
         <ul class="social">
