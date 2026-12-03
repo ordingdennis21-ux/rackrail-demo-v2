@@ -1,0 +1,28 @@
+/* Anfrage-Strecke: eine Frage pro Schritt */
+#anfrage.as-on{display:flex;flex-direction:column;gap:18px;align-content:start}
+.as-head{display:grid;gap:10px}
+.as-count{font-size:.82rem;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-2);font-variant-numeric:tabular-nums}
+.as-bar{height:3px;background:var(--ground-3);border-radius:3px;overflow:hidden}
+.as-bar i{display:block;height:100%;width:0;background:var(--accent);transition:width .45s cubic-bezier(.22,1,.36,1)}
+.as-step{border:0;margin:0;padding:0;min-width:0;display:grid;gap:14px}
+.as-step.as-in{animation:as-in .38s cubic-bezier(.22,1,.36,1) both}
+@keyframes as-in{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.as-q{font-size:clamp(1.35rem,2.2vw,1.8rem);font-weight:650;letter-spacing:-.02em;line-height:1.2;margin-bottom:2px;color:var(--ink);padding:0;outline:none}
+.as-hint{color:var(--ink-2);font-size:.95rem;margin:2px 0 4px}
+.as-tiles{display:flex;flex-wrap:wrap;gap:10px}
+.as-tile{min-height:48px;padding:10px 16px;border-radius:12px;border:1px solid var(--ground-3);background:var(--ground);color:var(--ink);
+  font:inherit;font-size:.98rem;text-align:start;cursor:pointer;transition:border-color .16s,background .16s,transform .16s}
+.as-tile:hover{border-color:var(--accent)}
+.as-tile:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.as-tile[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.as-tile:active{transform:scale(.97)}
+.as-field{display:grid;gap:6px}
+.as-nav{display:flex;align-items:center;gap:12px;margin-top:4px}
+.as-nav .as-next{margin-inline-start:auto;min-height:48px;padding:0 22px;background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+.as-back,.as-skip{background:none;border:0;color:var(--ink-2);font:inherit;cursor:pointer;padding:10px 4px;min-height:44px}
+.as-back:hover,.as-skip:hover{color:var(--ink)}
+.as-back::before{content:"← "}[dir="rtl"] .as-back::before{content:"→ "}
+.as-skip{margin-inline-start:auto}.as-skip+.as-next{margin-inline-start:0}
+.as-err{color:#ff6b5e;font-size:.95rem}
+#anfrage [hidden]{display:none!important}
+@media (prefers-reduced-motion: reduce){.as-step.as-in{animation:none}.as-bar i{transition:none}}
