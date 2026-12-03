@@ -1,8 +1,7 @@
 /* Lesetempo: merkt, wie schnell gescrollt wird.
-   Schnell nach unten: kommende Beschreibungstexte (Leistungen, Ablauf) erscheinen zugeklappt,
-   sichtbar bleiben Nummer, Titel und Links. Ruhiges Lesen: Texte im Bild klappen auf.
-   Geändert wird nur, was unterhalb des Bildes liegt oder dessen Oberkante sichtbar ist,
-   deshalb springt nichts unter dem Finger und Lenis wird nicht gestört. */
+   Sehr schnelles, anhaltendes Wischen nach unten: kommende Beschreibungstexte (Leistungen, Ablauf)
+   erscheinen zugeklappt, sichtbar bleiben Nummer, Titel und Links. Bei normalem Tempo klappen
+   Texte schon auf, bevor sie ins Bild kommen. Was im Bild steht, ändert sich nur nach dem Anhalten. */
 (function(){
   if(!window.requestAnimationFrame||!document.querySelector)return;
   var reduce=window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -21,16 +20,25 @@
   Array.prototype.forEach.call(heads,function(h){h.classList.add("lt-drag");});
   if(!wraps.length)return;
 
-  var FAST=1.4,SLOW=.3,CALM=380;            // px pro ms, mit Hysterese
-  var lastY=window.scrollY,lastT=performance.now(),v=0,dir=1,calmSince=0,fast=false;
-  var head=64;                               // Höhe der festen Kopfzeile
+  // Nur richtig schnelles, anhaltendes Wischen zählt. Normales Lesen mit Schwung bleibt unberührt.
+  var FAST=2.8,HOLD=500,SLOW=.3,CALM=200;   // px pro ms bzw. ms
+  var lastY=window.scrollY,lastT=performance.now(),v=0,dir=1,fastSince=0,calmSince=0,fast=false,calm=true;
 
-  function apply(t){
+  function apply(){
     var vh=window.innerHeight;
     for(var k=0;k<wraps.length;k++){
-      var w=wraps[k],r=w.getBoundingClientRect();
-      if(fast&&dir>0){ if(r.top>vh&&!w.classList.contains("lt-zu"))w.classList.add("lt-zu"); }
-      else if(!fast){ if(r.top>=head-4&&w.classList.contains("lt-zu"))w.classList.remove("lt-zu"); }
+      var w=wraps[k],zu=w.classList.contains("lt-zu");
+      var r=w.getBoundingClientRect();
+      var imBild=r.bottom>0&&r.top<vh;
+      if(fast&&dir>0){
+        // Zuklappen nur weit unterhalb des Bildes, damit nichts Sichtbares springt
+        if(!zu&&r.top>vh*1.5)w.classList.add("lt-zu");
+      }else if(zu){
+        // Vorausschauend aufklappen, bevor der Abschnitt ins Bild kommt.
+        // Was schon im Bild steht, klappt erst auf, wenn wirklich angehalten wurde.
+        if(!imBild&&r.top>=vh&&r.top<vh*1.6&&!fast)w.classList.remove("lt-zu");
+        else if(imBild&&calm)w.classList.remove("lt-zu");
+      }
     }
   }
 
@@ -39,11 +47,12 @@
     v+=(Math.abs(dy)/dt-v)*.15;
     if(dy){dir=dy>0?1:-1;root.style.setProperty("--lt-dir",dir);}
     lastY=y;lastT=t;
-    root.style.setProperty("--lt-v",Math.min(1,v/3).toFixed(3));
-    if(v>FAST){calmSince=0;fast=true;}
-    else if(v<SLOW){if(!calmSince)calmSince=t;if(t-calmSince>CALM)fast=false;}
-    else calmSince=0;
-    apply(t);
+    root.style.setProperty("--lt-v",Math.min(1,v/4).toFixed(3));
+    if(v>FAST){if(!fastSince)fastSince=t;if(t-fastSince>HOLD)fast=true;}
+    else{fastSince=0;if(v<FAST*.5)fast=false;}
+    if(v<SLOW){if(!calmSince)calmSince=t;calm=t-calmSince>CALM;}
+    else{calmSince=0;calm=false;}
+    apply();
     requestAnimationFrame(frame);
   }
   requestAnimationFrame(frame);
