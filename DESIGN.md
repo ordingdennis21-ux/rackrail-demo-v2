@@ -1,0 +1,37 @@
+# DESIGN.md: RackRail Solutions, Variante 2 "Cinematic Nacht"
+
+Verbindliche Gestaltungsregeln für diese Website. Bei jeder Änderung einhalten, damit die Seite einheitlich bleibt und nicht nach Vorlage oder KI aussieht.
+
+## Grundhaltung
+- Vorbild ist Apple: ruhig, viel Raum, klare Hierarchie, echte Fotos und Filme aus den Einsätzen.
+- Startet dunkel, mit Umschalter auf hell. Der Dunkelmodus ist eine bewusste Entscheidung der Firma.
+- Keine Stockbilder, keine erfundenen Kundenlogos, keine Logo-Leisten.
+
+## Schrift
+- Systemschrift statt Webfonts: San Francisco auf Apple-Geräten, Segoe UI auf Windows, Roboto auf Android.
+  - Fließtext: `-apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif`
+  - Überschriften: dieselbe Familie mit "SF Pro Display", Gewicht 600 bis 700, enge Laufweite (-0,035em).
+- Gründe: wirkt wie ein Apple-Auftritt, deckt Kyrillisch und Arabisch ohne Zusatzdateien ab, lädt ohne Verzögerung.
+- Nicht verwenden: Inter, Space Grotesk, Geist, Instrument Serif (typische Vorlagen-Schriften).
+- Ausnahme: die Vorschau `?look=neu` nutzt Barlow Condensed für den Industrie-Look.
+
+## Farbe
+- Dunkel: Grund `#06080c`, Fläche `#0c1017`, Linie `#1a2029`, Text `#f2f4f7`, Fließtext `#bec4cd`.
+- Hell: Grund `#ffffff`, Fläche `#f6f5f2`, Linie `#e7e4dd`, Text `#121417`, Fließtext `#5a5f68`.
+- Akzent Bernstein `#ffb23f` (dunkel) bzw. `#9a5b00` (hell), nur für Handlungsaufforderungen, aktive Zustände und eine Hervorhebung pro Abschnitt.
+- Fließtext erreicht in beiden Modi mindestens 4,5:1 Kontrast (WCAG AA), im Dunkelmodus rund 11:1, im Hellmodus rund 6,5:1.
+
+## Flächen und Effekte
+- Deckende Flächen mit klarer Kontur. Kein Glas-Effekt (`backdrop-filter: blur`) auf Karten, Panels oder der Kopfzeile.
+- Bewegung nur mit Anlass: Kamerafahrt, Vorhang, Schleifspur, wechselnde Überschriften, Lesetempo bei Leistungen und Ablauf. Bei `prefers-reduced-motion` alles ruhig.
+- Kein Glow, keine Partikel ohne Bezug zum Schleifen (Funkenflug im Hero ist echt motiviert), keine schwebenden Dauer-Animationen.
+
+## Inhalte
+- FAQ bleibt: es sind echte Kundenfragen, "Schweißen Sie auch?" ist ausdrücklich gewünscht.
+- Kontakt über die Anfrage-Strecke (eine Frage pro Schritt), keine Telefonnummer der Firma.
+- Sieben Sprachen: DE, EN, RU, AR (rechts nach links), IT, ES, FR. Jede Änderung in allen Sprachen.
+
+## Dateien
+- `css/feinschliff.css` wird als letztes Stylesheet geladen und enthält die Regeln aus dem Slop-Check vom 03.12.2026.
+- `css/lesetempo.css`, `js/lesetempo.js`: Lesetempo-Effekt.
+- `css/anfrage-strecke.css`, `js/anfrage-strecke.js`: Anfrage-Strecke.

@@ -1,0 +1,12 @@
+/* Feinschliff nach Slop-Check (03.12.2026): keine Glas-Effekte, deckende Flächen mit klarer Kontur.
+   Wird als letztes Stylesheet geladen und überschreibt die älteren Regeln. Siehe DESIGN.md. */
+header.top,.sub-top,.map-panel,.hs .lbl,.holo-info,.cin-stage .live,.cin-stage .tag,.cin-pause{-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+header.top,.sub-top{background:var(--ground)!important;border-bottom-color:var(--ground-3)!important}
+.map-panel{background:var(--ground-2)!important}
+.hs .lbl{background:#0a1626!important}
+.holo-info{background:#0c1729!important}
+:root[data-theme="light"] .holo-info{background:var(--ground)!important}
+.cin-stage .live{background:#05070b!important}
+.cin-pause{background:var(--ground-2)!important}
+:root[data-theme="light"] .cin-pause{background:#fff!important}
+.zoom::backdrop{-webkit-backdrop-filter:none!important;backdrop-filter:none!important;background:rgba(4,6,10,.92)!important}

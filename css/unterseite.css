@@ -1,9 +1,7 @@
 /* Unterseite "Richten und Schleifen", Variante 2 Cinematic Nacht */
-@font-face{font-family:'Inter v';font-style:normal;font-weight:400 650;font-display:swap;src:url(../fonts/inter-latin.woff2) format('woff2')}
-@font-face{font-family:'Grotesk v';font-style:normal;font-weight:500 700;font-display:swap;src:url(../fonts/space-grotesk.woff2) format('woff2')}
 
-:root{--font-body:'Inter v',-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;--font-display:'Grotesk v','Inter v',-apple-system,sans-serif;
-  --ground:#06080c;--ground-2:#0c1017;--ground-3:#1a2029;--ink:#f2f4f7;--ink-2:#a3acba;
+:root{--font-body:-apple-system,BlinkMacSystemFont,'SF Pro Text','Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;--font-display:-apple-system,sans-serif;
+  --ground:#06080c;--ground-2:#0c1017;--ground-3:#1a2029;--ink:#f2f4f7;--ink-2:#bec4cd;
   --accent:#ffb23f;--accent-2:#ffcb73;--accent-ink:#1a1100;--warm:#ff7a1a;
   --before:#ff9a3c;--after:#59c27a;--paper:#f7f5f0;
   --glow:0 0 24px rgba(255,178,63,.5),0 0 60px rgba(255,122,26,.22);
