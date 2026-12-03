@@ -102,7 +102,14 @@
       q6:"Où pouvons-nous vous répondre ?",q6h:"Nous répondons en général sous un jour ouvré.",
       sum:{a:"Demande",b:"Constaté",c:"Allées",d:"Longueur du rail",e:"Lieu",f:"Période",g:"Remarques"}}
   };
-  var T=L[lang]||L.de, D=L.de;
+  var ERR={de:{name:"Bitte geben Sie Ihren Namen an.",mail:"Bitte geben Sie eine gültige E-Mail-Adresse an.",ok:"Bitte bestätigen Sie den Datenschutzhinweis."},
+    en:{name:"Please enter your name.",mail:"Please enter a valid email address.",ok:"Please confirm the privacy notice."},
+    ru:{name:"Пожалуйста, укажите ваше имя.",mail:"Пожалуйста, укажите действительный адрес электронной почты.",ok:"Пожалуйста, подтвердите уведомление о защите данных."},
+    ar:{name:"يرجى إدخال اسمك.",mail:"يرجى إدخال عنوان بريد إلكتروني صالح.",ok:"يرجى تأكيد الاطلاع على إشعار الخصوصية."},
+    it:{name:"Inserisca il suo nome.",mail:"Inserisca un indirizzo e-mail valido.",ok:"Confermi l'informativa sulla privacy."},
+    es:{name:"Indique su nombre.",mail:"Indique una dirección de correo electrónico válida.",ok:"Confirme el aviso de privacidad."},
+    fr:{name:"Veuillez indiquer votre nom.",mail:"Veuillez indiquer une adresse e-mail valide.",ok:"Veuillez confirmer la notice de confidentialité."}};
+  var T=L[lang]||L.de, D=L.de, E=ERR[lang]||ERR.de;
   var $=function(id){return document.getElementById(id);};
   var fName=$("f-name"),fFirma=$("f-firma"),fMail=$("f-mail"),fTel=$("f-tel"),fTyp=$("f-typ"),
       fText=$("f-text"),fFile=$("f-file"),fConsent=$("f-consent"),fSubmit=$("f-submit"),fMsg=$("f-msg");
@@ -111,9 +118,11 @@
 
   function el(tag,cls,txt){var e=document.createElement(tag);if(cls)e.className=cls;if(txt!=null)e.textContent=txt;return e;}
   var uid=0;
+  // Sprache mitschicken, damit kontakt.php Fehlermeldungen in der richtigen Sprache liefert
+  var sprache=document.createElement("input");sprache.type="hidden";sprache.name="sprache";sprache.value=lang;form.appendChild(sprache);
 
   // Antwort-Kacheln
-  function tiles(list,multi,name){
+  function tiles(list,multi,auto){
     var box=el("div","as-tiles");box.setAttribute("role","group");
     list.forEach(function(txt,i){
       var b=el("button","as-tile",txt);b.type="button";b.setAttribute("aria-pressed","false");b.dataset.i=i;
@@ -121,7 +130,7 @@
         if(!multi){Array.prototype.forEach.call(box.children,function(x){x.setAttribute("aria-pressed","false");});b.setAttribute("aria-pressed","true");}
         else b.setAttribute("aria-pressed",b.getAttribute("aria-pressed")==="true"?"false":"true");
         box.dispatchEvent(new CustomEvent("as-change",{bubbles:true}));
-        if(!multi&&b.getAttribute("aria-pressed")==="true")setTimeout(function(){go(1);},220);
+        if(auto&&b.getAttribute("aria-pressed")==="true")setTimeout(function(){go(1);},220);
       });
       box.appendChild(b);
     });
@@ -143,7 +152,7 @@
   var steps=[];
   function step(q,hint){var s=el("fieldset","as-step");var lg=el("legend","as-q",q);s.appendChild(lg);if(hint)s.appendChild(el("p","as-hint",hint));steps.push(s);return s;}
 
-  var s1=step(T.q1,T.q1h),t1=tiles(T.a1,false);s1.appendChild(t1);
+  var s1=step(T.q1,T.q1h),t1=tiles(T.a1,false,true);s1.appendChild(t1);
   var s2=step(T.q2,T.q2h),t2=tiles(T.a2,true);s2.appendChild(t2);
   var s3=step(T.q3,T.q3h),t3=tiles(T.a3,false);s3.appendChild(t3);var len=field(T.len,T.lenPh);s3.appendChild(len);
   var s4=step(T.q4,T.q4h),ort=field(T.ort,T.ortPh);s4.appendChild(ort);var t4=tiles(T.a4,false);s4.appendChild(t4);
@@ -152,6 +161,7 @@
 
   // Vorhandene Felder umziehen (gleiche IDs und Namen, nur neu angeordnet)
   var fileL=lblOf(fFile),textL=lblOf(fText),typL=lblOf(fTyp);
+  [fName,fMail].forEach(function(x){var l=lblOf(x);if(l&&!l.querySelector(".req-star")){var st=el("span","req-star","*");st.setAttribute("aria-hidden","true");var tn=l.firstChild;if(tn&&tn.nodeType===3)l.insertBefore(st,tn.nextSibling);else l.insertBefore(st,x);x.setAttribute("aria-required","true");}});
   if(fileL)s5.appendChild(fileL);
   if(textL){textL.firstChild&&textL.firstChild.nodeType===3&&(textL.firstChild.nodeValue=T.txt);textL.classList.add("as-field");s5.appendChild(textL);}
   fText.removeAttribute("required");
@@ -221,11 +231,24 @@
     if(userText)lines.push("",D.sum.g+":",userText);
     return lines.join("\n");
   }
+  function fehler(feld,text){
+    [fName,fMail,fConsent].forEach(function(x){if(x){x.removeAttribute("aria-invalid");}});
+    if(feld){feld.setAttribute("aria-invalid","true");feld.setAttribute("aria-describedby","f-msg");}
+    if(fMsg){fMsg.textContent=text;fMsg.className="msg err";fMsg.hidden=false;}
+    if(feld)feld.focus();
+  }
   document.addEventListener("submit",function(e){
     if(e.target!==form)return;
+    var m=(fMail&&fMail.value||"").trim();
+    var bad=!fName.value.trim()?[fName,E.name]:(!/^[^\s@"<>,;]+@[^\s@"<>,;]+\.[^\s@"<>,;]+$/.test(m)?[fMail,E.mail]:(fConsent&&!fConsent.checked?[fConsent,E.ok]:null));
+    if(bad){e.preventDefault();e.stopImmediatePropagation();if(cur!==5){cur=5;render(false);}fehler(bad[0],bad[1]);return;}
+    [fName,fMail,fConsent].forEach(function(x){if(x)x.removeAttribute("aria-invalid");});
     userText=fText.value.replace(/^[\s\S]*?\n\nHinweise:\n/,"").trim();
     fText.value=compose()||"-";
     if(fTyp){var i=t1.picked()[0];fTyp.selectedIndex=i===5?3:(i===6?4:0);}
+    // Zeit auf der Seite in Sekunden statt Zeitstempel: unabhängig von einer falsch gehenden PC-Uhr
+    var t0f=$("f-t0");if(t0f)t0f.value=String(Math.floor(performance.now()/1000));
+    sprache.value=lang;
   },true);
   // Nach erfolgreichem Absenden setzt die vorhandene Logik form.reset(): Strecke zurück auf Anfang
   form.addEventListener("reset",function(){setTimeout(function(){[t1,t2,t3,t4].forEach(function(t){t.reset();});cur=5;render(false);},0);});

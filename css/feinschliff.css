@@ -10,3 +10,34 @@ header.top,.sub-top{background:var(--ground)!important;border-bottom-color:var(-
 .cin-pause{background:var(--ground-2)!important}
 :root[data-theme="light"] .cin-pause{background:#fff!important}
 .zoom::backdrop{-webkit-backdrop-filter:none!important;backdrop-filter:none!important;background:rgba(4,6,10,.92)!important}
+
+/* Abnahme 03.12.2026: Barrierefreiheit und Handy */
+/* Pause- und Nach-oben-Knopf verdecken die Rechtslinks im Footer nicht mehr */
+body > footer{padding-bottom:96px}
+/* Ausklappmenüs der Unterseiten bleiben am Handy im Bild */
+@media (max-width:760px){
+  .pg-dd ul,.lang-dd ul{position:fixed!important;inset-inline:12px!important;top:calc(var(--hh,64px) + 6px)!important;min-width:0!important;max-height:calc(100vh - var(--hh,64px) - 24px);overflow:auto}
+}
+/* Eingabefelder mit sichtbarem Rand (mind. 3:1) */
+#anfrage input:not([type=checkbox]):not([type=hidden]),#anfrage textarea,#anfrage select{border-color:color-mix(in srgb,var(--ink) 55%,var(--ground))!important}
+.as-tile,.holo-modes button{border-color:color-mix(in srgb,var(--ink-2) 45%,transparent)!important}
+#anfrage [aria-invalid="true"]{border-color:#ff6b5e!important;outline:1px solid #ff6b5e}
+/* Querformat und starker Zoom: feste Leisten nicht übereinander stapeln */
+@media (max-height:500px){.mbar{display:none!important}body{padding-bottom:0!important}header.top{position:static!important}}
+/* Sehr schmale Geräte: Kopfzeile passt */
+@media (max-width:340px){.lang-dd .lang-cur{display:none}}
+/* Fokus nicht unter der unteren Leiste */
+@media (max-width:900px){html{scroll-padding-bottom:84px}}
+/* Größere Tippziele in der Brotkrumen-Navigation */
+.crumbs a{display:inline-block;padding-block:8px}
+/* Überschrift über dem Foto immer lesbar */
+.band-img h2{text-shadow:0 2px 14px rgba(0,0,0,.65),0 0 2px rgba(0,0,0,.5)}
+/* Pfeile nicht mitvorlesen */
+#f-submit::after{content:"→"/""}
+.as-back::before{content:"← "/""}[dir="rtl"] .as-back::before{content:"→ "/""}
+/* Pflichtfeld-Stern */
+.req-star{color:var(--accent);margin-inline-start:2px}
+/* Hinweis auf der GitHub-Demo */
+.demo-hinweis{margin:0;padding:8px 16px;font-size:.85rem;line-height:1.45;text-align:center;background:#2a1f05;color:#ffd99a;border-bottom:1px solid #5a4410}
+:root[data-theme="light"] .demo-hinweis{background:#fff4dc;color:#5a3d00;border-color:#e8cf95}
+[dir="rtl"] #f-submit::after{content:"←"/""}

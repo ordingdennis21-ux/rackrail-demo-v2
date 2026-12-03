@@ -10,7 +10,7 @@
   function wire(){
     var btn=document.getElementById('theme-toggle'); if(!btn) return;
     function sync(){ var e=effective(); var toDark=btn.getAttribute('data-to-dark')||'Dunkle Ansicht', toLight=btn.getAttribute('data-to-light')||'Helle Ansicht';
-      var lbl = e==='dark' ? toLight : toDark; btn.setAttribute('aria-label',lbl); btn.setAttribute('title',lbl); btn.setAttribute('aria-pressed', e==='dark'?'true':'false'); }
+      var lbl = e==='dark' ? toLight : toDark; btn.setAttribute('aria-label',lbl); btn.setAttribute('title',lbl); btn.removeAttribute('aria-pressed'); }
     sync();
     btn.addEventListener('click', function(){ var next = effective()==='dark' ? 'light' : 'dark'; try{localStorage.setItem(KEY,next);}catch(e){} apply(next); sync(); });
     if(window.matchMedia){ try{ matchMedia('(prefers-color-scheme: dark)').addEventListener('change', function(){ if(!cur()) sync(); }); }catch(e){} }
