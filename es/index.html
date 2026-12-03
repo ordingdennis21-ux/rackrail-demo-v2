@@ -1309,9 +1309,8 @@ html{scrollbar-color:color-mix(in srgb,var(--ink-2) 40%,transparent) var(--groun
 .rs-sec .more{display:flex;flex-wrap:wrap;gap:4px 22px}
 .rs-sub{font-size:1.15rem;margin-top:18px;color:var(--ink)}
 .rs-text{color:var(--ink-2);max-width:56ch}
-.rs-sec .film-stage{width:360px;max-width:100%;height:auto!important;aspect-ratio:auto!important;align-self:center}
-.rs-sec .film-stage img{display:block;width:100%;height:auto;aspect-ratio:3/4;object-fit:cover}
-@media (max-width:860px){.rs-sec .film-stage{width:min(100%,340px);margin:8px auto 0}}
+.rs-sec .hrl .ph img{object-position:50% 40%}
+.rs-sec .hrl-points .more{margin-top:22px;font-size:.96rem}
 </style>
 <script src="../js/look.js?v=1"></script>
 <link rel="stylesheet" href="../css/lesetempo.css?v=2">
@@ -1449,10 +1448,13 @@ html{scrollbar-color:color-mix(in srgb,var(--ink-2) 40%,transparent) var(--groun
     <figure class="film-stage reveal"><video controls muted playsinline loop preload="none" poster="../video/hubschiene-einsatzfilm.webp" width="408" height="720" aria-label="Vídeo: mecanizado del carril en el almacén de gran altura"><source src="../video/hubschiene-einsatzfilm.mp4" type="video/mp4"></video></figure>
   </div>
 </section>
-<section class="film-sec rs-sec" id="richten" aria-labelledby="rs-h">
+<section class="industries rs-sec" id="richten" aria-labelledby="rs-h">
   <div class="wrap">
-    <div class="vid-head reveal"><h2 id="rs-h">Enderezado y amolado</h2><p class="lead">Si el carril de rodadura se ha desviado lateralmente, lo enderezamos a ±0,5&nbsp;mm y amolamos la cabeza del carril de forma centrada. El transelevador marcha con más suavidad y las ruedas y rodillos guía se desgastan menos.</p><h3 class="rs-sub">Sustitución del carril</h3><p class="rs-text">Si un carril ya no tiene arreglo, lo sustituimos y medimos el carril nuevo a lo largo de todo el pasillo.</p><p class="more"><a href="enderezado-amolado.html">Enderezado y amolado en detalle</a><a href="../downloads/RackRail-Solutions-Richten-Schleifen-ES.pdf" target="_blank" rel="noopener">Hoja informativa (PDF)</a></p></div>
-    <figure class="film-stage reveal"><img src="../img/richten-vorrichtung.webp" srcset="../img/richten-vorrichtung-s.webp 480w, ../img/richten-vorrichtung.webp 720w" sizes="(max-width:860px) 340px, 360px" width="720" height="960" alt="Herramienta de enderezado en el carril de un transelevador" loading="lazy" decoding="async"></figure>
+    <div class="sec-head reveal"><h2 id="rs-h">Enderezado y amolado</h2><p class="lead" style="margin-top:18px">Para carriles de rodadura que se han desviado lateralmente.</p></div>
+    <div class="hrl reveal">
+      <div class="ph"><img src="../img/richten-vorrichtung.webp" srcset="../img/richten-vorrichtung-s.webp 480w, ../img/richten-vorrichtung.webp 720w" sizes="(max-width:860px) 92vw, 48vw" width="720" height="960" alt="Herramienta de enderezado en el carril de un transelevador" loading="lazy" decoding="async" data-parallax></div>
+      <div class="hrl-points"><div class="p"><b>Enderezado</b><span>Enderezamos a ±0,5&nbsp;mm los carriles de rodadura desviados lateralmente.</span></div><div class="p"><b>Amolado</b><span>Después amolamos la cabeza del carril de forma centrada. El transelevador marcha con más suavidad y las ruedas y rodillos guía se desgastan menos.</span></div><div class="p"><b>Sustitución del carril</b><span>Si un carril ya no tiene arreglo, lo sustituimos y medimos el carril nuevo a lo largo de todo el pasillo.</span></div><p class="more"><a href="enderezado-amolado.html">Enderezado y amolado en detalle</a><a href="../downloads/RackRail-Solutions-Richten-Schleifen-ES.pdf" target="_blank" rel="noopener">Hoja informativa (PDF)</a></p></div>
+    </div>
   </div>
 </section>
 

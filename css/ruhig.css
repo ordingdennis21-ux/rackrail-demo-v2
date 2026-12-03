@@ -166,6 +166,5 @@ html{scrollbar-color:color-mix(in srgb,var(--ink-2) 40%,transparent) var(--groun
 .rs-sec .more{display:flex;flex-wrap:wrap;gap:4px 22px}
 .rs-sub{font-size:1.15rem;margin-top:18px;color:var(--ink)}
 .rs-text{color:var(--ink-2);max-width:56ch}
-.rs-sec .film-stage{width:360px;max-width:100%;height:auto!important;aspect-ratio:auto!important;align-self:center}
-.rs-sec .film-stage img{display:block;width:100%;height:auto;aspect-ratio:3/4;object-fit:cover}
-@media (max-width:860px){.rs-sec .film-stage{width:min(100%,340px);margin:8px auto 0}}
+.rs-sec .hrl .ph img{object-position:50% 40%}
+.rs-sec .hrl-points .more{margin-top:22px;font-size:.96rem}

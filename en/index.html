@@ -1309,9 +1309,8 @@ html{scrollbar-color:color-mix(in srgb,var(--ink-2) 40%,transparent) var(--groun
 .rs-sec .more{display:flex;flex-wrap:wrap;gap:4px 22px}
 .rs-sub{font-size:1.15rem;margin-top:18px;color:var(--ink)}
 .rs-text{color:var(--ink-2);max-width:56ch}
-.rs-sec .film-stage{width:360px;max-width:100%;height:auto!important;aspect-ratio:auto!important;align-self:center}
-.rs-sec .film-stage img{display:block;width:100%;height:auto;aspect-ratio:3/4;object-fit:cover}
-@media (max-width:860px){.rs-sec .film-stage{width:min(100%,340px);margin:8px auto 0}}
+.rs-sec .hrl .ph img{object-position:50% 40%}
+.rs-sec .hrl-points .more{margin-top:22px;font-size:.96rem}
 </style>
 <script src="../js/look.js?v=1"></script>
 <link rel="stylesheet" href="../css/lesetempo.css?v=2">
@@ -1449,10 +1448,13 @@ html{scrollbar-color:color-mix(in srgb,var(--ink-2) 40%,transparent) var(--groun
     <figure class="film-stage reveal"><video controls muted playsinline loop preload="none" poster="../video/hubschiene-einsatzfilm.webp" width="408" height="720" aria-label="Film: rail machining in the high-bay warehouse"><source src="../video/hubschiene-einsatzfilm.mp4" type="video/mp4"></video></figure>
   </div>
 </section>
-<section class="film-sec rs-sec" id="richten" aria-labelledby="rs-h">
+<section class="industries rs-sec" id="richten" aria-labelledby="rs-h">
   <div class="wrap">
-    <div class="vid-head reveal"><h2 id="rs-h">Straightening and grinding</h2><p class="lead">If the travel rail has bent sideways, we straighten it to within ±0.5&nbsp;mm and grind the rail head centrally. The stacker crane runs more smoothly, and wheels and guide rollers wear less.</p><h3 class="rs-sub">Replacing travel rails</h3><p class="rs-text">If a travel rail can no longer be saved, we replace it and survey the new rail along the entire aisle.</p><p class="more"><a href="straightening-grinding.html">Straightening and grinding in detail</a><a href="../downloads/RackRail-Solutions-Richten-Schleifen-EN.pdf" target="_blank" rel="noopener">Customer sheet (PDF)</a></p></div>
-    <figure class="film-stage reveal"><img src="../img/richten-vorrichtung.webp" srcset="../img/richten-vorrichtung-s.webp 480w, ../img/richten-vorrichtung.webp 720w" sizes="(max-width:860px) 340px, 360px" width="720" height="960" alt="Straightening tool on a stacker crane travel rail" loading="lazy" decoding="async"></figure>
+    <div class="sec-head reveal"><h2 id="rs-h">Straightening and grinding</h2><p class="lead" style="margin-top:18px">For travel rails that have drifted out of line sideways.</p></div>
+    <div class="hrl reveal">
+      <div class="ph"><img src="../img/richten-vorrichtung.webp" srcset="../img/richten-vorrichtung-s.webp 480w, ../img/richten-vorrichtung.webp 720w" sizes="(max-width:860px) 92vw, 48vw" width="720" height="960" alt="Straightening tool on a stacker crane travel rail" loading="lazy" decoding="async" data-parallax></div>
+      <div class="hrl-points"><div class="p"><b>Straightening</b><span>We straighten travel rails that have bent sideways to within ±0.5&nbsp;mm.</span></div><div class="p"><b>Grinding</b><span>We then grind the rail head centrally. The stacker crane runs more smoothly, and wheels and guide rollers wear less.</span></div><div class="p"><b>Replacing travel rails</b><span>If a travel rail can no longer be saved, we replace it and survey the new rail along the entire aisle.</span></div><p class="more"><a href="straightening-grinding.html">Straightening and grinding in detail</a><a href="../downloads/RackRail-Solutions-Richten-Schleifen-EN.pdf" target="_blank" rel="noopener">Customer sheet (PDF)</a></p></div>
+    </div>
   </div>
 </section>
 

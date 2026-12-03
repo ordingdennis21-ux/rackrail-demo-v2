@@ -1309,9 +1309,8 @@ html{scrollbar-color:color-mix(in srgb,var(--ink-2) 40%,transparent) var(--groun
 .rs-sec .more{display:flex;flex-wrap:wrap;gap:4px 22px}
 .rs-sub{font-size:1.15rem;margin-top:18px;color:var(--ink)}
 .rs-text{color:var(--ink-2);max-width:56ch}
-.rs-sec .film-stage{width:360px;max-width:100%;height:auto!important;aspect-ratio:auto!important;align-self:center}
-.rs-sec .film-stage img{display:block;width:100%;height:auto;aspect-ratio:3/4;object-fit:cover}
-@media (max-width:860px){.rs-sec .film-stage{width:min(100%,340px);margin:8px auto 0}}
+.rs-sec .hrl .ph img{object-position:50% 40%}
+.rs-sec .hrl-points .more{margin-top:22px;font-size:.96rem}
 </style>
 <script src="js/look.js?v=1"></script>
 <link rel="stylesheet" href="css/lesetempo.css?v=2">
@@ -1455,10 +1454,13 @@ html{scrollbar-color:color-mix(in srgb,var(--ink-2) 40%,transparent) var(--groun
     <figure class="film-stage reveal"><video controls muted playsinline loop preload="none" poster="video/hubschiene-einsatzfilm.webp" width="408" height="720" aria-label="Film: Schienenbearbeitung im Hochregallager"><source src="video/hubschiene-einsatzfilm.mp4" type="video/mp4"></video></figure>
   </div>
 </section>
-<section class="film-sec rs-sec" id="richten" aria-labelledby="rs-h">
+<section class="industries rs-sec" id="richten" aria-labelledby="rs-h">
   <div class="wrap">
-    <div class="vid-head reveal"><h2 id="rs-h">Richten und Schleifen</h2><p class="lead">Ist die Fahrschiene seitlich verzogen, richten wir sie auf ±0,5&nbsp;mm gerade und schleifen den Schienenkopf mittig. Das Regalbediengerät läuft ruhiger, Laufräder und Führungsrollen verschleißen weniger.</p><h3 class="rs-sub">Fahrschiene austauschen</h3><p class="rs-text">Ist eine Fahrschiene nicht mehr zu retten, tauschen wir sie aus und vermessen die neue Schiene über die ganze Gasse.</p><p class="more"><a href="richten-schleifen.html">Richten und Schleifen im Detail</a><a href="downloads/RackRail-Solutions-Richten-Schleifen.pdf" target="_blank" rel="noopener" hreflang="de">Kundenblatt (PDF)</a></p></div>
-    <figure class="film-stage reveal"><img src="img/richten-vorrichtung.webp" srcset="img/richten-vorrichtung-s.webp 480w, img/richten-vorrichtung.webp 720w" sizes="(max-width:860px) 340px, 360px" width="720" height="960" alt="Werkzeug zum Richten an der Fahrschiene eines Regalbediengeräts" loading="lazy" decoding="async"></figure>
+    <div class="sec-head reveal"><h2 id="rs-h">Richten und Schleifen</h2><p class="lead" style="margin-top:18px">Für Fahrschienen, die seitlich aus der Spur gelaufen sind.</p></div>
+    <div class="hrl reveal">
+      <div class="ph"><img src="img/richten-vorrichtung.webp" srcset="img/richten-vorrichtung-s.webp 480w, img/richten-vorrichtung.webp 720w" sizes="(max-width:860px) 92vw, 48vw" width="720" height="960" alt="Werkzeug zum Richten an der Fahrschiene eines Regalbediengeräts" loading="lazy" decoding="async" data-parallax></div>
+      <div class="hrl-points"><div class="p"><b>Richten</b><span>Seitlich verzogene Fahrschienen richten wir auf ±0,5&nbsp;mm gerade.</span></div><div class="p"><b>Schleifen</b><span>Danach schleifen wir den Schienenkopf mittig. Das Regalbediengerät läuft ruhiger, Laufräder und Führungsrollen verschleißen weniger.</span></div><div class="p"><b>Fahrschiene austauschen</b><span>Ist eine Fahrschiene nicht mehr zu retten, tauschen wir sie aus und vermessen die neue Schiene über die ganze Gasse.</span></div><p class="more"><a href="richten-schleifen.html">Richten und Schleifen im Detail</a><a href="downloads/RackRail-Solutions-Richten-Schleifen.pdf" target="_blank" rel="noopener" hreflang="de">Kundenblatt (PDF)</a></p></div>
+    </div>
   </div>
 </section>
 

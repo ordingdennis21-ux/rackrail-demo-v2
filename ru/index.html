@@ -1309,9 +1309,8 @@ html{scrollbar-color:color-mix(in srgb,var(--ink-2) 40%,transparent) var(--groun
 .rs-sec .more{display:flex;flex-wrap:wrap;gap:4px 22px}
 .rs-sub{font-size:1.15rem;margin-top:18px;color:var(--ink)}
 .rs-text{color:var(--ink-2);max-width:56ch}
-.rs-sec .film-stage{width:360px;max-width:100%;height:auto!important;aspect-ratio:auto!important;align-self:center}
-.rs-sec .film-stage img{display:block;width:100%;height:auto;aspect-ratio:3/4;object-fit:cover}
-@media (max-width:860px){.rs-sec .film-stage{width:min(100%,340px);margin:8px auto 0}}
+.rs-sec .hrl .ph img{object-position:50% 40%}
+.rs-sec .hrl-points .more{margin-top:22px;font-size:.96rem}
 </style>
 <script src="../js/look.js?v=1"></script>
 <link rel="stylesheet" href="../css/lesetempo.css?v=2">
@@ -1449,10 +1448,13 @@ html{scrollbar-color:color-mix(in srgb,var(--ink-2) 40%,transparent) var(--groun
     <figure class="film-stage reveal"><video controls muted playsinline loop preload="none" poster="../video/hubschiene-einsatzfilm.webp" width="408" height="720" aria-label="Видео: обработка рельса на высотном складе"><source src="../video/hubschiene-einsatzfilm.mp4" type="video/mp4"></video></figure>
   </div>
 </section>
-<section class="film-sec rs-sec" id="richten" aria-labelledby="rs-h">
+<section class="industries rs-sec" id="richten" aria-labelledby="rs-h">
   <div class="wrap">
-    <div class="vid-head reveal"><h2 id="rs-h">Рихтовка и шлифовка</h2><p class="lead">Если ходовой рельс ушёл в сторону, мы выправляем его с точностью ±0,5&nbsp;мм и шлифуем головку рельса по центру. Кран-штабелёр идёт спокойнее, колёса и направляющие ролики изнашиваются меньше.</p><h3 class="rs-sub">Замена ходового рельса</h3><p class="rs-text">Если рельс уже не спасти, мы заменяем его и измеряем новый рельс по всей длине прохода.</p><p class="more"><a href="rihtovka-i-shlifovka.html">Рихтовка и шлифовка подробно</a><a href="../downloads/RackRail-Solutions-Richten-Schleifen-RU.pdf" target="_blank" rel="noopener">Памятка (PDF)</a></p></div>
-    <figure class="film-stage reveal"><img src="../img/richten-vorrichtung.webp" srcset="../img/richten-vorrichtung-s.webp 480w, ../img/richten-vorrichtung.webp 720w" sizes="(max-width:860px) 340px, 360px" width="720" height="960" alt="Инструмент для рихтовки на ходовом рельсе крана-штабелёра" loading="lazy" decoding="async"></figure>
+    <div class="sec-head reveal"><h2 id="rs-h">Рихтовка и шлифовка</h2><p class="lead" style="margin-top:18px">Для ходовых рельсов, которые ушли в сторону.</p></div>
+    <div class="hrl reveal">
+      <div class="ph"><img src="../img/richten-vorrichtung.webp" srcset="../img/richten-vorrichtung-s.webp 480w, ../img/richten-vorrichtung.webp 720w" sizes="(max-width:860px) 92vw, 48vw" width="720" height="960" alt="Инструмент для рихтовки на ходовом рельсе крана-штабелёра" loading="lazy" decoding="async" data-parallax></div>
+      <div class="hrl-points"><div class="p"><b>Рихтовка</b><span>Ходовые рельсы, ушедшие в сторону, мы выправляем с точностью ±0,5&nbsp;мм.</span></div><div class="p"><b>Шлифовка</b><span>Затем шлифуем головку рельса по центру. Кран-штабелёр идёт спокойнее, колёса и направляющие ролики изнашиваются меньше.</span></div><div class="p"><b>Замена ходового рельса</b><span>Если рельс уже не спасти, мы заменяем его и измеряем новый рельс по всей длине прохода.</span></div><p class="more"><a href="rihtovka-i-shlifovka.html">Рихтовка и шлифовка подробно</a><a href="../downloads/RackRail-Solutions-Richten-Schleifen-RU.pdf" target="_blank" rel="noopener">Памятка (PDF)</a></p></div>
+    </div>
   </div>
 </section>
 
