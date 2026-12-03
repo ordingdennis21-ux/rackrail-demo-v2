@@ -16,6 +16,30 @@
   RewriteRule ^(.*/)?index\.html$ /$1 [R=301,L]
 </IfModule>
 
+# Alte Dateinamen der Unterseiten (bis 03.12.2026) auf die übersetzten Namen
+<IfModule mod_alias.c>
+  Redirect 301 /ru/fahrschienen-schleifen.html /ru/shlifovka-hodovyh-relsov.html
+  Redirect 301 /ru/hubschiene-schleifen.html /ru/shlifovka-podemnogo-relsa.html
+  Redirect 301 /ru/schienen-vermessen.html /ru/izmerenie-relsov.html
+  Redirect 301 /ru/richten-schleifen.html /ru/rihtovka-i-shlifovka.html
+  Redirect 301 /ar/fahrschienen-schleifen.html /ar/jalkh-qudban-alsayr.html
+  Redirect 301 /ar/hubschiene-schleifen.html /ar/jalkh-qadib-alraf.html
+  Redirect 301 /ar/schienen-vermessen.html /ar/qiyas-qudban-alsayr.html
+  Redirect 301 /ar/richten-schleifen.html /ar/taqwim-wa-jalkh.html
+  Redirect 301 /it/fahrschienen-schleifen.html /it/molatura-rotaie-scorrimento.html
+  Redirect 301 /it/hubschiene-schleifen.html /it/molatura-rotaia-sollevamento.html
+  Redirect 301 /it/schienen-vermessen.html /it/misurazione-rotaie.html
+  Redirect 301 /it/richten-schleifen.html /it/raddrizzatura-molatura.html
+  Redirect 301 /es/fahrschienen-schleifen.html /es/amolado-carriles-rodadura.html
+  Redirect 301 /es/hubschiene-schleifen.html /es/amolado-carril-elevacion.html
+  Redirect 301 /es/schienen-vermessen.html /es/medicion-carriles.html
+  Redirect 301 /es/richten-schleifen.html /es/enderezado-amolado.html
+  Redirect 301 /fr/fahrschienen-schleifen.html /fr/meulage-rails-roulement.html
+  Redirect 301 /fr/hubschiene-schleifen.html /fr/meulage-rail-levage.html
+  Redirect 301 /fr/schienen-vermessen.html /fr/mesure-rails.html
+  Redirect 301 /fr/richten-schleifen.html /fr/dressage-meulage.html
+</IfModule>
+
 # 2) Sicherheits-Header
 <IfModule mod_headers.c>
   Header always set Strict-Transport-Security "max-age=31536000"
