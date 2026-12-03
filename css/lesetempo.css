@@ -1,0 +1,19 @@
+/* Lesetempo: schnelles Scrollen zeigt nur Kernpunkte, ruhiges Lesen klappt Details auf.
+   Der Text bleibt im HTML (nur optisch zugeklappt), Google und Screenreader lesen alles. */
+.lt-wrap{display:grid;grid-template-rows:1fr;opacity:1;
+  transition:grid-template-rows .55s cubic-bezier(.22,1,.36,1),opacity .4s ease}
+.lt-wrap>.lt-in{overflow:hidden;min-height:0}
+.lt-wrap.lt-zu{grid-template-rows:0fr;opacity:0}
+/* Original-Regel ".svc-core>div>p" greift nach dem Einwickeln nicht mehr, deshalb hier übernommen */
+.svc-core .lt-in>p{color:var(--ink-2);font-size:1.08rem;line-height:1.55;margin-top:16px;max-width:44ch}
+
+/* Nachzieh-Effekt der Abschnittsüberschriften, Stärke kommt aus --lt-v (0 bis 1) */
+.lt-drag{transform-origin:50% 0;will-change:transform;
+  transform:skewY(calc(var(--lt-v,0) * var(--lt-dir,1) * -2.5deg)) scaleY(calc(1 + var(--lt-v,0) * .1));
+  text-shadow:0 calc(var(--lt-v,0) * var(--lt-dir,1) * -12px) 0 rgba(240,236,228,calc(var(--lt-v,0) * .16))}
+
+@media (prefers-reduced-motion: reduce){
+  .lt-wrap,.lt-wrap.lt-zu{grid-template-rows:1fr;opacity:1;transition:none}
+  .lt-drag{transform:none;text-shadow:none}
+}
+@media print{.lt-wrap.lt-zu{grid-template-rows:1fr;opacity:1}}
