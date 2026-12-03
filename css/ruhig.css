@@ -169,3 +169,6 @@ html{scrollbar-color:color-mix(in srgb,var(--ink-2) 40%,transparent) var(--groun
 .rs-sec .hrl .ph img{object-position:50% 40%}
 .rs-sec .hrl-points .more{margin-top:22px;font-size:.96rem}
 .vid-grid video[poster$="einsatz-maschine.webp"]{object-fit:cover;object-position:50% 60%}
+
+/* 19. Vier Leistungskarten in einer Reihe (03.12.2026) */
+@media (min-width:1100px){.svc-grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
