@@ -63,7 +63,7 @@
   var film=null;
   if(stage){
     var cv=stage.querySelector("canvas"),ctx=cv.getContext("2d"),N=+stage.dataset.n||0,base=stage.dataset.frames,frames=[],last=-1,want=0;
-    var desk=window.matchMedia&&matchMedia("(pointer:fine) and (min-width:901px)").matches;
+    var desk=false;/* 07.12.2026: auch am Computer der echte Film statt 110 Einzelbilder, die beim Scrollen ruckelten und beim Stehenbleiben anhielten */
     function draw(i){var im=frames[i];if(im&&im.complete&&im.naturalWidth){ctx.drawImage(im,0,0,cv.width,cv.height);last=i;return true;}return false;}
     function load(){
       if(reduce){return;}
@@ -71,7 +71,7 @@
         for(var i=1;i<=N;i++){(function(k){var im=new Image();im.decoding="async";im.onload=function(){if(k===want)draw(k);};im.src=base+String(k+1).padStart(3,"0")+".webp";frames[k]=im;})(i-1);}
         film="frames";
       }else{
-        var v=document.createElement("video");v.muted=true;v.loop=true;v.playsInline=true;v.autoplay=!window.rrWenigDaten();v.setAttribute("aria-hidden","true");v.preload="metadata";
+        var v=document.createElement("video");v.muted=true;v.loop=true;v.playsInline=true;v.autoplay=!window.rrWenigDaten();v.setAttribute("aria-hidden","true");v.preload="auto";
         v.src=stage.dataset.video;v.poster=base+"001.webp";stage.insertBefore(v,cv);cv.style.display="none";
         if(window.rrWenigDaten()){v.controls=true;v.removeAttribute("aria-hidden");v.preload="none";}
         var vio=new IntersectionObserver(function(e){if(window.rrWenigDaten())return;if(e[0].isIntersecting&&!window.cinPaused()){v.play().catch(function(){});}else{v.pause();}});vio.observe(stage);
