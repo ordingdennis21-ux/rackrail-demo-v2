@@ -241,3 +241,4 @@ p,li{text-wrap:pretty}
 .pg-dd li a:hover{background:var(--ground-2)}
 @media (max-width:760px){.pg-dd summary{padding:0 10px}.pg-txt{display:none}.pg-dd summary svg:last-child{display:none}}
 @media (max-width:520px){.sub-top .brand span{display:none}}
+.sheet-pages.one{grid-template-columns:minmax(0,680px);justify-content:center}
