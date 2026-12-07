@@ -1,5 +1,5 @@
 /* Deutsch: Kurzansicht "Richten und Schleifen" leitet auf die eigene Unterseite */
-(function(){if(document.documentElement.lang!=="de")return;function go(){if(location.hash==="#richten-schleifen")location.replace("richten-schleifen.html");}go();addEventListener("hashchange",go);})();
+(function(){if(document.documentElement.lang!=="de")return;function go(){if(location.hash==="#richten-schleifen")location.replace("fahrschienen-richten.html");}go();addEventListener("hashchange",go);})();
 /* Variante 07 "Cinematic Nacht": Schleiflinie im Hero, Schalter, Fortschritt, Schleifspur. */
 (function(){
   "use strict";
