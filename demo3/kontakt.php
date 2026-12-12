@@ -1,12 +1,12 @@
 <?php
 /*
- * RackRail Solutions: Kontaktformular für IONOS (PHP 8).
+ * RackRail Solutions: Kontaktformular für Alfahosting (PHP 8).
  * Nimmt die Anfrage entgegen und sendet sie samt Anhängen per E-Mail.
  * Es wird nichts auf dem Server gespeichert. Antwort immer als JSON.
  *
  * Vor dem Livegang anpassen:
  *   EMPFAENGER  Postfach, das die Anfragen bekommt
- *   ABSENDER    Adresse der eigenen Domain (IONOS verlangt einen Absender der eigenen Domain)
+ *   ABSENDER    Adresse der eigenen Domain (der Hoster verlangt einen Absender der eigenen Domain)
  */
 declare(strict_types=1);
 ini_set('display_errors', '0');

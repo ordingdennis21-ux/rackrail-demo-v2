@@ -1,5 +1,5 @@
-# RackRail Solutions – Sicherheits- und Auslieferungsregeln (Apache / IONOS)
-# Auf GitHub Pages wird diese Datei ignoriert; auf IONOS ist sie aktiv.
+# RackRail Solutions – Sicherheits- und Auslieferungsregeln (Apache / Alfahosting)
+# Auf GitHub Pages wird diese Datei ignoriert; bei Alfahosting ist sie aktiv.
 
 # 1) Immer auf HTTPS umleiten
 <IfModule mod_rewrite.c>
