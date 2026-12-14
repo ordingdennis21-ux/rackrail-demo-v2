@@ -39,6 +39,6 @@ Verbindliche Gestaltungsregeln für diese Website. Bei jeder Änderung einhalten
 ## Änderungen 14.12.2026
 - Nur noch ein Akzent: der frühere zweite Orangeton (`--warm`, rotorange) ist jetzt gleich dem Bernstein-Akzent (`css/feinschliff.css`).
 - Hellmodus: Schaltflächen bleiben Bernstein `#ffb23f` mit dunkler Schrift `#1a1100`; Links und Text bleiben `#9a5b00`.
-- Schienenmeter: senkrechte Schiene mit Schwellen am linken Rand (rechts bei Arabisch), zeigt den Lesefortschritt von 0 bis 116 m. Nur ab 1440 px Breite, ersetzt dort die Linie unter der Kopfzeile (`css/schienenmeter.css`, `js/schienenmeter.js`).
+- Schienenmeter: senkrechte Schiene mit Schwellen am linken Rand (rechts bei Arabisch), zeigt den Lesefortschritt von 0 bis 120 m. Nur ab 1440 px Breite, ersetzt dort die Linie unter der Kopfzeile (`css/schienenmeter.css`, `js/schienenmeter.js`).
 - Hubschienen-Film: Bildausschnitt nach rechts auf Schiene und Regal gelegt, neues Startbild (Original-Seitenverhältnis 408 x 720 bleibt).
 - Befundung: ehrlicher Satz ergänzt, dass ein günstigerer Schienentausch ins Angebot geschrieben wird (alle 7 Sprachen).

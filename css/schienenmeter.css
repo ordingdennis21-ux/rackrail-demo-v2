@@ -1,5 +1,5 @@
 /* Schienenmeter: senkrechte Schiene mit Schwellen am linken Rand.
-   Ein Punkt in Akzentfarbe zeigt beim Scrollen, wie weit man ist (0 bis 116 m, wie die Tagesleistung).
+   Ein Punkt in Akzentfarbe zeigt beim Scrollen, wie weit man ist (0 bis 120 m, wie die Tagesleistung).
    Nur auf breiten Bildschirmen, wo neben dem Inhalt Platz ist. Ersetzt dort die Linie unter der Kopfzeile. */
 .rr-meter{display:none}
 @media (min-width:1440px){

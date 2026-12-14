@@ -1,6 +1,6 @@
-/* Schienenmeter: zeigt den Lesefortschritt als Meter auf einer Schiene (0 bis 116 m). */
+/* Schienenmeter: zeigt den Lesefortschritt als Meter auf einer Schiene (0 bis 120 m). */
 (function(){
-  var MAX=116;
+  var MAX=120;
   function build(){
     if(document.querySelector('.rr-meter'))return;
     var m=document.createElement('div');
