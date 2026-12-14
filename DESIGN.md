@@ -42,3 +42,5 @@ Verbindliche Gestaltungsregeln für diese Website. Bei jeder Änderung einhalten
 - Schienenmeter: senkrechte Schiene mit Schwellen am linken Rand (rechts bei Arabisch), zeigt den Lesefortschritt von 0 bis 120 m. Nur ab 1440 px Breite, ersetzt dort die Linie unter der Kopfzeile (`css/schienenmeter.css`, `js/schienenmeter.js`).
 - Hubschienen-Film: Bildausschnitt nach rechts auf Schiene und Regal gelegt, neues Startbild (Original-Seitenverhältnis 408 x 720 bleibt).
 - Befundung: ehrlicher Satz ergänzt, dass ein günstigerer Schienentausch ins Angebot geschrieben wird (alle 7 Sprachen).
+- Menü: "Leistungen" und "Leistungen im Detail" zu einem Aufklappmenü "Leistungen" zusammengefasst (Übersicht, Einzelleistungen, Ratgeber), steht an erster Stelle; `js/nav-dd.js` schließt es nach einem Sprung auf der Seite.
+- Ratgeber "Fahrschiene am Regalbediengerät verschlissen? Woran Sie es erkennen" in allen 7 Sprachen (de: fahrschiene-verschleiss-erkennen.html), verlinkt im Menü, im Seitenmenü der Unterseiten und im Fuß, eingetragen in sitemap.xml und llms.txt.

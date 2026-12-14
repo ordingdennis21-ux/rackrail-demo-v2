@@ -32,3 +32,7 @@ RackRail Solutions (Leverkusen, Germany) grinds and surveys the travel rails and
 - [Rail surveying](https://www.rackrail-solutions.com/en/rail-surveying.html)
 - [Straightening travel rails](https://www.rackrail-solutions.com/en/rail-straightening.html)
 - [English homepage](https://www.rackrail-solutions.com/en/)
+
+## Ratgeber
+- [Fahrschiene am Regalbediengerät verschlissen? Woran Sie es erkennen](https://www.rackrail-solutions.com/fahrschiene-verschleiss-erkennen.html)
+- [Guide: spotting wear on stacker crane travel rails](https://www.rackrail-solutions.com/en/travel-rail-wear.html)
