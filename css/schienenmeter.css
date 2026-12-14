@@ -10,10 +10,10 @@
     background:repeating-linear-gradient(to bottom,color-mix(in srgb,var(--ink-2,#bec4cd) 30%,transparent) 0 1px,transparent 1px 26px)}
   .rr-meter .done{position:absolute;left:9px;top:0;width:2px;height:0;background:var(--accent)}
   .rr-meter .dot{position:absolute;left:5px;top:0;width:10px;height:10px;margin-top:-5px;border-radius:50%;background:var(--accent)}
-  .rr-meter .val{position:absolute;left:20px;top:0;margin-top:-6px;font:600 11px/12px -apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",Roboto,Arial,sans-serif;
+  .rr-meter .val{position:absolute;left:20px;top:0;margin-top:-6px;font:700 12px/12px -apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",Roboto,Arial,sans-serif;
     color:var(--ink,#f2f4f7);font-variant-numeric:tabular-nums;white-space:nowrap}
   [dir="rtl"] .rr-meter .val{left:auto;right:20px}
-  .rr-meter .end{position:absolute;left:20px;font:500 10px/1 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;color:var(--ink-2,#bec4cd);white-space:nowrap}
+  .rr-meter .end{position:absolute;left:20px;font:600 11px/1 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;color:var(--ink,#f2f4f7);opacity:.85;white-space:nowrap}
   .rr-meter .end.a{top:-5px}
   .rr-meter .end.b{bottom:-5px}
   [dir="rtl"] .rr-meter .end{left:auto;right:20px}
