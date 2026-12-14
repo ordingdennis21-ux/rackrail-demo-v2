@@ -35,3 +35,9 @@ Verbindliche Gestaltungsregeln für diese Website. Bei jeder Änderung einhalten
 - `css/feinschliff.css` wird als letztes Stylesheet geladen und enthält die Regeln aus dem Slop-Check vom 03.12.2026.
 - `css/lesetempo.css`, `js/lesetempo.js`: Lesetempo-Effekt.
 - `css/anfrage-strecke.css`, `js/anfrage-strecke.js`: Anfrage-Strecke.
+
+## Änderungen 14.12.2026
+- Nur noch ein Akzent: der frühere zweite Orangeton (`--warm`, rotorange) ist jetzt gleich dem Bernstein-Akzent (`css/feinschliff.css`).
+- Hellmodus: Schaltflächen bleiben Bernstein `#ffb23f` mit dunkler Schrift `#1a1100`; Links und Text bleiben `#9a5b00`.
+- Schienenmeter: senkrechte Schiene mit Schwellen am linken Rand (rechts bei Arabisch), zeigt den Lesefortschritt von 0 bis 116 m. Nur ab 1440 px Breite, ersetzt dort die Linie unter der Kopfzeile (`css/schienenmeter.css`, `js/schienenmeter.js`).
+- Befundung: ehrlicher Satz ergänzt, dass ein günstigerer Schienentausch ins Angebot geschrieben wird (alle 7 Sprachen).

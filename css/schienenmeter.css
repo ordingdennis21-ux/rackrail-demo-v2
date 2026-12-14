@@ -1,0 +1,22 @@
+/* Schienenmeter: senkrechte Schiene mit Schwellen am linken Rand.
+   Ein Punkt in Akzentfarbe zeigt beim Scrollen, wie weit man ist (0 bis 116 m, wie die Tagesleistung).
+   Nur auf breiten Bildschirmen, wo neben dem Inhalt Platz ist. Ersetzt dort die Linie unter der Kopfzeile. */
+.rr-meter{display:none}
+@media (min-width:1440px){
+  .rr-meter{display:block;position:fixed;left:22px;top:50%;transform:translateY(-50%);height:min(56vh,520px);width:30px;z-index:15;pointer-events:none}
+  [dir="rtl"] .rr-meter{left:auto;right:22px}
+  .rr-meter .rail{position:absolute;left:9px;top:0;bottom:0;width:2px;background:color-mix(in srgb,var(--ink-2,#bec4cd) 45%,transparent)}
+  .rr-meter .sleepers{position:absolute;left:4px;top:0;bottom:0;width:12px;
+    background:repeating-linear-gradient(to bottom,color-mix(in srgb,var(--ink-2,#bec4cd) 30%,transparent) 0 1px,transparent 1px 26px)}
+  .rr-meter .done{position:absolute;left:9px;top:0;width:2px;height:0;background:var(--accent)}
+  .rr-meter .dot{position:absolute;left:5px;top:0;width:10px;height:10px;margin-top:-5px;border-radius:50%;background:var(--accent)}
+  .rr-meter .val{position:absolute;left:20px;top:0;margin-top:-6px;font:600 11px/12px -apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",Roboto,Arial,sans-serif;
+    color:var(--ink,#f2f4f7);font-variant-numeric:tabular-nums;white-space:nowrap}
+  [dir="rtl"] .rr-meter .val{left:auto;right:20px}
+  .rr-meter .end{position:absolute;left:20px;font:500 10px/1 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;color:var(--ink-2,#bec4cd);white-space:nowrap}
+  .rr-meter .end.a{top:-5px}
+  .rr-meter .end.b{bottom:-5px}
+  [dir="rtl"] .rr-meter .end{left:auto;right:20px}
+  .has-meter .progress{display:none}
+}
+@media print{.rr-meter{display:none!important}}

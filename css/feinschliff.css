@@ -41,3 +41,13 @@ body > footer{padding-bottom:96px}
 .demo-hinweis{margin:0;padding:8px 16px;font-size:.85rem;line-height:1.45;text-align:center;background:#2a1f05;color:#ffd99a;border-bottom:1px solid #5a4410}
 :root[data-theme="light"] .demo-hinweis{background:#fff4dc;color:#5a3d00;border-color:#e8cf95}
 [dir="rtl"] #f-submit::after{content:"←"/""}
+
+/* Farb-Check 14.12.2026: nur ein Akzent.
+   1. Der zweite Orangeton (--warm, rotorange) wird zum Bernstein-Akzent, Verläufe und Linien wirken dadurch einheitlich.
+   2. Im Hellmodus bleiben Schaltflächen Bernstein mit dunkler Schrift (Kontrast rund 11:1), statt Braun.
+      Links und Text im Hellmodus bleiben #9a5b00 wegen des Kontrasts auf Weiß. */
+:root:not([data-theme="light"]),:root[data-theme="dark"],:root[data-theme="light"]{--warm:var(--accent);--warm-2:var(--accent-2)}
+html[data-theme="light"] .btn.acc,
+html[data-theme="light"] .mbar .ask{background:#ffb23f;color:#1a1100}
+html[data-theme="light"] .btn.acc:hover,
+html[data-theme="light"] .mbar .ask:hover{background:#ffc261}
