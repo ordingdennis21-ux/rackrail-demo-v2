@@ -7,7 +7,7 @@
   --glow:0 0 24px rgba(255,178,63,.5),0 0 60px rgba(255,122,26,.22);
   --ease:cubic-bezier(.23,1,.32,1);--hh:64px;color-scheme:dark}
 :root[data-theme="light"]{--ground:#ffffff;--ground-2:#f6f5f2;--ground-3:#e7e4dd;--ink:#121417;--ink-2:#5a5f68;
-  --accent:#9a5b00;--accent-2:#c47a0a;--accent-ink:#ffffff;--warm:#c25a0a;--before:#b85a00;--after:#2e7d46;--glow:0 0 18px rgba(196,122,10,.3);color-scheme:light}
+  --accent:#9a5b00;--accent-2:#c47a0a;--accent-ink:#ffffff;--warm:#c25a0a;--before:#a35000;--after:#2e7d46;--glow:0 0 18px rgba(196,122,10,.3);color-scheme:light}
 
 *,*::before,*::after{box-sizing:border-box}
 html{scroll-behavior:smooth;scroll-padding-top:calc(var(--hh) + 12px);-webkit-text-size-adjust:100%}
@@ -122,7 +122,7 @@ p,li{text-wrap:pretty}
 .source{margin:clamp(28px,4vw,48px) 0 0;padding:24px 28px;border-radius:18px;background:var(--ground-2);border-left:4px solid var(--accent)}
 .source h3{font-size:1.15rem;letter-spacing:-.02em}
 .source p{margin:10px 0 0;color:var(--ink-2);max-width:80ch}
-.source cite{display:block;margin-top:12px;font-size:.85rem;color:var(--ink-2);opacity:.8;font-style:normal}
+.source cite{display:block;margin-top:12px;font-size:.85rem;color:var(--ink-2);font-style:normal}
 
 .together{padding:clamp(64px,8vw,110px) 0;background:linear-gradient(120deg,#0b1a33,#0a0f1a 55%,#1a1207);color:#e9edf3;text-align:center}
 :root[data-theme="light"] .together{background:linear-gradient(120deg,#0b2550,#0d1a33 60%,#3a2408)}
