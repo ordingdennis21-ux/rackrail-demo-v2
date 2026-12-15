@@ -46,3 +46,4 @@ Verbindliche Gestaltungsregeln für diese Website. Bei jeder Änderung einhalten
 - Ratgeber "Fahrschiene am Regalbediengerät verschlissen? Woran Sie es erkennen" in allen 7 Sprachen (de: fahrschiene-verschleiss-erkennen.html), verlinkt im Menü, im Seitenmenü der Unterseiten und im Fuß, eingetragen in sitemap.xml und llms.txt.
 - Ladezeit: Einsatzfilme laden erst kurz bevor sie ins Bild kommen (preload none, kein autoplay-Attribut, Start über js/videos-auto.js). Erstladung auf dem Handy von rund 5,8 MB auf rund 1 MB. Hubschienen-Film neu kodiert (crf 27).
 - Kontrast Hellmodus Unterseiten: --before #a35000 (5,2:1), Quellenangabe ohne Transparenz.
+- Film einsatz-obere-schiene: Beschriftung neutral ("Frisch geschliffene Schienenfläche"), weil aus dem Bild nicht sicher hervorgeht, ob Hubschiene oder obere Führungsschiene gezeigt wird.
